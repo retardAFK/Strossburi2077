@@ -3,7 +3,11 @@ export const TUNING = {
   // manette (disposition standard) : zone morte radiale, courbe de réponse (>1 = plus doux au centre),
   // vibrations : activées par défaut, déclenchées quand la secousse caméra dépasse rumbleFrom
   pad: { deadzone: 0.18, curve: 1.6, rumble: true, rumbleFrom: 0.25, rumbleMs: 160 },
-  render: { width: 854, height: 480, fov: 55, fogNear: 14, fogFar: 40 },
+  // batch : décor statique fusionné par matière, par cases de `batch` mètres (core/StaticBatch.js ; 0 = coupé)
+  render: { width: 854, height: 480, fov: 55, fogNear: 14, fogFar: 40, batch: 16 },
+  // boucle à 60 Hz : temps de jeu rattrapé au plus maxFrame s par image (au-delà, le jeu ralentit au lieu de sauter) ;
+  // ?catchup=1 (tests) : jusqu'à catchup s, pour que le temps de jeu suive le temps réel sur une machine sans GPU (CI)
+  loop: { maxFrame: 0.1, catchup: 0.5 },
   // style toon (core/Toon.js) : cel-shading 2 tons (seuil edge ± soft sur dot(normale, lumière) ; shadow = part de
   // lumière directe gardée côté ombre), lumières du décor (ciel / sol + soleil), contour encré autour des silhouettes
   // (threshold = écart relatif de profondeur avec le voisin, ink = assombrissement de la couleur du premier plan)

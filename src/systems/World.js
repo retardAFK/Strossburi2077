@@ -4,6 +4,7 @@ import { TEX, adTexture, graffitiTexture, silhouetteTexture } from './Textures.j
 import { buildDoor, updateDoor } from './Doors.js';
 import { buildWater } from './Water.js';
 import { TUNING } from '../data/tuning.js';
+import { batchStatic } from '../core/StaticBatch.js';
 
 const WALL_H = 6;
 
@@ -80,6 +81,7 @@ export class World {
     }
     for (const l of L.lights) { const p = new THREE.PointLight(l.color, l.i || 12, l.d || 14, 1.6); p.position.set(l.x, l.y || 4.5, l.z); S.add(p); }
     for (const b of L.buvettes || []) this.buildBuvette(b);
+    const still = [];
     for (const p of L.props || []) {
       const o = this.game.assets.instance(p.model); o.position.set(p.x, p.y || 0, p.z); o.rotation.y = p.rotY || 0;
       if (p.scale) o.scale.setScalar(p.scale);
@@ -88,6 +90,7 @@ export class World {
       if (p.box) col.addBox(...p.box, p.boxTag || 'prop'); // obstacle rectangulaire (vitre anti-écharpe : boxTag 'vitre')
       if (p.holo) this.makeHolo(o);
       if (p.hidden) o.visible = false;
+      if (!p.id && !p.holo && !p.hidden) still.push(o); // posé une fois pour toutes : regroupable
     }
     for (const t of L.tables || []) this.buildTable(t);
     for (const b of L.blocks || []) this.buildBlock(b);
@@ -102,6 +105,7 @@ export class World {
     }
     for (const d of L.doors || []) this.buildDoor(d);
     for (const l of L.lasers || []) this.buildLaser(l);
+    if (TUNING.render.batch) batchStatic(S, still, TUNING.render.batch); // décor statique fusionné (core/StaticBatch.js)
   }
   buildBuvette(b) {
     const S = this.scene;

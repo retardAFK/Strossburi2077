@@ -46,6 +46,7 @@ export class Game {
     this.lastShake = 0;
     this.entities = []; this.triggers = []; this.groups = {};
     this.mode = 'title'; this.time = 0; this.dt = STEP; this.hitstop = 0; this.zone = null;
+    this.maxFrame = TUNING.loop.maxFrame; // main.js : TUNING.loop.catchup avec ?catchup=1 (tests)
   }
 
   async start(models, level) {
@@ -70,7 +71,7 @@ export class Game {
     this.startOpening(level.layout.opening);
     let last = performance.now(), acc = 0;
     const frame = now => {
-      acc += Math.min(0.1, (now - last) / 1000); last = now;
+      acc += Math.min(this.maxFrame, (now - last) / 1000); last = now;
       this.input.pollGamepad();
       while (acc >= STEP) { this.tick(STEP); this.input.endTick(); acc -= STEP; }
       this.renderer.render();

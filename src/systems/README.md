@@ -4,7 +4,7 @@ Réutilisées par tous les niveaux. Dépendent de `core/` et de `data/`, jamais 
 
 | Fichier | Rôle et API |
 |---|---|
-| `World.js` | Construit le décor depuis `layout.js` : sols (`sky`, `y` pour poser un sol sur un autre), murs, `blockers`, portes (`setDoor`), lasers (`setLaser(id, on, quiet)`), herses (`setGate`), eaux (`setWaterLevel`), props `.glb` (`setPropVisible`, `removeProp`), hologrammes, tables, blocs, écrans |
+| `World.js` | Construit le décor depuis `layout.js` : sols (`sky`, `y` pour poser un sol sur un autre), murs, `blockers`, portes (`setDoor`), lasers (`setLaser(id, on, quiet)`), herses (`setGate`), eaux (`setWaterLevel`), props `.glb` (`setPropVisible`, `removeProp` : props à `id` ; les autres sont fusionnés par `core/StaticBatch.js`), hologrammes, tables, blocs, écrans |
 | `Doors.js` | Apparence et animation des portes du layout selon `style` : `rideau` (défaut, s'enroule), `palissade` et `grille` (s'enfoncent dans le sol), `porte` (battant de couleur `color` sous un linteau). `h` : hauteur propre. Le jeu ne lit que `open` et `box` |
 | `Water.js` | Plans d'eau du layout (`waters`) : surface animée (`tex`, `eau` par défaut), berges (`bank`) seulement côté terre, si bien que plusieurs rectangles qui se touchent forment une rivière ; `walk` : pas de collision (dessous d'une passerelle) |
 | `Textures.js` | Textures procédurales en pixels (`TEX.paves`, `gres`, `carrelage`, `eau`…, de jour : `herbe`, `asphalte`, `dalles`, `gravier`, `terre`, `riviere` ; stade de 2026 : `pelouse`, `coursive`, `enceinte`, `faience`), panneaux holo, silhouette |

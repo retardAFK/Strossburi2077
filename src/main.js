@@ -4,6 +4,7 @@ import { LEVELS, DEFAULT_LEVEL, CAMPAIGN } from './levels/index.js';
 import { ITEMS } from './items/index.js';
 import { Progress } from './systems/Progress.js';
 import { TEXTS } from './data/texts.fr.js';
+import { TUNING } from './data/tuning.js';
 import { installDebug } from './debug.js';
 import { setupTouch, touchWanted } from './touch.js';
 import { installFakePad } from './fakepad.js';
@@ -34,6 +35,7 @@ $('#title .go').textContent = TEXTS.pressStart;
 $('#pause .hint').textContent = TEXTS.pauseHint;
 
 const game = new Game(dom, level.types);
+if (params.get('catchup') === '1') game.maxFrame = TUNING.loop.catchup; // tests : le temps de jeu suit le temps réel
 game.progress = new Progress(game, { id: levelId, campaign: CAMPAIGN, items: ITEMS, save: saved });
 if (touch) {
   setupTouch(game, dom);

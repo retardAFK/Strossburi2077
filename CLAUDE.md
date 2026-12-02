@@ -84,6 +84,7 @@ src/
     Events.js             bus d'événements (emit/on) : seul moyen pour les systèmes de se parler
     Collision.js          murs AABB, cylindres, triggers (zones)
     Camera.js             caméra 3e personne, verrouillage, cadrage des boss
+    StaticBatch.js        décor statique fusionné par matière (moins d'appels de dessin)
   systems/                règles de jeu génériques, réutilisées par tous les niveaux
     Combat.js             hitbox, dégâts, invincibilité, recul, knockback
     Health.js             bretzels de vie, soins, mort, checkpoint
@@ -219,7 +220,8 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   instantané des réglages `tests/snapshots/asr67.json`, mise à jour volontaire : `npm run test:update-snapshots`),
   `petite-france-rive` (rive ouest), `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `marche2000`, `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
   visée, munitions, tactile), `epee-satin` (combo, charge, tourbillon, épée dans le dos, transformation au niveau 1). Outils communs : `tests/helpers.mjs`. Sans Chrome installé (conteneur) :
-  `CHROME_PATH=<binaire Chromium> npm test`.
+  `CHROME_PATH=<binaire Chromium> npm test`. Les tests ouvrent le jeu avec `?catchup=1` (le temps de jeu suit le temps réel
+  même à quelques images/s, `TUNING.loop`) ; reproduire la CI sans carte graphique : `S3K_NOGPU=1 node tests/<nom>.test.mjs`.
   Toute PR garde `npm test` vert ; une PR qui touche `entities/bosses/` met à jour le test du boss.
 - Aléatoire : la logique de jeu (IA, attaques, objets lâchés) tire dans `core/Random.js` (`rng()`), graine `?seed=<n>` ;
   les effets visuels gardent `Math.random()`.

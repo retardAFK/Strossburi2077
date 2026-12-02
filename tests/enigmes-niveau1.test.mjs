@@ -60,9 +60,12 @@ await h.warp(); await h.warp(); // salle3 puis salle3-coffre
 await G(() => { const g = window.S3K, c = g.entities.find(e => e.isChest); Object.assign(g.player, { x: c.x + c.fx * 1.5, z: c.z + c.fz * 1.5 }); });
 await h.wait(200); await press(); await h.wait(300); await h.skipDialogs();
 // le coffre lance la transformation de l'écharpe en épée de satin (cinématique, passée avec Entrée)
-for (let i = 0; i < 5 && (await h.state()).mode === 'cutscene'; i++) await h.key('Enter');
-await h.skipDialogs();
-T.check('ponts : le Videur entre après le tuto', await h.until(() => window.S3K.entities.some(e => e.isMiniBoss && e.alive), 4000));
+// (cinématique, bannière et répliques s'enchaînent : on passe tout jusqu'à l'entrée du Videur)
+const videur = () => G(() => window.S3K.entities.some(e => e.isMiniBoss && e.alive));
+for (let i = 0; i < 60 && !(await videur()); i++) {
+  const s = await h.state(); if (s.dialog || s.mode === 'cutscene') await h.key('Enter'); else await h.wait(150);
+}
+T.check('ponts : le Videur entre après le tuto', await videur());
 // combat-tuto du bretzel (#16) : il pare toute l'écharpe ; le bretzel le sonne ; sonné, il prend l'écharpe
 const hitV = (side, src) => G(new Function(`const g = window.S3K, v = g.entities.find(e => e.isMiniBoss);
   const s = ${side === 'front' ? -1 : 1}, hp = v.hp, from = ${src === 'bretzel' ? '{ isPlayerShot: true }' : 'g.player'};

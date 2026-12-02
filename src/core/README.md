@@ -5,6 +5,7 @@ Ne connaît **rien** du contenu du jeu (aucun niveau, ennemi ni texte). Ne dépe
 | Fichier | Rôle |
 |---|---|
 | `Renderer.js` | Rendu Three.js en basse résolution (`TUNING.render`, 854×480), agrandi en pixels nets. `scene`, `camera`, `render()`, `setAtmosphere(bg, near, far)` (nuits trop noires tirées vers un bleu nuit en style toon) |
+| `StaticBatch.js` | `batchStatic(scene, roots, cell)` : fusionne les morceaux de même matière du décor posé une fois pour toutes, par cases de `cell` m (`TUNING.render.batch`) ; ~2 fois moins d'appels de dessin. Appelé par `systems/World.js` pour les `props` sans `id`, `holo` ni `hidden` |
 | `Toon.js` | Style toon (`TUNING.toon`) : `installToon(T)` passe toutes les `MeshLambertMaterial` en cel-shading 2 tons (patch du shader de Three) ; `ToonOutline` trace le contour encré des silhouettes (passage plein écran sur la profondeur) |
 | `Input.js` | Clavier / souris / manette / tactile → actions abstraites. `held[a]`, `pressed[a]` (un tick), `axis()`, `look`, `stick`, `device`, `rumble()`. `keepActions` : pendant un gel d'impact, les appuis de jeu attendent au lieu d'être perdus |
 | `Touch.js` | Commandes tactiles → mêmes actions que `Input` (joystick virtuel, caméra au doigt, boutons) |

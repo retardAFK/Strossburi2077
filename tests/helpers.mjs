@@ -27,9 +27,14 @@ export function checker(name) {
 // ouvre dist/index.html avec les paramètres donnés ; pad = 'xbox' | 'ps' installe une manette simulée (window.__pad)
 export async function launch(T, { query = 'debug=1', pad = null } = {}) {
   // Chrome installé par défaut ; CHROME_PATH=<binaire> pour un autre Chromium (conteneur, CI sans Chrome)
-  const exe = process.env.CHROME_PATH;
-  const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: process.env.CHROME_CHANNEL || 'chrome' }), headless: true });
+  // S3K_NOGPU=1 : rendu logiciel (SwiftShader), comme la CI sans carte graphique, pour reproduire ses lenteurs
+  const exe = process.env.CHROME_PATH, args = process.env.S3K_NOGPU ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
+  const browser = await chromium.launch({ ...(exe ? { executablePath: exe } : { channel: process.env.CHROME_CHANNEL || 'chrome' }), headless: true, args });
   const page = await browser.newPage();
+  // ?catchup=1 sur toutes les pages : le temps de jeu suit le temps réel même à quelques images/s (CI sans GPU),
+  // les attentes des tests (en ms réelles) gardent leur sens
+  const goto = page.goto.bind(page);
+  page.goto = (url, opts) => goto(/[?&]catchup=/.test(url) ? url : url + (url.includes('?') ? '&' : '?') + 'catchup=1', opts);
   page.on('pageerror', e => T.fail('erreur de page : ' + e.message));
   // toute erreur dans la console du jeu fait échouer le test (sauf polices Google bloquées hors ligne)
   page.on('console', m => { if (m.type() === 'error' && !/fonts\.(googleapis|gstatic)|ERR_INTERNET_DISCONNECTED|net::ERR/.test(m.text())) T.fail('console : ' + m.text()); });
@@ -45,18 +50,23 @@ export async function launch(T, { query = 'debug=1', pad = null } = {}) {
 
 export function helpers(page) {
   const wait = ms => page.waitForTimeout(ms);
+  // deux images du jeu (sa boucle lit la manette au début de chaque image)
+  const frames = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
   const h = {
-    wait,
+    wait, frames,
     // état résumé du jeu
     state: () => page.evaluate(() => { const g = window.S3K, p = g.player; return {
       mode: g.mode, x: p.x, z: p.z, st: p.stateName, dialog: g.dialog.active, hp: p.hp,
       room: document.querySelector('#room')?.textContent || '', caption: document.querySelector('#caption')?.textContent || '' }; }),
     run: (fn, arg) => page.evaluate(fn, arg), // exécuter du code dans la page (accès à window.S3K)
-    key: async (code, ms = 80) => { await page.keyboard.down(code); await wait(ms); await page.keyboard.up(code); await wait(80); },
-    // bouton de la manette simulée (indice de la disposition standard)
+    // touche : une image avant (le jeu a vu la dernière téléportation) et une après (il a traité l'appui) ;
+    // sans GPU (CI), le jeu tourne à quelques images/s et 80 ms ne suffisent pas
+    key: async (code, ms = 80) => { await frames(); await page.keyboard.down(code); await wait(ms); await page.keyboard.up(code); await wait(80); await frames(); },
+    // bouton de la manette simulée (indice de la disposition standard). La manette est lue une fois par image :
+    // on attend une image après l'appui et après le relâché, sinon un appui court tombe entre deux images (CI sans GPU)
     btn: async (i, ms = 120) => {
-      await page.evaluate(i => { const b = window.__pad.buttons[i]; b.pressed = true; b.value = 1; }, i); await wait(ms);
-      await page.evaluate(i => { const b = window.__pad.buttons[i]; b.pressed = false; b.value = 0; }, i); await wait(120);
+      await page.evaluate(i => { const b = window.__pad.buttons[i]; b.pressed = true; b.value = 1; }, i); await wait(ms); await frames();
+      await page.evaluate(i => { const b = window.__pad.buttons[i]; b.pressed = false; b.value = 0; }, i); await wait(120); await frames();
     },
     // passe les dialogues ouverts (Entrée, ou A si une manette simulée est branchée)
     skipDialogs: async (viaPad = false) => {

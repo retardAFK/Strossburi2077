@@ -97,6 +97,7 @@ src/
     Menus.js              textes des menus avec icônes + écran « Commandes » (clavier / manette)
     World.js              construit le décor d'un niveau à partir de son layout (murs, néons, pubs holo, herses...)
     Doors.js              portes du layout selon leur style (rideau, palissade, grille, porte à battant)
+    Water.js              plans d'eau (rivières, canaux) : berges côté terre seulement
     Textures.js           textures procédurales en pixels (pavés, grès rose, carrelage, panneaux holo...)
     Fx.js / Particles.js  réticule, ondes de choc, étoiles, bulles de texte, particules
   entities/               une entité = un fichier, construit par composition
@@ -159,10 +160,12 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   Objet : `items/BretzelBoomerang.js` via `systems/Inventory.js` (clic droit si rien n'est verrouillé, sinon F).
   Le layout déclare ses objets génériques dans `objects: [{ type, ... }]` (barque, leviers, PNJ...).
   Modèles : `tools/blender/{sbires,decor_pf,salles_pf}.py`.
-- **Niveaux 2 et 3 : la Meinau en maquette grise** (brief `docs/designs/brief-greybox-meinau.md`, plans `meinau-*-plan.svg`, 23/11) :
-  `levels/meinau-abords` (`?level=meinau-abords`) = les abords, zones ouvertes (tram, parvis et stewards, parking, parc, berge du Rhin
-  tortu), 3 entrées vers le niveau 3 (A portique, B grille ouverte par l'accréditation BlingCo du chantier du terrain vague, par la passerelle, C issue de secours secrète), transmises par la sauvegarde
-  (`completeLevel(texte, { entry })`) ; `levels/meinau` (`?level=meinau`) = l'intérieur : coursive en anneau, local du kop
+- **Niveaux 2 et 3 : la Meinau** (brief `docs/designs/brief-greybox-meinau.md`, plans `meinau-*-plan.svg`, 23/11) :
+  `levels/meinau-abords` (`?level=meinau-abords`) = les abords, **habillés en toon** (02/12 : décor `tools/blender/abords_*.py` →
+  `ma_*.glb`, posé par `layout-decor.js`), zones ouvertes (tram, parvis et stewards, parking, parc et jardins familiaux, berge du Rhin
+  tortu, rive est), Rhin tortu en plans d'eau continus, parcelle saisie des jardins (borne au bretzel → écharpe), pont du parc ouvert
+  au levier côté rive est (boucle), 3 entrées vers le niveau 3 (A portique, B grille ouverte par l'accréditation BlingCo du chantier du terrain vague, par la passerelle, C issue de secours secrète), transmises par la sauvegarde
+  (`completeLevel(texte, { entry })`) ; `levels/meinau` (`?level=meinau`) = l'intérieur (encore en maquette grise) : coursive en anneau, local du kop
   (Arc-Drapeau, tuto 3 cibles), kop en tribune ouest (tifo), terminal + tifo → tunnel de la pelouse, loges VIP et sous-sols (verrous
   Arc-Drapeau), vestiaires, pelouse (boss Egboehly, `bosses/Egboehly.js` + `HydraHead.js`). Blocs gris étiquetés (`blocks[].label`,
   `labels` du layout), écharpes-marqueurs (`props/EcharpeMarqueur.js`). Anciens décors `decor_meinau_*` (Blender) non utilisés.

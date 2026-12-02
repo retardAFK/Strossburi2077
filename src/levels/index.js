@@ -138,6 +138,24 @@ import cadeau_interdiction from '../../assets/models/cadeau_interdiction.glb';
 import cadeau_billet from '../../assets/models/cadeau_billet.glb';
 import decor_kleber from '../../assets/models/decor_kleber.glb';
 import echarpe from '../../assets/models/echarpe.glb';
+// abords de la Meinau (tools/blender/abords_*.py)
+import ma_stade from '../../assets/models/ma_stade.glb';
+import ma_tram from '../../assets/models/ma_tram.glb';
+import ma_avenue from '../../assets/models/ma_avenue.glb';
+import ma_talus from '../../assets/models/ma_talus.glb';
+import ma_maisons from '../../assets/models/ma_maisons.glb';
+import ma_jardins from '../../assets/models/ma_jardins.glb';
+import ma_chantier from '../../assets/models/ma_chantier.glb';
+import ma_centre from '../../assets/models/ma_centre.glb';
+import ma_passerelle from '../../assets/models/ma_passerelle.glb';
+import ma_voiture_r from '../../assets/models/ma_voiture_r.glb';
+import ma_voiture_b from '../../assets/models/ma_voiture_b.glb';
+import ma_voiture_w from '../../assets/models/ma_voiture_w.glb';
+import ma_voiture_j from '../../assets/models/ma_voiture_j.glb';
+import ma_arbre from '../../assets/models/ma_arbre.glb';
+import ma_peuplier from '../../assets/models/ma_peuplier.glb';
+import ma_banc from '../../assets/models/ma_banc.glb';
+import ma_lampadaire from '../../assets/models/ma_lampadaire.glb';
 
 export const DEFAULT_LEVEL = 'petite-france'; // l'ancien prototype reste accessible avec ?level=meinau-ouest
 // Partie 1, dans l'ordre (docs/decisions.md). Seuls les niveaux déjà inscrits dans LEVELS sont joués ;
@@ -162,8 +180,11 @@ export const LEVELS = {
   },
   'meinau-abords': {
     layout: abordsLayout, script: abordsScript, texts: TEXTS.meinauAbords, subtitle: TEXTS.meinauAbords.subtitle,
-    models: { ultra, steward_robot, bretzel_boomerang, terminal, echarpe },
-    types: { steward: StewardRobot, figurant: Figurant, terminal: Terminal, echarpe: EcharpeMarqueur, objet: ObjetQuete }
+    models: { ultra, steward_robot, bretzel_boomerang, terminal, echarpe, pf_borne, pf_levier, ma_stade, ma_tram, ma_avenue,
+      ma_talus, ma_maisons, ma_jardins, ma_chantier, ma_centre, ma_passerelle, ma_voiture_r, ma_voiture_b, ma_voiture_w,
+      ma_voiture_j, ma_arbre, ma_peuplier, ma_banc, ma_lampadaire },
+    types: { steward: StewardRobot, figurant: Figurant, terminal: Terminal, echarpe: EcharpeMarqueur, objet: ObjetQuete,
+      borne: Borne, lever: Lever }
   },
   meinau: {
     layout: mei2Layout, script: mei2Script, texts: TEXTS.meinau, subtitle: TEXTS.meinau.subtitle,

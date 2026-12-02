@@ -141,8 +141,26 @@ export const TEX = {
     for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
       g.fillStyle = x % 8 === 0 || y % 8 === 0 ? '#3a3440' : (x + y) % 11 === 0 ? '#6a6274' : '#544c5c'; g.fillRect(x, y, 1, 1);
     }
-  }, rx, ry)
+  }, rx, ry),
+  // Meinau 2026, de jour (matières réelles) : un motif = 4 m au sol (3 m pour l'eau)
+  herbe: (rx, ry) => speckle(rx, ry, '#6cbf4e', ['#62b247', '#78ca58', '#5aa843'], 26, 3),
+  asphalte: (rx, ry) => speckle(rx, ry, '#5d6070', ['#565969', '#666979'], 40, 2),
+  gravier: (rx, ry) => speckle(rx, ry, '#d9cba8', ['#c6b690', '#e8dcc0', '#b8a882'], 50, 2),
+  terre: (rx, ry) => speckle(rx, ry, '#a88a62', ['#9c7e58', '#b89a70'], 16, 4),
+  dalles: (rx, ry) => canvasTex(32, 32, g => {                                         // dalles du parvis : 1 m
+    for (let y = 0; y < 32; y += 8) for (let x = 0; x < 32; x += 8) { g.fillStyle = ['#d2cbbf', '#cbc4b7', '#d8d1c5'][(x + y * 3) / 8 % 3]; g.fillRect(x, y, 8, 8); }
+    g.fillStyle = '#b4ada2'; for (let i = 0; i < 32; i += 8) { g.fillRect(0, i, 32, 1); g.fillRect(i, 0, 1, 32); }
+  }, rx, ry, true),
+  riviere: (rx, ry) => speckle(rx, ry, '#3f8fc8', ['#6fb6e6', '#2f78b0', '#e8f6ff'], 18, 5)
 };
+
+// matière unie + taches aléatoires (n taches de w x 2 px)
+function speckle(rx, ry, base, cols, n, w) {
+  return canvasTex(32, 32, g => {
+    g.fillStyle = base; g.fillRect(0, 0, 32, 32);
+    for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(Math.random() * 32 | 0, Math.random() * 32 | 0, w, 2); }
+  }, rx, ry, true);
+}
 
 export function adTexture(l1, l2, hue) {
   return canvasTex(128, 64, (g, w, h) => {

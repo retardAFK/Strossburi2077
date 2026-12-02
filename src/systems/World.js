@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { TEX, adTexture, graffitiTexture, silhouetteTexture } from './Textures.js';
 import { buildDoor, updateDoor } from './Doors.js';
+import { buildWater } from './Water.js';
 import { TUNING } from '../data/tuning.js';
 
 const WALL_H = 6;
@@ -36,9 +37,9 @@ export class World {
       const key = new THREE.DirectionalLight(0xffffff, 0.5); key.position.set(4, 12, 6); S.add(key);
     }
     for (const f of L.floors) {
-      const [x0, x1, z0, z1] = f.rect, w = x1 - x0, d = z0 - z1;
+      const [x0, x1, z0, z1] = f.rect, w = Math.abs(x1 - x0), d = Math.abs(z0 - z1);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ map: TEX[f.tex](w / 4, d / 4) }));
-      m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); S.add(m);
+      m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, f.y || 0, (z0 + z1) / 2); S.add(m); // y : sol posé sur un autre
       if (f.sky) continue; // extérieur : pas de plafond
       const c = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ color: 0x24263a }));
       c.rotation.x = Math.PI / 2; c.position.set((x0 + x1) / 2, WALL_H, (z0 + z1) / 2); S.add(c);   // plafond bas des coursives
@@ -94,7 +95,7 @@ export class World {
     for (const [x0, x1, z0, z1, tag] of L.glass || []) col.addBox(x0, x1, z0, z1, tag || 'vitre'); // vitres sans modèle
     for (const s of L.screens || []) this.buildScreen(s);
     for (const g of L.gates || []) this.buildGate(g);
-    for (const w of L.waters || []) this.buildWater(w);
+    for (const w of L.waters || []) this.waters[w.id] = buildWater(this, w, L.waters); // rivières, canaux (systems/Water.js)
     for (const d of L.drones || []) {
       const o = this.game.assets.instance('drone'); S.add(o);
       this.anim.push(t => { const a = t * d.speed + d.phase; o.position.set(d.x + Math.cos(a) * d.r, d.y + Math.sin(t * 3) * 0.15, d.z + Math.sin(a) * d.r); o.rotation.y = -a; });
@@ -169,22 +170,6 @@ export class World {
     o.traverse(m => { if (m.isMesh && m.material.color.r > 0.8 && m.material.color.g < 0.1) beams.push(m); }); // rouge laser
     const [x0, x1, z0, z1] = g.rect;
     this.gates[g.id] = { box: this.game.collision.addBox(x0, x1, z0, z1, 'gate'), beams, open: false };
-  }
-  // canal à niveau d'eau variable : plan d'eau + parois intérieures. levels = hauteurs (y), start = indice.
-  // Le bassin est bloqué (collision) ; la barque le désactive quand l'Ultra est à bord.
-  buildWater(w) {
-    const [x0, x1, z0, z1] = w.rect, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, W = x1 - x0, D = z0 - z1, deep = 2.6;
-    const tex = TEX.eau(W / 3, D / 3);
-    const plane = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.92 }));
-    plane.rotation.x = -Math.PI / 2; this.scene.add(plane);
-    const stone = new THREE.MeshLambertMaterial({ map: TEX.gres(Math.max(W, D) / 4, 1) });
-    for (const [px, pz, sw, ry] of [[x0, cz, D, Math.PI / 2], [x1, cz, D, -Math.PI / 2], [cx, z0, W, Math.PI], [cx, z1, W, 0]]) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(sw, deep), stone); m.position.set(px, -deep / 2, pz); m.rotation.y = ry; this.scene.add(m);
-    }
-    const water = { plane, levels: w.levels, level: w.start ?? 0, y: w.levels[w.start ?? 0], box: this.game.collision.addBox(x0, x1, z0, z1, 'water') };
-    plane.position.set(cx, water.y, cz);
-    this.anim.push(t => { tex.offset.set(Math.sin(t * 0.3) * 0.05, t * 0.02); });
-    this.waters[w.id] = water;
   }
   setWaterLevel(id, level) {
     const w = this.waters[id]; if (!w || w.level === level) return;

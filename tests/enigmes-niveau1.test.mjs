@@ -6,7 +6,7 @@ import { launch, checker } from './helpers.mjs';
 const T = checker('enigmes-niveau1');
 const { browser, h } = await launch(T, { query: 'debug=1&seed=1' });
 const G = fn => h.run(fn);
-const goto = (x, z) => h.run(([x, z]) => Object.assign(window.S3K.player, { x, z, vx: 0, vz: 0 }), [x, z]);
+const goto = (x, z) => h.run(([x, z]) => { Object.assign(window.S3K.player, { x, z, vx: 0, vz: 0 }); }, [x, z]); // ne renvoie rien (le joueur ne se sérialise pas)
 const press = async (code = 'KeyE') => { await h.key(code); await h.skipDialogs(); };
 
 await h.start(); await h.god();

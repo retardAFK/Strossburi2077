@@ -38,7 +38,7 @@ const STYLES = {
 
 export function buildDoor(world, d, wallH) {
   const [x0, x1, z0, z1] = d.rect, w = Math.abs(x1 - x0), dz = Math.abs(z1 - z0);
-  const st = STYLES[d.style] || STYLES.rideau, H = st.h ?? wallH, span = Math.max(w, dz);
+  const st = STYLES[d.style] || STYLES.rideau, H = d.h ?? st.h ?? wallH, span = Math.max(w, dz); // d.h : hauteur propre
   const [rx, ry] = st.rep(span, H);
   const mat = new THREE.MeshLambertMaterial({ map: canvasTex(16, 16, st.tex(d), rx, ry, true) });
   if (st.see) { mat.alphaTest = 0.5; mat.side = THREE.DoubleSide; }

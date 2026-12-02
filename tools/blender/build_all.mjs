@@ -14,7 +14,12 @@ const DECORS = {
   decor_meinau: ['tribune_ext:decor_meinau_ext', 'stade_bol:decor_meinau_bol'],
   decor_port_rhin: ['port:decor_port_rhin'],
   decors_nuit: ['marche2000:decor_marche2000', 'kalt:decor_kalt', 'kalt_exterieur:decor_kalt_ext'],
-  decor_kleber: ['kleber:decor_kleber']
+  decor_kleber: ['kleber:decor_kleber'],
+  abords_stade: ['stade:ma_stade'],
+  abords_quartier: ['tram:ma_tram', 'avenue:ma_avenue', 'talus:ma_talus', 'maisons:ma_maisons'],
+  abords_objets: ['voiture_rouge:ma_voiture_r', 'voiture_bleue:ma_voiture_b', 'voiture_blanche:ma_voiture_w',
+    'voiture_jaune:ma_voiture_j', 'arbre:ma_arbre', 'peuplier:ma_peuplier', 'banc:ma_banc', 'lampadaire:ma_lampadaire'],
+  abords_rive: ['jardins:ma_jardins', 'chantier:ma_chantier', 'centre:ma_centre', 'passerelle:ma_passerelle']
 };
 
 const run = (label, args) => new Promise(ok => {

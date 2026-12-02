@@ -46,8 +46,8 @@ Certains noms viennent des **données** et n'apparaissent pas comme émis ici : 
 | `kalt:cave` | — | `levels/kalt/main.js` | — |
 | `kalt:etage` | `levels/kalt/arrivee.js` | `levels/kalt/etage.js` | — |
 | `kalt:main` | — | `levels/kalt/main.js` | — |
-| `lever:enable:<id>` | `levels/petite-france/rive.js` | `entities/props/Lever.js` | `false` |
-| `lever:used` | `entities/props/Lever.js` | `levels/petite-france/rive.js`<br>`levels/petite-france/salle2.js` | `this.id, this.down` |
+| `lever:enable:<id>` | `levels/meinau-abords/script.js`<br>`levels/petite-france/rive.js` | `entities/props/Lever.js` | `false` |
+| `lever:used` | `entities/props/Lever.js` | `levels/meinau-abords/script.js`<br>`levels/petite-france/rive.js`<br>`levels/petite-france/salle2.js` | `this.id, this.down` |
 | `m2k:rayons` | `levels/marche2000/arriere.js`<br>`levels/marche2000/marchenoir.js` | `levels/marche2000/rayons.js` | — |
 | `m2k:reserve` | `levels/marche2000/rayons.js` | `levels/marche2000/reserve.js` | — |
 | `magnat:landed` | `entities/bosses/MagnatVip.js` | `levels/kalt/piste.js` | `this` |
@@ -82,7 +82,7 @@ Certains noms viennent des **données** et n'apparaissent pas comme émis ici : 
 | `stork:joined` | `entities/props/StorkAllie.js` | — | `self` |
 | `switch:enable:<id>` | `levels/petite-france/salle1.js` | `entities/props/Borne.js` | — |
 | `switch:lock:<id>` | `levels/petite-france/salle1.js`<br>`systems/Puzzle.js` | `entities/props/Borne.js` | — |
-| `switch:on` | `entities/props/Borne.js` | `levels/petite-france/rive.js`<br>`levels/petite-france/salle3.js`<br>`systems/Puzzle.js` | `this` |
+| `switch:on` | `entities/props/Borne.js` | `levels/meinau-abords/script.js`<br>`levels/petite-france/rive.js`<br>`levels/petite-france/salle3.js`<br>`systems/Puzzle.js` | `this` |
 | `switch:reset:<id>` | `systems/Puzzle.js` | `entities/props/Borne.js` | — |
 | `tampon:pris` | `entities/props/TamponOfficiel.js` | `levels/kleber/chalets.js` | `this.id, this` |
 | `target:hint:<id>` | `levels/petite-france/salle4.js` | `entities/props/Cible.js` | `ORDER[n] \|\| null` |

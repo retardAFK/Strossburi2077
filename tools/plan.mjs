@@ -11,13 +11,14 @@ const [id = 'petite-france', outArg, pxArg] = process.argv.slice(2);
 const L = (await import(pathToFileURL(resolve(`src/levels/${id}/layout.js`)).href)).default;
 const S = +pxArg || 6, out = outArg || `tools/_frames/plans/${id}.png`;
 const R = r => ({ x0: Math.min(r[0], r[1]), x1: Math.max(r[0], r[1]), z0: Math.min(r[2], r[3]), z1: Math.max(r[2], r[3]) });
-// cadre : tout ce qui est jouable (sols), hors décors lointains (cliffhanger...)
-const fl = (L.floors || []).map(f => R(f.rect)).filter(r => r.x1 - r.x0 < 90);
+// cadre : tous les sols du niveau
+const fl = (L.floors || []).map(f => R(f.rect));
 const bx = { x0: Math.min(...fl.map(r => r.x0)) - 4, x1: Math.max(...fl.map(r => r.x1)) + 4, z0: Math.min(...fl.map(r => r.z0)) - 4, z1: Math.max(...fl.map(r => r.z1)) + 4 };
 const W = (bx.x1 - bx.x0) * S, H = (bx.z1 - bx.z0) * S;
-const X = x => ((x - bx.x0) * S).toFixed(1), Z = z => ((bx.z1 - z) * S).toFixed(1); // nord (z grand) en haut
-const rect = (r, a) => { const q = R(r); return `<rect x="${X(q.x0)}" y="${Z(q.z1)}" width="${((q.x1 - q.x0) * S).toFixed(1)}" height="${((q.z1 - q.z0) * S).toFixed(1)}" ${a}/>`; };
-const FLOOR = { paves: '#d9cfc4', carrelage: '#e9e4f2', beton: '#c9c9cf', gres: '#e2b9a8', ph_gris: '#d3d3d8', moquette: '#c7b7d9' };
+const X = x => ((x - bx.x0) * S).toFixed(1), Z = z => ((z - bx.z0) * S).toFixed(1); // nord (z négatif) en haut
+const rect = (r, a) => { const q = R(r); return `<rect x="${X(q.x0)}" y="${Z(q.z0)}" width="${((q.x1 - q.x0) * S).toFixed(1)}" height="${((q.z1 - q.z0) * S).toFixed(1)}" ${a}/>`; };
+const FLOOR = { paves: '#d9cfc4', carrelage: '#e9e4f2', beton: '#c9c9cf', gres: '#e2b9a8', ph_gris: '#d3d3d8', moquette: '#c7b7d9',
+  herbe: '#a9d99a', asphalte: '#9a9ca8', dalles: '#e4ded4', gravier: '#e8dcc0', terre: '#d2bb98' };
 const DOOR = { rideau: '#7a7f92', palissade: '#b98a52', grille: '#4a5068', porte: '#a8322d' };
 const parts = [];
 for (const f of L.floors || []) parts.push(rect(f.rect, `fill="${FLOOR[f.tex] || '#dcdcdc'}"`));
@@ -33,7 +34,7 @@ const zoneLabels = [];
 for (const z of L.zones || []) {
   const q = R(z.rect); if (q.x1 - q.x0 > 90) continue;
   parts.push(rect(z.rect, 'fill="none" stroke="#241a30" stroke-width="1.5" stroke-dasharray="6 4"'));
-  zoneLabels.push(`<text x="${X(q.x0 + 0.5)}" y="${(+Z(q.z1) + 13).toFixed(1)}" font-size="12" font-weight="700" fill="#241a30">${z.id}</text>`);
+  zoneLabels.push(`<text x="${X(q.x0 + 0.5)}" y="${(+Z(q.z0) + 13).toFixed(1)}" font-size="12" font-weight="700" fill="#241a30">${z.id}</text>`);
 }
 const dot = (x, z, col, txt, r = 5) => parts.push(`<circle cx="${X(x)}" cy="${Z(z)}" r="${r}" fill="${col}" stroke="#000" stroke-width="1"/>` +
   (txt ? `<text x="${(+X(x) + 7).toFixed(1)}" y="${(+Z(z) + 4).toFixed(1)}" font-size="10" fill="#000">${txt}</text>` : ''));

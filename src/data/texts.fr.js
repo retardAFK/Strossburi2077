@@ -340,12 +340,15 @@ export const TEXTS = {
     opening: [`Strasbourg, 2026. La Meinau.`, "Le jour où BlingCo rachète le club. Le jour où tout commence.", "Cette fois, l'Ultra arrive avant eux."],
     end: ['MEINAU LIBÉRÉE', 'Les anciens du kop rejoignent la résistance. Suite : le Port du Rhin.']
   },
-  // niveau 2 : la Meinau, abords du stade (maquette grise, brief docs/designs/brief-greybox-meinau.md)
+  // niveau 2 : la Meinau, abords du stade (brief docs/designs/brief-greybox-meinau.md, habillé en toon le 02/12)
   meinauAbords: {
     subtitle: 'NIVEAU 2 : LA MEINAU, LES ABORDS DU STADE (2026)',
     rooms: { tram: 'ARRIVÉE TRAM KRIMMERI', parking: 'LE PARKING OUEST', parvis: 'LE PARVIS SUD · FILE DES PORTIQUES',
       berge: 'LA BERGE DU RHIN TORTU', parc: "LE PARC DE L'EXTENWOERTHFELD", terrain: 'LE TERRAIN VAGUE · CHANTIER BLINGCO',
-      centre: "LE CENTRE D'ENTRAÎNEMENT", nord: 'LES ABORDS DU STADE' },
+      centre: "LE CENTRE D'ENTRAÎNEMENT", nord: 'LES ABORDS DU STADE', jardins: 'LES JARDINS FAMILIAUX',
+      riveEst: 'LA RIVE EST DU RHIN TORTU' },
+    graffiti: ['LE KOP, PAR ICI'],
+    parcelleOpen: ['PARCELLE LIBÉRÉE', 'RENDUE AUX JARDINIERS'], pontOpen: ['PORTAIL DU PONT OUVERT', 'RACCOURCI ENTRE LA RIVE EST ET LE PARC'],
     ads: [['BLINGCO ARENA', 'PORTIQUES : PRÉSENTEZ VOTRE SCORE DE CRÉDIT'], ['ABONNEMENT', 'PREMIUM+ : 89 BC / MATCH'],
       ['PROJET BLINGCO', 'ICI, VOTRE FUTUR PARKING VIP']],
     portiqueOpen: ['PORTIQUE A COUPÉ', "L'ENTRÉE DU PARVIS EST LIBRE"], raccourci: ['RACCOURCI OUVERT', 'ISSUE DE SECOURS C'],

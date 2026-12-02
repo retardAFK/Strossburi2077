@@ -24,7 +24,7 @@ Branche `style/toon-ww`, rien n'est poussé sans validation. Style : `docs/desig
 | Niveau | Linéarité (1 couloir … 5 ouvert) | Gris / placeholders |
 |---|---|---|
 | Petite France | 1 : portes qui se referment, aucune bifurcation | décor déjà en .glb ; pile du pont, four, façade du cliffhanger en blocs |
-| Meinau abords | 3 : 3 entrées, mais rien à découvrir ; fuite au nord du stade | tout en blocs gris étiquetés ; 5 figurants placeholders |
+| Meinau abords | 3 : 3 entrées, mais rien à découvrir ; fuite au nord du stade | tout en blocs gris étiquetés ; 5 figurants placeholders (**refait le 02/12**, voir plus bas) |
 | Meinau intérieur | 3 : anneau et verrous à l'arc ; loges vides, kop en cul-de-sac | tout en blocs gris ; ancien du kop, le kop, buvetiers |
 | Port du Rhin | 1 : chaque passage fermé par l'étape d'avant | décor en toile de fond seulement ; grues invisibles ; docker, marinière, mouette |
 | Marché 2000 | 2 : 2 routes vers les rayons, le reste droit | intérieur générique ; cliente, employé, SCN |
@@ -65,6 +65,15 @@ Plan vu de dessus : `node tools/plan.mjs petite-france`.
 - **Boucle de la berge** à sens unique (rive est → terrain vague).
 - Habillage : `decor_meinau_ext` pour le stade, tram, parking, parc, berge, chantier, en toon.
 
+**Fait (02/12/2026)** : décor toon complet (`tools/blender/abords_{stade,quartier,objets,rive}.py` → 17 modèles `ma_*.glb`,
+posés par `layout-decor.js`) : stade (tribune sud en fuselages, bardage beige et pylônes, portique BlingCo), tram à l'arrêt
+Krimmeri et avenue de Colmar, talus de la voie ferrée, maisons du sud, voitures, arbres, jardins familiaux, chantier, centre
+d'entraînement, deux passerelles. Sols de jour (herbe, enrobé, dalles, gravier, terre). Fuites fermées (nord du stade, deux trous du
+Rhin tortu, sud du centre). Rhin tortu en plans d'eau continus (`systems/Water.js`). **Retour au bretzel** : la parcelle saisie
+par BlingCo dans les jardins (borne au milieu, hors de portée à pied et de l'écharpe → grille, écharpe, soin). **Boucle** : la rive
+est (chemin gardé le long du centre) mène au pont du parc, verrouillé côté rive est (levier). Indice de l'entrée C : graffiti
+« LE KOP, PAR ICI » près de l'alcôve. Reste : les figurants (supporters, habitante, jardinier) en placeholders, en attente de planche.
+
 ### 3. Meinau, intérieur
 - **Les deux branches de l'anneau demandent l'arc** : terminal déplacé dans les sous-sols, derrière le verrou
   (c'est la boucle du plan validé, « terminal sous-sols »).
@@ -97,6 +106,8 @@ Plan vu de dessus : `node tools/plan.mjs petite-france`.
 - Pas de secret dans le caveau sous la statue (sépulture).
 
 ## À valider par Maxime
+**Validé le 02/12/2026** : tous les designs faits jusque-là (style toon des 72 modèles, écharpe, rive ouest de la
+Petite France, décor des abords de la Meinau : planches `abords_{stade,quartier,objets,rive}`).
 - Le plan ci-dessus, niveau par niveau (captures avant / après à chaque niveau).
 - Les faits historiques ajoutés (pont du Faisan, barrage Vauban, stade) avant affichage.
 - Les nouveaux designs de personnages (docker, marinière, anciens du kop, buvetiers, public…).

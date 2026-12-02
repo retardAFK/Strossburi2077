@@ -136,8 +136,10 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
 - **Pivots nommés obligatoires** (empties) pour l'animation procédurale :
   `root, pelvis, torso, head, hipN/hipF, kneeN/kneeF, shN/shF, elN/elF, handN/handF`
   (N = côté proche, F = côté éloigné). Le personnage regarde vers +X dans Blender.
-- Style : low poly, arêtes arrondies (`rbox`), couleurs franches, motifs en petites textures (`tex:`),
-  shading plat (`flatShading`) dans le jeu.
+- Style **toon** (défaut depuis le 02/12/2026, fiche `docs/designs/style-toon.md`) : low poly aux arêtes arrondies (`rbox`),
+  couleurs franches, proportions de dessin animé, cel-shading 2 tons et contour encré (planches Eevee ; en jeu
+  `core/Toon.js`, réglages `TUNING.toon`, `TUNING.toon.on = false` pour l'ancien rendu). Ancien rendu des planches :
+  `S3K_STYLE=classic`. Tout régénérer (modèles + planches) : `node tools/blender/build_all.mjs [script ...]`.
 - Chaque nouveau design est d'abord **rendu en planche de présentation** et validé avant d'être intégré.
 
 ## 7. Où en est-on

@@ -3,7 +3,21 @@ export const TUNING = {
   // manette (disposition standard) : zone morte radiale, courbe de réponse (>1 = plus doux au centre),
   // vibrations : activées par défaut, déclenchées quand la secousse caméra dépasse rumbleFrom
   pad: { deadzone: 0.18, curve: 1.6, rumble: true, rumbleFrom: 0.25, rumbleMs: 160 },
-  render: { width: 480, height: 270, fov: 55, fogNear: 14, fogFar: 40 },
+  render: { width: 854, height: 480, fov: 55, fogNear: 14, fogFar: 40 },
+  // style toon (core/Toon.js) : cel-shading 2 tons (seuil edge ± soft sur dot(normale, lumière) ; shadow = part de
+  // lumière directe gardée côté ombre), lumières du décor (ciel / sol + soleil), contour encré autour des silhouettes
+  // (threshold = écart relatif de profondeur avec le voisin, ink = assombrissement de la couleur du premier plan)
+  toon: {
+    on: true, shadow: 0.32, edge: 0.12, soft: 0.03,
+    hemi: { sky: 0xdfe6ff, ground: 0x5a4a78, i: 0.85 }, key: { color: 0xfff0d8, i: 1.6, pos: [5, 12, 7] },
+    outline: { on: true, threshold: 0.12, strength: 0.92, ink: [0.2, 0.15, 0.28] },
+    // matières procédurales en aplats (systems/Textures.js) : tolérance du lissage (0-1), passes, agrandissement
+    texTol: 0.1, texPasses: 2, texScale: 4,
+    smoothUpscale: true, // image du jeu agrandie lissée plutôt qu'en gros pixels
+    blob: { color: 0x1a1030, opacity: 0.32, size: 1.3 }, // ombre ronde sous les personnages (rayon = size x rayon de collision)
+    // ciels de nuit trop noirs (luminance linéaire < below) : tirés vers un bleu nuit de dessin animé (part k)
+    night: { below: 0.02, color: 0x22356e, k: 0.55 }
+  },
   player: {
     hp: 6, speed: 8, lockSpeed: 6, radius: 0.55, invulnAfterHit: 1.0,
     roll: { speed: 15, duration: 0.38, invuln: 0.4 },
@@ -68,8 +82,8 @@ export const TUNING = {
   arc: {
     cooldown: 0.6, range: 25, speed: 40, radius: 0.12, dmg: 1, knock: 3, aimSpeed: 0.5, stuck: 1.5, ammoMax: 10, height: 1.5,
     shotPose: 0.35, // s : l'arc reste en main après un tir sans visée
-    back: { pos: [-0.42, 0.12, 1.6], rot: [32, 0, 90], torsoZ: 1.02 },
-    hand: { pos: [0.55, 1.4, 0.22] }
+    back: { pos: [-0.42, 0.12, 1.28], rot: [32, 0, 90], torsoZ: 0.78 }, // torsoZ = HIP_H de tools/blender/ultra.py
+    hand: { pos: [0.5, 1.1, 0.22] }
   },
   // ASR-67 (boss du niveau 1) : PV, seuils de phase, cadence, tickets, plats brûlants, charge, flammes du four
   asr: {
@@ -132,7 +146,7 @@ export const TUNING = {
   // ---------------------------------------------------------------- niveau 3 : Port du Rhin (2026)
   // gaffe-grappin : portée, vitesses (aller, retour, Ultra tiré vers un anneau), recharge, étourdissement des sbires tirés
   gaffe: { range: 13, speed: 28, back: 34, zip: 15, cooldown: 0.3, height: 1.3, hitR: 0.7, enemyPull: 5, stun: 1.6,
-    hand: { pos: [0.15, 1.05, 0.35] }, scale: 1 },
+    hand: { pos: [0.42, 1.1, 0.37] }, scale: 1 }, // hand : poignée dans la main de l'Ultra toon (garde)
   // objets qu'on tire au grappin (conteneurs, caisses) : pas par traction (m), vitesse de glissement
   pull: { step: 4, speed: 7 },
   // agent immobilier-clone : pancartes VENDU plantées (toutes les n s, max par agent), pancarte sur l'Ultra (s)

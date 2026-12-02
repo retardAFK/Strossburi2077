@@ -14,7 +14,7 @@ const P = TUNING.promoteur;
 export class Promoteur extends Enemy {
   constructor(game, opts) {
     super(game, { ...opts, r: 1.3, hp: P.hp, model: 'promoteur', scale: P.scale });
-    Object.assign(this, { isBoss: true, baseScale: P.scale, lookY: 3, hitY: 1.6, phase: 0, cd: P.dropEvery, kind: 0 });
+    Object.assign(this, { isBoss: true, baseScale: P.scale, lookY: 3.1, hitY: 1.6, phase: 0, cd: P.dropEvery, kind: 0 });
     this.home = { x: this.x, z: this.z };
     // préfabriqué suspendu au crochet de la grue : il disparaît quand il le largue, réapparaît ensuite
     this.held = []; this.obj.userData.J.hook?.traverse(n => { if (/^prefab/.test(n.name)) this.held.push(n); });

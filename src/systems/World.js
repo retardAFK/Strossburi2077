@@ -26,8 +26,14 @@ export class World {
   build() {
     const L = this.layout, S = this.scene, col = this.game.collision;
     this.game.renderer.setAtmosphere(L.bg, L.fog[0], L.fog[1]);
-    S.add(new THREE.HemisphereLight(0xc8d8ff, 0x201838, 0.9));
-    const key = new THREE.DirectionalLight(0xffffff, 0.5); key.position.set(4, 12, 6); S.add(key);
+    const T = TUNING.toon; // toon : soleil plus fort, il dessine la limite lumière / ombre
+    if (T.on) {
+      S.add(new THREE.HemisphereLight(T.hemi.sky, T.hemi.ground, T.hemi.i));
+      const key = new THREE.DirectionalLight(T.key.color, T.key.i); key.position.set(...T.key.pos); S.add(key);
+    } else {
+      S.add(new THREE.HemisphereLight(0xc8d8ff, 0x201838, 0.9));
+      const key = new THREE.DirectionalLight(0xffffff, 0.5); key.position.set(4, 12, 6); S.add(key);
+    }
     for (const f of L.floors) {
       const [x0, x1, z0, z1] = f.rect, w = x1 - x0, d = z0 - z1;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ map: TEX[f.tex](w / 4, d / 4) }));

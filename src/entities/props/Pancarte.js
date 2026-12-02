@@ -10,7 +10,7 @@ export class Pancarte extends Entity {
     this.onPlayer = onPlayer; this.face = Math.random() * Math.PI * 2; this.isPancarte = true;
     if (onPlayer) { // dans le dos de l'Ultra, de travers
       const t = game.player.obj.userData.J.torso || game.player.obj;
-      t.add(this.obj); this.obj.position.set(-0.25, 0.1, 0); this.obj.rotation.set(0.3, Math.PI / 2, 0.2);
+      t.add(this.obj); this.obj.position.set(-0.38, 0.1, 0); // derrière la capuche de l'Ultra toon this.obj.rotation.set(0.3, Math.PI / 2, 0.2);
     } else this.sync();
     this.fall = 0;
   }

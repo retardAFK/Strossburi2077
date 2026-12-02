@@ -1,6 +1,7 @@
 // Chargement des modèles Blender (.glb embarqués dans le build) et instanciation.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { TUNING } from '../data/tuning.js';
 
 export class Assets {
   constructor() { this.protos = {}; this.loader = new GLTFLoader(); }
@@ -14,7 +15,8 @@ export class Assets {
           if (!o.isMesh) return;
           const old = o.material;
           if (old.map) { old.map.magFilter = old.map.minFilter = THREE.NearestFilter; }
-          o.material = new THREE.MeshLambertMaterial({ color: old.color, map: old.map || null, flatShading: true });
+          // toon : on garde les normales exportées par Blender (arrondis lisses, aplats nets)
+          o.material = new THREE.MeshLambertMaterial({ color: old.color, map: old.map || null, flatShading: !TUNING.toon.on });
         });
         this.protos[name] = g.scene; ok();
       }, ko);

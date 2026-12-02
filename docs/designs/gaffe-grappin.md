@@ -7,7 +7,7 @@ Modèle : `assets/models/gaffe_grappin.glb` (généré par `tools/blender/gaffe_
 - Perche de marinier en bois, bagues d'acier, prise en ruban satin bleu-blanc, embout acier.
 - Treuil SCN bricolé : tambour acier, corde bleu-blanc enroulée, manivelle à poignée rouge, colliers de serrage, scotch.
 - Crochet de marinier en acier (pointe + croc recourbé), **détachable** : au tir il part, relié par la corde bleu-blanc.
-- Longueur ≈ 1,8 (l'Ultra ≈ 1,95).
+- Longueur ≈ 2,1 pour un Ultra de 2,24 de haut (mesures du style toon, 02/12/2026).
 
 ## Pivots
 `root` (prise main, à accrocher à `handN` de l'Ultra) · `hook` (crochet, se détache au tir) · `rope_start` (sortie de corde)

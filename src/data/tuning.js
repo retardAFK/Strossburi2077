@@ -65,6 +65,8 @@ export const TUNING = {
   puzzle: { pfBornesTime: 6, pfCiblesTime: 9 }, // Petite France : 3 bornes en 6 s (salle 1), 3 cibles en 9 s (salle 4)
   plaque: { useRange: 2.2, glitchTime: 1.2 }, // plaques historiques : portée de E, durée du glitch (s)
   water: { speed: 0.6 }, // montée / descente de l'eau (m/s)
+  // écharpe à collectionner : hauteur du modèle (bas), hauteur du marqueur gris, rotation (rad/s), flottement (m, rad/s)
+  echarpeObjet: { y: 0.45, greyY: 0.9, spin: 2, bob: 0.08, bobSpeed: 3 },
   door: { speed: 1.2, swing: 1.75 }, // portes du décor : part de l'animation par seconde, angle d'ouverture d'un battant (rad)
   // barque-plateforme : vitesse (m/s), demi-longueur / demi-largeur du pont, hauteur du pont au-dessus de l'eau
   boat: { speed: 3.2, halfLen: 1.5, halfWid: 0.65, deck: 0.3, useRange: 2.4, helmBias: 2 }, // helmBias : priorité basse de « larguer »

@@ -17,7 +17,7 @@ export function salle3(game, { T, W, E }) {
     if (i === 2) { game.hud.showBoss(T.videur.name); game.hud.setBoss(1); game.say(T.videur.intro); }
   };
 
-  // entrée dans l'arène : la porte du péage se referme, vague 1
+  // entrée dans l'arène : la porte du péage se referme le temps des vagues, vague 1
   const enter = game.trigger([2, 22, -114, -117], () => {
     W.setDoor('peage', false);
     game.setCheckpoint(12, -115, PI / 2);
@@ -54,6 +54,7 @@ export function salle3(game, { T, W, E }) {
   const freed = () => {
     done = true;
     game.hud.showBoss(null);
+    W.setDoor('peage', true); // l'arène se rouvre : retour possible vers le quai haut
     E.emit('pnj:show:winstubiere3');
     game.say(T.freed);
   };

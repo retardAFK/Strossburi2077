@@ -150,7 +150,10 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   arène, 3 vagues, coffre → bretzel-boomerang, puis Videur-Maître d'hôtel en combat-tuto du bretzel, borne sur pile,
   plaque 3), salle 4 (Barrage Vauban « Rooftop Premium » : cibles-TPE dans l'ordre des néons, indices progressifs,
   écran du PDG, plaque 4), salle 5 (boss ASR-67 en 3 phases, puis cliffhanger SCN → « Strasbourg, 2026 », « À suivre »).
-  Un fichier de script par salle (`salle1.js` … `salle5.js`).
+  Un fichier de script par salle (`salle1.js` … `salle5.js`). **Rive ouest** (exploration facultative, refonte du 02/12/2026,
+  `layout-rive.js` + `rive.js`) : rue du Bain-aux-Plantes depuis le quai A, place Benjamin-Zix (terrasse sous licence),
+  cour de la winstub (rouvre quand la winstubière est libérée), bord de l'Ill (borne sur pile au bretzel → cave),
+  passerelle vers le barrage (levier : raccourci en boucle), 3 écharpes. Les portes se rouvrent après les vagues.
   Boss : `bosses/PhasedBoss.js` (générique : phases par PV, garde de face, point faible) → `bosses/Asr67.js`.
   Cinématiques : `game.playCutscene(plans, sous-titres, suite)` ; HUD : 'hud:fade', 'hud:glitch', 'hud:cinema'.
   Objet : `items/BretzelBoomerang.js` via `systems/Inventory.js` (clic droit si rien n'est verrouillé, sinon F).
@@ -202,7 +205,7 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
 - Tests (filet anti-régression) : `npm test` = build + `tests/run-all.mjs` (Chrome installé piloté par
   `playwright-core`, sans fenêtre). `niveau1` (parcours complet via F2), `boss-asr67` (graine `?seed=1`,
   instantané des réglages `tests/snapshots/asr67.json`, mise à jour volontaire : `npm run test:update-snapshots`),
-  `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `marche2000`, `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
+  `petite-france-rive` (rive ouest), `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `marche2000`, `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
   visée, munitions, tactile). Outils communs : `tests/helpers.mjs`. Sans Chrome installé (conteneur) :
   `CHROME_PATH=<binaire Chromium> npm test`.
   Toute PR garde `npm test` vert ; une PR qui touche `entities/bosses/` met à jour le test du boss.

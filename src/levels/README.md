@@ -5,7 +5,7 @@ et `types` (les classes que layout et script peuvent créer). Le niveau est choi
 
 | Dossier | Niveau |
 |---|---|
-| `petite-france/` | Niveau 1, Petite France (futur) : `layout.js` (données), `script.js` qui branche `salle1.js` … `salle5.js` |
+| `petite-france/` | Niveau 1, Petite France (futur) : `layout.js` (données, + `layout-rive.js` pour la rive ouest), `script.js` qui branche `salle1.js` … `salle5.js` et `rive.js` (exploration facultative) |
 | `meinau-abords/` | Niveau 2, la Meinau en 2026, abords du stade (maquette grise) : `layout.js` (zones ouvertes, bords fermés, entrées A/B/C), `script.js` (stewards du parvis → portique A, borne du parking → issue C, grille B fermée, PNJ) |
 | `meinau/` | Niveau 3, la Meinau en 2026, intérieur du stade (maquette grise) : `arrivee.js` (entrée A/B/C de la sauvegarde, stewards, buvettes, verrous Arc-Drapeau), `local.js` (Arc-Drapeau, tuto de tir), `kop.js` (tifo, tribune ouest), `acces.js` (tifo + terminal → tunnel), `pelouse.js` (boss Egboehly) ; répliques dans `data/dialogues/meinau.fr.js` |
 | `port-rhin/` | Niveau 3, le Port du Rhin en 2026 (maquette grise) : `quai.js` (agents, palissade), `moulin.js` (gaffe-grappin, bief, caisse), `conteneurs.js` (conteneur, grues au-dessus des péniches), `chantier.js` (boss le Promoteur) |

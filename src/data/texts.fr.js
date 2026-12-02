@@ -173,7 +173,10 @@ export const TEXTS = {
       ruelle: 'PETITE FRANCE · RUELLE SOUS LICENCE', foodcourt: 'QUARTIER DES TANNEURS · « FOOD COURT PREMIUM »', terrasse: 'TERRASSE (ACCÈS PAYANT)',
       ecluse: "L'ÉCLUSE · « PASSAGE PREMIUM »", canal: 'CANAL · BARQUE AUTONOME (2 BC / MIN)', quaiHaut: 'QUAI HAUT',
       peage: 'PONTS COUVERTS · « PÉAGE PATRIMOINE »', ponts: 'PONTS COUVERTS · ARÈNE DU PÉAGE', sortie3: 'VERS LE BARRAGE VAUBAN',
-      barrage: 'BARRAGE VAUBAN · « ROOFTOP PREMIUM »', cuisine: 'SOUS LE BARRAGE · CUISINE AUTOMATISÉE', meinau: ''
+      barrage: 'BARRAGE VAUBAN · « ROOFTOP PREMIUM »', cuisine: 'SOUS LE BARRAGE · CUISINE AUTOMATISÉE', meinau: '',
+      bainPlantes: 'RUE DU BAIN-AUX-PLANTES · « COLOMBAGES® »', zix: 'PLACE BENJAMIN-ZIX · TERRASSE SOUS LICENCE',
+      cour: 'LA COUR DE LA WINSTUB', quaiOuest: "BORD DE L'ILL · « VUE PREMIUM »", cave: 'UNE CAVE DE TANNEUR',
+      passerelle: 'PASSERELLE DU BARRAGE'
     },
     ads: [
       ['FOOD COURT PREMIUM', 'EXPÉRIENCE AUTHENTIQUE®'],
@@ -190,7 +193,10 @@ export const TEXTS = {
       ['PAIEMENT SANS CONTACT', 'SUIVEZ LES NÉONS'],
       ['SERVEUR CENTRAL', 'BLINGCO · ACCÈS RACINE'],
       ['CUISINE AUTOMATISÉE', '0 HUMAIN · 100 % MARGE'],
-      ['STADE DE LA MEINAU', 'STRASBOURG']
+      ['STADE DE LA MEINAU', 'STRASBOURG'],
+      ['PLACE BENJAMIN-ZIX®', 'TERRASSE : 15 BC / CHAISE'],
+      ['WINSTUB FERMÉE', 'FONDS RACHETÉ PAR BLINGCO'],
+      ['VUE SUR LES PONTS', '5 BC / REGARD']
     ],
     intro: [
       { who: "L'ULTRA", txt: "La Petite France, de nuit. Avant, ça sentait le bois mouillé et la tarte flambée. Maintenant ça sent le terminal de paiement." },

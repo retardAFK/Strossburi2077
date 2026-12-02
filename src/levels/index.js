@@ -137,6 +137,7 @@ import marco_ceklair from '../../assets/models/marco_ceklair.glb';
 import cadeau_interdiction from '../../assets/models/cadeau_interdiction.glb';
 import cadeau_billet from '../../assets/models/cadeau_billet.glb';
 import decor_kleber from '../../assets/models/decor_kleber.glb';
+import echarpe from '../../assets/models/echarpe.glb';
 
 export const DEFAULT_LEVEL = 'petite-france'; // l'ancien prototype reste accessible avec ?level=meinau-ouest
 // Partie 1, dans l'ordre (docs/decisions.md). Seuls les niveaux déjà inscrits dans LEVELS sont joués ;
@@ -154,18 +155,19 @@ export const LEVELS = {
     models: { ultra, serveur, sommelier, terminal, pf_maison_a, pf_maison_b, pf_maison_b_licence, pf_maison_c,
       pf_quai, pf_lampadaire, pf_compteur, pf_borne, pf_herse_laser, pnj_celle_du_stade,
       pnj_winstubiere, pf_pont, pf_barque, pf_vanne, pf_levier, pf_cage, drone, pf_tour_peage, pf_coffre, bretzel_boomerang,
-      pf_cible_tpe, pf_vitre, pf_arche_barrage, asr, pnj_celui_du_stade },
+      pf_cible_tpe, pf_vitre, pf_arche_barrage, asr, pnj_celui_du_stade, echarpe },
     types: { serveur: Serveur, sommelier: Sommelier, terminal: Terminal, borne: Borne, plaque: Plaque,
-      barque: Barque, lever: Lever, pnj: Pnj, coffre: Coffre, videur: VideurMaitreHotel, cible: Cible, asr: Asr67 }
+      barque: Barque, lever: Lever, pnj: Pnj, coffre: Coffre, videur: VideurMaitreHotel, cible: Cible, asr: Asr67,
+      echarpe: EcharpeMarqueur }
   },
   'meinau-abords': {
     layout: abordsLayout, script: abordsScript, texts: TEXTS.meinauAbords, subtitle: TEXTS.meinauAbords.subtitle,
-    models: { ultra, steward_robot, bretzel_boomerang, terminal },
+    models: { ultra, steward_robot, bretzel_boomerang, terminal, echarpe },
     types: { steward: StewardRobot, figurant: Figurant, terminal: Terminal, echarpe: EcharpeMarqueur, objet: ObjetQuete }
   },
   meinau: {
     layout: mei2Layout, script: mei2Script, texts: TEXTS.meinau, subtitle: TEXTS.meinau.subtitle,
-    models: { ultra, steward_robot, egboehly, arc_drapeau, bretzel_boomerang, pf_cible_tpe, pf_herse_laser, terminal },
+    models: { ultra, steward_robot, egboehly, arc_drapeau, bretzel_boomerang, pf_cible_tpe, pf_herse_laser, terminal, echarpe },
     types: { steward: StewardRobot, egboehly: Egboehly, figurant: Figurant, crochet: Crochet, ecran: EcranGeant,
       tifo: TifoGeant, caisse: CaisseFleches, cible: Cible, terminal: Terminal, echarpe: EcharpeMarqueur }
   },

@@ -50,6 +50,14 @@ Contrainte moteur : le sol est plat (y = 0). Un « étage » = une zone à part,
 - **Carrefour** : une ruelle optionnelle avant l'écluse, avec des enseignes en fer forgé « sous licence » à restaurer.
 - Habillage : pile du pont, four, Serveur central ; façade du cliffhanger avec `decor_meinau_ext`.
 
+**Fait (02/12/2026)** : la **rive ouest** (`layout-rive.js` + `rive.js`, test `petite-france-rive`), branche facultative
+depuis le quai A de l'écluse : rue du Bain-aux-Plantes → place Benjamin-Zix (carrefour, terrasse sous licence : 3 sbires,
+écharpe) → cour de la winstub (fermée tant que la winstubière est en cage, écharpe + soin) → bord de l'Ill (2 serveurs,
+rambarde) → cave de tanneur (borne sur la pile, au bretzel : écharpe) → passerelle vers le barrage (grille ouverte au levier
+côté barrage : boucle). Portes de l'entrée et du péage rouvertes après les vagues. Écharpe en .glb (`tools/blender/echarpe.py`).
+Reste : recoin à la barque, enseignes en fer forgé, habillage de la pile, du four et de la façade du cliffhanger.
+Plan vu de dessus : `node tools/plan.mjs petite-france`.
+
 ### 2. Meinau, abords (2026)
 - Garder les 3 entrées (A portique, B accréditation, C raccourci) ; fermer la fuite nord.
 - **Retour au bretzel** : bornes derrière les clôtures du parc et des jardins (cabanes, écharpe, soin).

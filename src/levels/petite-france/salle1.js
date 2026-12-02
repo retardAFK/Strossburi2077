@@ -12,7 +12,7 @@ export function salle1(game, { T, W, E }) {
     game.say(T.intro);
   });
 
-  // entrée dans le food court : le rideau tombe derrière l'Ultra, vague 1
+  // entrée dans le food court : le rideau tombe derrière l'Ultra le temps des vagues, vague 1
   const enterFoodCourt = game.trigger([-9, 9, -20, -24], () => {
     W.setDoor('entree', false);
     game.setCheckpoint(0, -21, PI / 2);
@@ -33,6 +33,7 @@ export function salle1(game, { T, W, E }) {
   const time = TUNING.puzzle.pfBornesTime;
   game.add(new TimedSwitchGroup(game, { group: 'bornes', time }));
   game.onGroupCleared('vague2', () => {
+    W.setDoor('entree', true); // le rideau remonte : on peut revenir dans la ruelle
     game.setCheckpoint(0, -30, PI / 2);
     game.say(T.herse.map(l => ({ ...l, txt: l.txt.replace('{t}', time) })));
     E.emit('switch:enable:bornes');
@@ -52,6 +53,6 @@ export function salle1(game, { T, W, E }) {
     enterFoodCourt.done = true; W.setDoor('entree', false);
     for (const e of game.entities) if (e.isEnemy && e.alive) e.takeHit(99, 0, 1, 5, null);
     if (id === 'salle1-enigme') E.emit('switch:enable:bornes');
-    else { E.emit('switch:lock:bornes'); W.setGate('herse', true); }
+    else { E.emit('switch:lock:bornes'); W.setGate('herse', true); W.setDoor('entree', true); }
   });
 }

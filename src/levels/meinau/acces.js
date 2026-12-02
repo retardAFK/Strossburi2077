@@ -1,5 +1,5 @@
-// Meinau intérieur : l'accès pelouse par le tunnel sud. Il faut le tifo déployé (kop) ET le terminal de la coursive
-// est piraté, dans n'importe quel ordre (le plan suggère tifo puis terminal) → la herse du tunnel se lève.
+// Meinau intérieur : l'accès pelouse par le tunnel sud. Il faut le tifo déployé (kop) ET le terminal des sous-sols
+// piraté (derrière le verrou Arc-Drapeau), dans n'importe quel ordre → la herse du tunnel se lève.
 const PI = Math.PI;
 
 export function acces(game, { T, W, E }) {

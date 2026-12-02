@@ -23,6 +23,10 @@ Jetons de touches : `{use}`, `{attack}`… (remplacés en jeu par la touche de l
 | mei.kop.2 | TUTO | Tire les flèches-bannières sur les crochets dans l'ordre des couleurs de l'écran. Une caisse de bannières se recharge à côté. | ok | auto — à relire par Maxime |
 | mei.kop.fail | UN ANCIEN DU KOP | Mauvais ordre, tout retombe ! Regarde l'écran, il repasse la séquence. | ok | auto — à relire par Maxime |
 | mei.kop.ok | LE KOP | PAS À VENDRE ! PAS À VENDRE ! | ok | auto — à relire par Maxime |
+| mei.loges | L'ULTRA | Les loges VIP. Les souvenirs du club en vitrine, avec une étiquette « à vendre ». Et ce pupitre, il pilote quoi, au juste ? | draft | brouillon (refonte exploration, 02/12/2026) |
+| mei.soussols | L'ULTRA | Les sous-sols. BlingCo a branché ses serveurs à côté de la chaudière du stade. Et voilà leur terminal. | draft | brouillon (refonte exploration, 02/12/2026) |
+| mei.vomitoire.ferme | L'ULTRA | Le vomitoire du kop, fermé côté coursive. Le levier doit être de l'autre côté, dans la tribune. | draft | brouillon (refonte exploration, 02/12/2026) |
+| mei.vomitoire.ouvert | L'ULTRA | Vomitoire ouvert : du kop, on file droit dans la coursive sud, à deux pas du tunnel. | draft | brouillon (refonte exploration, 02/12/2026) |
 | mei.boss.1 | EGBOEHLY | Charmant, ce petit tifo. Je l'achète. J'achète tout : le club, la pelouse, et vos chants en abonnement. | ok | auto — à relire par Maxime |
 | mei.boss.2 | EGBOEHLY | Cinq clubs, une seule loge. C'est ça, la multipropriété : vous perdez partout, je gagne partout. | ok | auto — à relire par Maxime |
 | mei.boss.3 | UN ANCIEN DU KOP | Ses têtes repoussent ! Assomme-en une, puis plante-lui une bannière dedans : elle ne se relèvera plus. | ok | auto — à relire par Maxime |

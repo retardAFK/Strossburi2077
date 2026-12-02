@@ -151,7 +151,27 @@ export const TEX = {
     for (let y = 0; y < 32; y += 8) for (let x = 0; x < 32; x += 8) { g.fillStyle = ['#d2cbbf', '#cbc4b7', '#d8d1c5'][(x + y * 3) / 8 % 3]; g.fillRect(x, y, 8, 8); }
     g.fillStyle = '#b4ada2'; for (let i = 0; i < 32; i += 8) { g.fillRect(0, i, 32, 1); g.fillRect(i, 0, 1, 32); }
   }, rx, ry, true),
-  riviere: (rx, ry) => speckle(rx, ry, '#3f8fc8', ['#6fb6e6', '#2f78b0', '#e8f6ff'], 18, 5)
+  riviere: (rx, ry) => speckle(rx, ry, '#3f8fc8', ['#6fb6e6', '#2f78b0', '#e8f6ff'], 18, 5),
+  // Meinau 2026, intérieur (de jour) : pelouse tondue en bandes de 2 m, béton clair des coursives (joints de 4 m),
+  // enceinte en béton peinte par les supporters (bandeau bleu et blanc, plinthe), faïence des vestiaires (carreaux de 50 cm)
+  pelouse: (rx, ry) => canvasTex(32, 32, g => {
+    g.fillStyle = '#5cb446'; g.fillRect(0, 0, 32, 32); g.fillStyle = '#4ea23b'; g.fillRect(16, 0, 16, 32);
+  }, rx, ry, true),
+  coursive: (rx, ry) => canvasTex(32, 32, g => {
+    g.fillStyle = '#c4bdb0'; g.fillRect(0, 0, 32, 32);
+    for (let i = 0; i < 40; i++) { g.fillStyle = Math.random() < 0.5 ? '#bbb4a7' : '#ccc5b8'; g.fillRect(Math.random() * 32 | 0, Math.random() * 32 | 0, 2, 2); }
+    g.fillStyle = '#a9a296'; g.fillRect(0, 31, 32, 1); g.fillRect(31, 0, 1, 32);
+  }, rx, ry, true),
+  enceinte: (rx, ry) => canvasTex(32, 64, g => {
+    g.fillStyle = '#d6d0c4'; g.fillRect(0, 0, 32, 64);
+    for (let i = 0; i < 50; i++) { g.fillStyle = Math.random() < 0.5 ? '#ccc6ba' : '#dfd9cd'; g.fillRect(Math.random() * 32 | 0, Math.random() * 60 | 0, 2, 2); }
+    g.fillStyle = '#1f58e0'; g.fillRect(0, 42, 32, 5); g.fillStyle = '#f3f5f9'; g.fillRect(0, 47, 32, 3); g.fillStyle = '#1f58e0'; g.fillRect(0, 50, 32, 3);
+    g.fillStyle = '#8e877c'; g.fillRect(0, 60, 32, 4); g.fillStyle = '#c2bbae'; g.fillRect(31, 0, 1, 60);
+  }, rx, ry, true),
+  faience: (rx, ry) => canvasTex(16, 16, g => {
+    g.fillStyle = '#e2e9f0'; g.fillRect(0, 0, 16, 16);
+    g.fillStyle = '#c0c9d4'; for (let i = 0; i < 16; i += 2) { g.fillRect(0, i, 16, 1); g.fillRect(i, 0, 1, 16); }
+  }, rx, ry, true)
 };
 
 // matière unie + taches aléatoires (n taches de w x 2 px)

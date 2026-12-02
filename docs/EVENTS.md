@@ -19,7 +19,7 @@ Certains noms viennent des **données** et n'apparaissent pas comme émis ici : 
 | `chest:opened` | `entities/props/Coffre.js` | `levels/petite-france/rive.js`<br>`levels/petite-france/salle3.js` | `this.id` |
 | `chest:unlock:<id>` | `levels/petite-france/salle3.js` | `entities/props/Coffre.js` | — |
 | `crate:opened` | `entities/props/CaisseFleches.js` | `levels/kleber/chalets.js`<br>`levels/marche2000/arriere.js` | `this.arrow, this` |
-| `debug:warp` | `debug.js` | `levels/bac-a-sable/script.js`<br>`levels/kalt-abords/script.js`<br>`levels/kalt/cave.js`<br>`levels/kalt/etage.js`<br>`levels/kalt/main.js`<br>`levels/kalt/piste.js`<br>`levels/kleber/chalets.js`<br>`levels/kleber/estrade.js`<br>`levels/kleber/peages.js`<br>`levels/kleber/sapin.js`<br>`levels/marche2000/arriere.js`<br>`levels/marche2000/magasin.js`<br>`levels/marche2000/marchenoir.js`<br>`levels/marche2000/rayons.js`<br>`levels/marche2000/reserve.js`<br>`levels/marche2000/toit.js`<br>`levels/meinau-abords/script.js`<br>`levels/meinau/acces.js`<br>`levels/meinau/arrivee.js`<br>`levels/meinau/kop.js`<br>`levels/meinau/local.js`<br>`levels/meinau/pelouse.js`<br>`levels/petite-france/salle1.js`<br>`levels/petite-france/salle2.js`<br>`levels/petite-france/salle3.js`<br>`levels/petite-france/salle5.js`<br>`levels/port-rhin/chantier.js`<br>`levels/port-rhin/conteneurs.js`<br>`levels/port-rhin/moulin.js`<br>`levels/port-rhin/quai.js` | `w.id` |
+| `debug:warp` | `debug.js` | `levels/bac-a-sable/script.js`<br>`levels/kalt-abords/script.js`<br>`levels/kalt/cave.js`<br>`levels/kalt/etage.js`<br>`levels/kalt/main.js`<br>`levels/kalt/piste.js`<br>`levels/kleber/chalets.js`<br>`levels/kleber/estrade.js`<br>`levels/kleber/peages.js`<br>`levels/kleber/sapin.js`<br>`levels/marche2000/arriere.js`<br>`levels/marche2000/magasin.js`<br>`levels/marche2000/marchenoir.js`<br>`levels/marche2000/rayons.js`<br>`levels/marche2000/reserve.js`<br>`levels/marche2000/toit.js`<br>`levels/meinau-abords/script.js`<br>`levels/meinau/acces.js`<br>`levels/meinau/annexes.js`<br>`levels/meinau/arrivee.js`<br>`levels/meinau/kop.js`<br>`levels/meinau/local.js`<br>`levels/meinau/pelouse.js`<br>`levels/petite-france/salle1.js`<br>`levels/petite-france/salle2.js`<br>`levels/petite-france/salle3.js`<br>`levels/petite-france/salle5.js`<br>`levels/port-rhin/chantier.js`<br>`levels/port-rhin/conteneurs.js`<br>`levels/port-rhin/moulin.js`<br>`levels/port-rhin/quai.js` | `w.id` |
 | `dylagne:drum` | `entities/props/DylagneAllie.js` | — | `this` |
 | `dylagne:joined` | `entities/props/DylagneAllie.js` | `levels/kalt/cave.js` | `this` |
 | `echarpe:trouvee` | `entities/props/EcharpeMarqueur.js` | — | `this.id, this` |
@@ -46,8 +46,8 @@ Certains noms viennent des **données** et n'apparaissent pas comme émis ici : 
 | `kalt:cave` | — | `levels/kalt/main.js` | — |
 | `kalt:etage` | `levels/kalt/arrivee.js` | `levels/kalt/etage.js` | — |
 | `kalt:main` | — | `levels/kalt/main.js` | — |
-| `lever:enable:<id>` | `levels/meinau-abords/script.js`<br>`levels/petite-france/rive.js` | `entities/props/Lever.js` | `false` |
-| `lever:used` | `entities/props/Lever.js` | `levels/meinau-abords/script.js`<br>`levels/petite-france/rive.js`<br>`levels/petite-france/salle2.js` | `this.id, this.down` |
+| `lever:enable:<id>` | `levels/meinau-abords/script.js`<br>`levels/meinau/annexes.js`<br>`levels/petite-france/rive.js` | `entities/props/Lever.js` | `false` |
+| `lever:used` | `entities/props/Lever.js` | `levels/meinau-abords/script.js`<br>`levels/meinau/annexes.js`<br>`levels/petite-france/rive.js`<br>`levels/petite-france/salle2.js` | `this.id, this.down` |
 | `m2k:rayons` | `levels/marche2000/arriere.js`<br>`levels/marche2000/marchenoir.js` | `levels/marche2000/rayons.js` | — |
 | `m2k:reserve` | `levels/marche2000/rayons.js` | `levels/marche2000/reserve.js` | — |
 | `magnat:landed` | `entities/bosses/MagnatVip.js` | `levels/kalt/piste.js` | `this` |

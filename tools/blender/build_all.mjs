@@ -19,7 +19,9 @@ const DECORS = {
   abords_quartier: ['tram:ma_tram', 'avenue:ma_avenue', 'talus:ma_talus', 'maisons:ma_maisons'],
   abords_objets: ['voiture_rouge:ma_voiture_r', 'voiture_bleue:ma_voiture_b', 'voiture_blanche:ma_voiture_w',
     'voiture_jaune:ma_voiture_j', 'arbre:ma_arbre', 'peuplier:ma_peuplier', 'banc:ma_banc', 'lampadaire:ma_lampadaire'],
-  abords_rive: ['jardins:ma_jardins', 'chantier:ma_chantier', 'centre:ma_centre', 'passerelle:ma_passerelle']
+  abords_rive: ['jardins:ma_jardins', 'chantier:ma_chantier', 'centre:ma_centre', 'passerelle:ma_passerelle'],
+  interieur_bol: ['bol:mi_bol'],
+  interieur_salles: ['coursive:mi_coursive', 'local:mi_local', 'loges:mi_loges', 'vestiaires:mi_vestiaires', 'soussols:mi_soussols']
 };
 
 const run = (label, args) => new Promise(ok => {

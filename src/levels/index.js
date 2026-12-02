@@ -139,6 +139,12 @@ import cadeau_billet from '../../assets/models/cadeau_billet.glb';
 import decor_kleber from '../../assets/models/decor_kleber.glb';
 import echarpe from '../../assets/models/echarpe.glb';
 // abords de la Meinau (tools/blender/abords_*.py)
+import mi_bol from '../../assets/models/mi_bol.glb';
+import mi_coursive from '../../assets/models/mi_coursive.glb';
+import mi_local from '../../assets/models/mi_local.glb';
+import mi_loges from '../../assets/models/mi_loges.glb';
+import mi_vestiaires from '../../assets/models/mi_vestiaires.glb';
+import mi_soussols from '../../assets/models/mi_soussols.glb';
 import ma_stade from '../../assets/models/ma_stade.glb';
 import ma_tram from '../../assets/models/ma_tram.glb';
 import ma_avenue from '../../assets/models/ma_avenue.glb';
@@ -188,9 +194,10 @@ export const LEVELS = {
   },
   meinau: {
     layout: mei2Layout, script: mei2Script, texts: TEXTS.meinau, subtitle: TEXTS.meinau.subtitle,
-    models: { ultra, steward_robot, egboehly, arc_drapeau, bretzel_boomerang, pf_cible_tpe, pf_herse_laser, terminal, echarpe },
+    models: { ultra, steward_robot, egboehly, arc_drapeau, bretzel_boomerang, pf_cible_tpe, pf_herse_laser, terminal, echarpe,
+      pf_levier, mi_bol, mi_coursive, mi_local, mi_loges, mi_vestiaires, mi_soussols },
     types: { steward: StewardRobot, egboehly: Egboehly, figurant: Figurant, crochet: Crochet, ecran: EcranGeant,
-      tifo: TifoGeant, caisse: CaisseFleches, cible: Cible, terminal: Terminal, echarpe: EcharpeMarqueur }
+      tifo: TifoGeant, caisse: CaisseFleches, cible: Cible, terminal: Terminal, echarpe: EcharpeMarqueur, lever: Lever }
   },
   'port-rhin': {
     layout: prhLayout, script: prhScript, texts: TEXTS.portRhin, subtitle: TEXTS.portRhin.subtitle,

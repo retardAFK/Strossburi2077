@@ -81,6 +81,15 @@ est (chemin gardé le long du centre) mène au pont du parc, verrouillé côté 
 - **Raccourci** kop → pelouse une fois le tifo déployé (portillon de la balustrade), sans contourner la herse du boss.
 - Habillage : `decor_meinau_bol` (pelouse, sièges, tribunes), coursives, buvettes, vestiaires.
 
+**Fait (02/12/2026)** : décor toon (`tools/blender/interieur_bol.py` : pelouse, tribunes en gradins bleus, toit, LED BlingCo, kop ;
+`interieur_salles.py` : coursive, local du kop, loges, vestiaires, sous-sols → 6 modèles `mi_*.glb`), matières de jour (pelouse
+tondue, béton clair, enceinte au bandeau bleu et blanc, faïence). **Carrefour** : la coursive ; une fois l'arc en main, kop, sous-sols
+et loges dans l'ordre qu'on veut. Le **terminal** est dans les sous-sols, derrière le verrou (les deux moitiés de l'accès pelouse
+demandent l'arc). **Boucle** : le vomitoire du kop, grille côté coursive sud, levier côté kop (à la place du portillon vers la pelouse,
+qui aurait contourné le déclencheur du boss). **Loges habitées** : bar, salons, vitrines « souvenirs du club » à vendre, pupitre de
+l'hydre, caisse de flèches-bannières et soin. 4 répliques en brouillon. Pas de plaque historique (à sourcer d'abord).
+Reste : anciens du kop, le kop, buvetiers en placeholders (planches de personnages à faire).
+
 ### 4. Port du Rhin
 - **Carrefour du bassin** : le quai mène au moulin, aux conteneurs et à une 3ᵉ branche (péniche des mariniers).
 - **Retour au grappin** : anneaux sur les bollards pour traverser le bassin ; pile VENDU cachant un recoin.
@@ -108,6 +117,7 @@ est (chemin gardé le long du centre) mène au pont du parc, verrouillé côté 
 ## À valider par Maxime
 **Validé le 02/12/2026** : tous les designs faits jusque-là (style toon des 72 modèles, écharpe, rive ouest de la
 Petite France, décor des abords de la Meinau : planches `abords_{stade,quartier,objets,rive}`).
+Puis l'intérieur du stade (planches `interieur_bol`, `interieur_salles*`, captures en jeu), validé le même jour.
 - Le plan ci-dessus, niveau par niveau (captures avant / après à chaque niveau).
 - Les faits historiques ajoutés (pont du Faisan, barrage Vauban, stade) avant affichage.
 - Les nouveaux designs de personnages (docker, marinière, anciens du kop, buvetiers, public…).

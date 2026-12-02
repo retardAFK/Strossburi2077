@@ -165,10 +165,12 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   `ma_*.glb`, posé par `layout-decor.js`), zones ouvertes (tram, parvis et stewards, parking, parc et jardins familiaux, berge du Rhin
   tortu, rive est), Rhin tortu en plans d'eau continus, parcelle saisie des jardins (borne au bretzel → écharpe), pont du parc ouvert
   au levier côté rive est (boucle), 3 entrées vers le niveau 3 (A portique, B grille ouverte par l'accréditation BlingCo du chantier du terrain vague, par la passerelle, C issue de secours secrète), transmises par la sauvegarde
-  (`completeLevel(texte, { entry })`) ; `levels/meinau` (`?level=meinau`) = l'intérieur (encore en maquette grise) : coursive en anneau, local du kop
-  (Arc-Drapeau, tuto 3 cibles), kop en tribune ouest (tifo), terminal + tifo → tunnel de la pelouse, loges VIP et sous-sols (verrous
-  Arc-Drapeau), vestiaires, pelouse (boss Egboehly, `bosses/Egboehly.js` + `HydraHead.js`). Blocs gris étiquetés (`blocks[].label`,
-  `labels` du layout), écharpes-marqueurs (`props/EcharpeMarqueur.js`). Anciens décors `decor_meinau_*` (Blender) non utilisés.
+  (`completeLevel(texte, { entry })`) ; `levels/meinau` (`?level=meinau`) = l'intérieur, **habillé en toon** (02/12 : décor
+  `tools/blender/interieur_{bol,salles}.py` → `mi_*.glb`) : coursive en anneau (buvettes, escaliers barrés), local du kop
+  (Arc-Drapeau, tuto 3 cibles), kop en tribune ouest (tifo), vomitoire du kop (levier côté kop → coursive sud : boucle), loges VIP
+  (verrou Arc-Drapeau : caisse de flèches, soin), sous-sols (verrou Arc-Drapeau) avec le terminal ; terminal + tifo → tunnel de la
+  pelouse ; vestiaires, pelouse (boss Egboehly, `bosses/Egboehly.js` + `HydraHead.js`). Écharpes-marqueurs
+  (`props/EcharpeMarqueur.js`). Anciens décors `decor_meinau_*` (Blender) non utilisés.
   Personnages sans design (anciens du kop, pigeon, kop) : placeholders gris étiquetés (`systems/Placeholder.js`).
   Répliques auto-validées à relire : `docs/dialogues/AUTO.md`.
 - **Niveau 3 jouable (maquette grise)** : `levels/port-rhin` (`?level=port-rhin`) : quai et palissade (agents immobiliers-clones),

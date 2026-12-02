@@ -337,6 +337,7 @@ export const TEXTS = {
     tutoDone: ['TUTO RÉUSSI', 'LE KOP VOUS ATTEND'], gateOpen: ['PORTIQUE COUPÉ', 'LES ANCIENS SONT LIBRES'], tifoDone: ['TIFO DÉPLOYÉ', 'LE KOP CHANTE'],
     accesStep: ['ACCÈS PELOUSE : 1 / 2', 'LE TIFO ET LE TERMINAL OUVRENT LE TUNNEL'], accesOpen: ['ACCÈS PELOUSE OUVERT', 'LE TUNNEL SUD EST LIBRE'],
     verrouLoges: ['VERROU TOUCHÉ', 'LES LOGES VIP SONT OUVERTES'], verrouSoussols: ['VERROU TOUCHÉ', 'LES SOUS-SOLS SONT OUVERTS'],
+    vomitoireOpen: ['VOMITOIRE OUVERT', 'RACCOURCI ENTRE LE KOP ET LA COURSIVE SUD'],
     opening: [`Strasbourg, 2026. La Meinau.`, "Le jour où BlingCo rachète le club. Le jour où tout commence.", "Cette fois, l'Ultra arrive avant eux."],
     end: ['MEINAU LIBÉRÉE', 'Les anciens du kop rejoignent la résistance. Suite : le Port du Rhin.']
   },

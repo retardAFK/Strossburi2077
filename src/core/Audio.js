@@ -4,6 +4,8 @@ const f = n => 440 * Math.pow(2, (n - 69) / 12);
 // Chaque bruitage : liste de "voix" { t: décalage, tone|noise, ... }
 const SFX = {
   whip: [{ noise: 0.1, vol: 0.14, hp: 2500 }, { tone: 900, dur: 0.08, type: 'triangle', vol: 0.05, slide: 2 }],
+  blade: [{ noise: 0.12, vol: 0.13, hp: 4000 }, { tone: 1500, dur: 0.12, type: 'triangle', vol: 0.05, slide: 1.6 }], // épée de satin
+  transfo: [60, 64, 67, 72, 76, 79, 84].map((n, i) => ({ t: i * 0.3, tone: f(n), dur: 0.35, type: 'triangle', vol: 0.06 })),
   hit: [{ noise: 0.08, vol: 0.3, hp: 500 }, { tone: 160, dur: 0.12, type: 'square', vol: 0.12, slide: 0.4 }],
   heavy: [{ noise: 0.25, vol: 0.4, hp: 120 }, { tone: 80, dur: 0.3, type: 'sawtooth', vol: 0.14, slide: 0.4 }],
   ting: [{ tone: 1800, dur: 0.25, type: 'square', vol: 0.06 }, { tone: 2400, dur: 0.2, type: 'sine', vol: 0.05 }],

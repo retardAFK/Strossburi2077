@@ -8,7 +8,7 @@ const BLENDER = process.env.BLENDER || 'C:/Program Files/Blender Foundation/Blen
 const JOBS = +process.env.JOBS || 4;
 const CHARS = ['sbires', 'asr', 'chef', 'meinau_cast', 'salles_pf', 'decor_pf', 'steward_robot', 'egboehly', 'arc_drapeau',
   'compagnons', 'agent_immo', 'promoteur', 'gaffe_grappin', 'vigiles_nuit', 'gerant_nuit', 'physio_kalt', 'magnat_vip',
-  'agents_kleber', 'marco_ceklair', 'fleches', 'al2prout'];
+  'agents_kleber', 'marco_ceklair', 'fleches', 'al2prout', 'epee_satin', 'epee_mouvements'];
 // décors : le script rend sa planche, decor_kit exporte les pièces (fonction:modèle)
 const DECORS = {
   decor_meinau: ['tribune_ext:decor_meinau_ext', 'stade_bol:decor_meinau_bol'],

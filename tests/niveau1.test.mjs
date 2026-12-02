@@ -1,6 +1,6 @@
 // Parcours du niveau 1 (Petite France), de l'ouverture au cliffhanger, via les points de passage (F2 en debug) :
 // chaque salle se charge, aucune erreur de page, 4 plaques, une plaque se restaure, le coffre donne le
-// bretzel-boomerang, l'ASR-67 apparaît, la fin affiche « À suivre ».
+// bretzel-boomerang puis l'épée de satin (cinématique passée avec Entrée), l'ASR-67 apparaît, la fin affiche « À suivre ».
 import { launch, checker } from './helpers.mjs';
 
 const T = checker('niveau1');
@@ -31,6 +31,10 @@ for (const id of warps) {
     await h.run(() => { const g = window.S3K, c = g.entities.find(e => e.isChest); Object.assign(g.player, { x: c.x + c.fx * 1.5, z: c.z + c.fz * 1.5 }); });
     await h.wait(250); await h.key('KeyE'); await h.wait(300);
     T.check('coffre → bretzel-boomerang', await h.run(() => window.S3K.inventory.has('boomerang')));
+    await h.skipDialogs();
+    T.check('coffre → transformation (cinématique)', (await h.state()).mode === 'cutscene');
+    for (let i = 0; i < 5 && (await h.state()).mode === 'cutscene'; i++) await h.key('Enter'); // passée
+    T.check('coffre → épée de satin', await h.run(() => !!window.S3K.player.sword && window.S3K.mode === 'play'));
     await h.skipDialogs();
   }
 }

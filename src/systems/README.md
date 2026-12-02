@@ -16,12 +16,12 @@ Réutilisées par tous les niveaux. Dépendent de `core/` et de `data/`, jamais 
 | `Hud.js` | Vie, zone, barre de boss (`showBoss`, `setBoss`), bandeaux (`banner`), indication d'action, sous-titres, fondu, glitch |
 | `Prompts.js` | Dernier appareil utilisé ; `format(texte, 'html' | 'text')` remplace `{action}` par une icône ou un libellé |
 | `Menus.js` | Titre, pause, « passer », écran « Commandes » (deux colonnes clavier / manette) |
-| `Cutscene.js` | Plans de caméra + sous-titres minutés ; lancé par `game.playCutscene(plans, sous-titres, suite)` |
+| `Cutscene.js` | Plans de caméra + sous-titres minutés ; lancé par `game.playCutscene(plans, sous-titres, suite, tick)` ; `tick(t, dt)` facultatif anime ce qui est à l'écran (les entités sont figées) |
 | `Progress.js` | Campagne de la partie 1 : sauvegarde locale (niveau, objets, flèches, compagnons), « Continuer / Nouvelle partie », `complete(texte)` → niveau suivant |
 | `Stealth.js` | Infiltration : `spots(game, guetteur, angle, { range, cos, litRange })` (faisceau, obstacles via `clearLine`, fumée `inSmoke`, lumières `isLit`) |
 | `Beam.js` | Faisceau visible au sol (`beamMesh`, `beamAlert`) pour les guetteurs |
 | `Placeholder.js` | `placeholder(game, nom, hauteur, 'perso' \| 'boite')` : silhouette grise étiquetée pour tout élément sans design validé |
-| `Animator.js` | `pose(holder, {pivot: degrés})`, `walkPose`, `walkBob`, `tint` (télégraphie) |
+| `Animator.js` | `pose(holder, {pivot: degrés})`, `walkPose`, `walkBob`, `tint` (télégraphie). En plus de l'avant / arrière : `tw` (buste qui pivote), `swN/swF` (bras qui balaie), `abN/abF` (bras écarté), pour les coups d'épée |
 | `Fx.js` / `Particles.js` | Réticule, ondes de choc, étoiles, bulles de texte ; `particles.burst(x, y, z, n, couleur, vitesse)` |
 
 Événements émis / écoutés : voir `docs/EVENTS.md` (`hud:*`, `input:*`, `puzzle:*`, `switch:*`, `target:*`, `state:*`, `inventory:changed`).

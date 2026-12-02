@@ -2,10 +2,18 @@
 // (Blender rot Y négative -> glTF/Three rotation Z positive, d'où rotation.z = angle.)
 const D2R = Math.PI / 180;
 const JOINTS = ['hipN', 'hipF', 'kneeN', 'kneeF', 'shN', 'shF', 'elN', 'elF', 'torso', 'head'];
+// rotations en plus (coups d'épée, 0 par défaut) : tw = le buste pivote (axe vertical), swN / swF = le bras balaie à
+// l'horizontale, abN / abF = le bras s'écarte sur le côté. Blender (rotation XYZ : x = écart, y = -avant, z = balayage)
+// → Three : rotation.set(écart, balayage, avant) dans l'ordre 'YZX' (axe Y Blender = -Z Three, axe Z Blender = Y Three).
+const EXTRA = { torso: ['tw', null], shN: ['swN', 'abN'], shF: ['swF', 'abF'] };
 
 export function pose(holder, p, bob = 0) {
   const J = holder.userData.J;
   for (const k of JOINTS) if (J[k]) J[k].rotation.z = (p[k] || 0) * D2R;
+  for (const k in EXTRA) {
+    const j = J[k], [y, x] = EXTRA[k]; if (!j) continue;
+    j.rotation.order = 'YZX'; j.rotation.y = (p[y] || 0) * D2R; j.rotation.x = x ? (p[x] || 0) * D2R : 0;
+  }
   if (J.pelvis) {
     if (J.pelvis.userData.y0 == null) J.pelvis.userData.y0 = J.pelvis.position.y;
     J.pelvis.position.y = J.pelvis.userData.y0 + bob;

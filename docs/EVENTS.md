@@ -60,7 +60,10 @@ Certains noms viennent des **données** et n'apparaissent pas comme émis ici : 
 | `peage:hack` | — | `levels/kleber/peages.js` | — |
 | `pf:boss` | `levels/petite-france/salle4.js` | `levels/petite-france/salle5.js` | — |
 | `plaque:restored` | `entities/props/Plaque.js` | `levels/petite-france/script.js` | `this.id` |
+| `player:charged` | `entities/player/SwordMoves.js` | — | — |
 | `player:respawn` | `entities/player/Ultra.js` | `entities/props/Barque.js`<br>`levels/kalt/piste.js`<br>`levels/kleber/estrade.js`<br>`levels/marche2000/magasin.js`<br>`levels/meinau-ouest/script.js`<br>`levels/meinau/pelouse.js`<br>`levels/petite-france/salle5.js`<br>`levels/port-rhin/chantier.js` | — |
+| `player:spin` | `entities/player/SwordMoves.js` | — | — |
+| `player:sword` | `entities/player/Ultra.js` | `touch.js` | — |
 | `pnj:hide:<id>` | `levels/petite-france/salle2.js`<br>`levels/petite-france/salle3.js` | `entities/props/Figurant.js`<br>`entities/props/Pnj.js`<br>`levels/petite-france/rive.js` | — |
 | `pnj:show:<id>` | `levels/kleber/estrade.js`<br>`levels/marche2000/reserve.js`<br>`levels/meinau/kop.js`<br>`levels/meinau/local.js`<br>`levels/petite-france/salle3.js` | `entities/props/Figurant.js`<br>`entities/props/Pnj.js` | — |
 | `pnj:talk` | `entities/props/Figurant.js`<br>`entities/props/Pnj.js` | `levels/kalt-abords/script.js`<br>`levels/kalt/arrivee.js`<br>`levels/marche2000/rayons.js`<br>`levels/marche2000/reserve.js`<br>`levels/meinau-abords/script.js`<br>`levels/meinau/arrivee.js`<br>`levels/meinau/local.js`<br>`levels/petite-france/salle2.js`<br>`levels/petite-france/salle3.js`<br>`levels/port-rhin/moulin.js` | `this.id` |

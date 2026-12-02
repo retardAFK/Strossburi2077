@@ -2,6 +2,7 @@
 
 `index.js` est le registre (+ `CAMPAIGN` : l'ordre de la partie 1, niveaux déjà inscrits) : pour chaque niveau, `layout`, `script`, `texts`, `subtitle`, `models` (les `.glb` à charger)
 et `types` (les classes que layout et script peuvent créer). Le niveau est choisi par `?level=<id>` (défaut : `DEFAULT_LEVEL`).
+`sword: false` : l'Ultra commence sans l'épée de satin (la Petite France, où il la gagne, et l'ancien prototype) ; sinon il l'a.
 
 | Dossier | Niveau |
 |---|---|

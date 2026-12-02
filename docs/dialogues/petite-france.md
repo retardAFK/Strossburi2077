@@ -16,3 +16,6 @@ Jetons de touches : `{use}`, `{attack}`… (remplacés en jeu par la touche de l
 | pf.cave.ouverte | L'ULTRA | Une porte de cave s'est ouverte, là, sur le quai. | draft |  |
 | pf.grille.ferme | L'ULTRA | Une grille vers le barrage, fermée de l'autre côté. Il doit y avoir un levier là-bas. | draft |  |
 | pf.passerelle | L'ULTRA | La passerelle est ouverte : un raccourci vers la place et la rue. Pratique pour revenir. | draft |  |
+| pf.epee.1 | LA WINSTUBIÈRE | Tu entends ? Les commerçants chantent dans les tours ! Lève ton écharpe, petit, comme au stade ! | draft |  |
+| pf.epee.2 | L'ULTRA | Le satin s'est raidi... C'est une lame ! | draft |  |
+| pf.epee.3 | LA WINSTUBIÈRE | Une ville qui chante, ça ne se vend pas. Ton épée de satin non plus. Va ! | draft |  |

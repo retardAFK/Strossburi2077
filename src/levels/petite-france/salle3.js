@@ -1,8 +1,10 @@
 // Petite France, salle 3 : les Ponts Couverts « Péage Patrimoine ». Arène fermée entre les tours,
-// 2 vagues, puis la winstubière fait ouvrir le coffre → bretzel-boomerang, puis la dernière vague avec le
-// Videur-Maître d'hôtel (qu'on bat en apprenant le bretzel), commerçants libérés,
+// 2 vagues, puis la winstubière fait ouvrir le coffre → bretzel-boomerang ; au même moment, les commerçants chantent
+// et l'écharpe de l'Ultra devient l'épée de satin (cinématique, entities/player/Transfo.js) ; puis la dernière vague
+// avec le Videur-Maître d'hôtel (qu'on bat en apprenant le bretzel), commerçants libérés,
 // borne sur la pile du pont (seul le bretzel l'atteint) → herse de sortie, plaque 3.
 import { BretzelBoomerang } from '../../items/BretzelBoomerang.js';
+import { playTransfo } from '../../entities/player/Transfo.js';
 
 const PI = Math.PI, IN = -PI / 2; // ennemis tournés vers l'entrée (+z)
 const WAVES = [
@@ -42,11 +44,18 @@ export function salle3(game, { T, W, E }) {
     E.emit('pnj:hide:winstubiere3');
     wave(2);
   };
+  // coffre ouvert : le bretzel, puis l'épée de satin (le chant des commerçants), puis les deux tutos et le Videur
+  const say = (ids, cb) => game.dialog.sayIds(ids, cb);
   E.on('chest:opened', id => {
     if (id !== 'peage') return;
     game.inventory.give(new BretzelBoomerang(game));
-    game.hud.banner(...T.boomerangGot, 3.5);
-    game.say(T.boomerangTuto, startVideur);
+    say(['pf.epee.1'], () => playTransfo(game, () => {
+      game.hud.banner(...T.epeeGot, 3.5);
+      say(['pf.epee.2', 'pf.epee.3'], () => {
+        game.hud.banner(...T.boomerangGot, 3.5);
+        game.say([...T.epeeTuto, ...T.boomerangTuto], startVideur);
+      });
+    }));
   });
 
   // Videur battu : les commerçants sont libres, la winstubière revient
@@ -81,6 +90,7 @@ export function salle3(game, { T, W, E }) {
     // ponts couverts terminés : bretzel en main, Videur battu, herse ouverte
     videur = true; freed();
     if (!game.inventory.has('boomerang')) game.inventory.give(new BretzelBoomerang(game));
+    game.player.giveSword();
     W.setGate('herse3', true);
   });
 }

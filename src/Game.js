@@ -57,6 +57,7 @@ export class Game {
     const s = level.layout.playerStart;
     this.player = new Ultra(this, s);
     this.entities.push(this.player);
+    if (level.sword !== false) this.player.giveSword(); // l'épée de satin se gagne au niveau 1 : les autres niveaux l'ont
     this.camera.snapBehind(s.face);
     for (const p of level.layout.terminals || []) this.add(new this.types.terminal(this, p));
     for (const p of level.layout.switches || []) this.add(new this.types[p.type || 'borne'](this, p));
@@ -110,12 +111,12 @@ export class Game {
     });
   }
   // cinématique : plans de caméra + sous-titres, passable avec Entrée. À la fin, retour au jeu
-  // (sauf si onDone enchaîne autre chose : une autre cinématique, l'écran de fin...).
-  playCutscene(shots, captions, onDone) {
+  // (sauf si onDone enchaîne autre chose : une autre cinématique, l'écran de fin...). tick(t, dt) : animation à l'écran.
+  playCutscene(shots, captions, onDone, tick = null) {
     this.mode = 'cutscene'; this.cutsceneDone = onDone;
     this.fx.clearBubbles(); this.events.emit('hud:cinema', true);
     this.dom.skip.innerHTML = this.prompts.format(this.texts.skip); this.dom.skip.style.display = 'block';
-    this.cutscene = new Cutscene(this, { shots, captions });
+    this.cutscene = new Cutscene(this, { shots, captions, tick });
   }
   endCutscene() {
     this.cutscene.end(); this.cutscene = null; this.dom.skip.style.display = 'none';
@@ -158,7 +159,7 @@ export class Game {
     const talking = this.dialog.update(dt, I);
     this.world.update(dt, this.time);
     this.particles.update(dt);
-    if (this.hitstop > 0) { this.hitstop -= dt; this.updateCamera(dt); return; }
+    if (this.hitstop > 0) { this.hitstop -= dt; this.updateCamera(dt); I.keepActions = true; return; } // gel d'impact
     if (!talking && this.mode === 'play') {
       this.inventory.update();
       for (const e of this.entities) if (!e.removed) e.update(dt);

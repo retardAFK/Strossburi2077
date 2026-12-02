@@ -1,24 +1,29 @@
 // Le héros : l'Ultra de la Meinau. Écharpe en satin (combo 3 coups), roulade, verrouillage.
-// aiming : posé par l'objet équipé (Arc-Drapeau) ; en visée, l'Ultra marche lentement face à la caméra et ne fouette pas.
+// Aux Ponts Couverts (niveau 1), l'écharpe devient l'épée de satin (giveSword) : même combo, plus la charge et le
+// tourbillon (SwordMoves.js), l'épée en main ou dans le dos (EpeeSatin.js). Émet 'player:sword' quand il la reçoit.
+// aiming : posé par l'objet équipé (Arc-Drapeau) ; en visée, l'Ultra marche lentement face à la caméra et ne frappe pas.
 import * as THREE from 'three';
 import { Entity, faceOf, angDiff } from '../Entity.js';
 import { pose, walkPose, walkBob } from '../../systems/Animator.js';
+import { SWORD_GUARD, CHARGE, SPIN, comboPose, swordStates } from './SwordMoves.js';
+import { EpeeSatin } from './EpeeSatin.js';
 import { TUNING } from '../../data/tuning.js';
 
-const T = TUNING.player;
+const T = TUNING.player, E = TUNING.epee;
 const GUARD = { shN: 25, elN: 70, shF: 30, elF: 60, torso: 4 };
 const AIM = { shN: 90, elN: 0, shF: 85, elF: 95, torso: 0 }; // bras tendu qui tient l'arc, l'autre bande la corde
 
 export class Ultra extends Entity {
   constructor(game, opts) {
     super(game, { ...opts, r: T.radius, hp: T.hp, model: 'ultra' });
-    this.target = null; this.aiming = false; this.combo = 0; this.comboTimer = 0; this.walkT = 0; this.checkpoint = { x: opts.x, z: opts.z, face: opts.face };
+    this.target = null; this.aiming = false; this.sword = null; this.combo = 0; this.comboTimer = 0; this.walkT = 0; this.checkpoint = { x: opts.x, z: opts.z, face: opts.face };
     this.whip = this.makeWhip();
     this.states = {
       idle: { update: this.moveUpdate },
       run: { update: this.moveUpdate },
       attack: { enter: this.attackEnter, update: this.attackUpdate },
       roll: { enter: this.rollEnter, update: this.rollUpdate },
+      ...swordStates, // charge, spin : seulement avec l'épée de satin
       hurt: { update(dt) { if (this.t > 0.3) this.setState('idle'); } },
       dead: { enter() { this.game.audio.play('die'); }, update(dt) { if (this.t > 1.6) this.respawn(); } }
     };
@@ -33,6 +38,12 @@ export class Ultra extends Entity {
     }
     g.visible = false; this.game.renderer.scene.add(g);
     return g;
+  }
+  // l'écharpe devient l'épée de satin (une seule fois)
+  giveSword() {
+    if (this.sword) return;
+    this.sword = new EpeeSatin(this.game, this);
+    this.game.events.emit('player:sword');
   }
   get enemies() { return this.game.entities.filter(e => e.isEnemy && e.alive); }
   // ce qu'on peut verrouiller : les ennemis, plus les cibles / crochets (`lockable`) si l'objet équipé le permet (arc)
@@ -60,8 +71,8 @@ export class Ultra extends Entity {
     if (this.comboTimer <= 0) this.combo = 0;
     this.move = T.combo[this.combo % T.combo.length];
     this.moveIdx = this.combo % T.combo.length;
-    this.combo++; this.hitSet = new Set(); this.buffered = false;
-    this.game.audio.play('whip');
+    this.combo++; this.hitSet = new Set(); this.buffered = false; this.waved = false;
+    this.game.audio.play(this.sword ? 'blade' : 'whip');
     const fwd = this.inputDir(); if (fwd && !this.target) this.face = faceOf(fwd.x, fwd.z);
   }
   attackUpdate(dt) {
@@ -72,6 +83,11 @@ export class Ultra extends Entity {
       const hits = this.game.combat.swing(this, { range: m.range, arc: m.arc, dmg: m.dmg, knock: m.knock, targets: this.game.hittables(), hitSet: this.hitSet });
       if (hits.length) { this.game.hitstop = this.moveIdx === 2 ? 0.08 : 0.05; this.game.camera.shake = this.moveIdx === 2 ? 0.3 : 0.12; }
     }
+    // épée : onde au sol au 3e coup (visuelle) ; {attack} encore maintenu à la fin d'un coup = la lame se charge
+    if (this.sword && this.moveIdx === 2 && !this.waved && this.t >= m.active[0]) {
+      this.waved = true; this.game.fx.shockwave(this.x + this.fx * 1.6, this.z + this.fz * 1.6, E.wave);
+    }
+    if (this.t >= m.duration && this.sword && I.held.attack && !this.buffered) return this.setState('charge');
     if (this.t >= m.duration) {
       this.comboTimer = T.comboWindow;
       if (this.buffered && this.combo < T.combo.length) this.setState('attack');
@@ -122,15 +138,25 @@ export class Ultra extends Entity {
     this.animate();
   }
   animate() {
-    const o = this.obj, s = this.stateName;
-    o.userData.model.rotation.z = 0;
+    const o = this.obj, s = this.stateName, sw = this.sword, guard = sw ? SWORD_GUARD : GUARD;
+    o.userData.model.rotation.z = 0; o.userData.model.rotation.y = 0;
     this.whip.visible = false;
     const arm = this.aiming || this.game.inventory.equipped?.inHand; // arc en main (visée ou tir)
+    let roll = 0, trail = false, glow = 0;
     if (arm && (s === 'run' || s === 'idle')) {
       const w = s === 'run' ? walkPose(this.walkT, {}, 20) : {};
       pose(o, { ...w, ...AIM }, s === 'run' ? walkBob(this.walkT) : 0);
-    } else if (s === 'run') pose(o, walkPose(this.walkT, { ...GUARD, torso: 10 }), walkBob(this.walkT));
-    else if (s === 'attack') {
+    } else if (s === 'run') pose(o, walkPose(this.walkT, { ...guard, torso: 10 }), walkBob(this.walkT));
+    else if (s === 'attack' && sw) {
+      const q = comboPose(this.moveIdx, this.t, this.move); pose(o, q); roll = q.roll || 0;
+      trail = this.t > this.move.active[0] * 0.5 && this.t < this.move.active[1] + 0.06;
+    } else if (s === 'charge') {
+      pose(o, CHARGE, walkBob(this.walkT) * 0.5); roll = CHARGE.roll; glow = this.charged ? 1 : Math.min(1, this.t / E.charge) * 0.4;
+    } else if (s === 'spin') {
+      const k = Math.min(1, this.t / E.spin.duration);
+      pose(o, SPIN); roll = SPIN.roll; trail = true;
+      o.userData.model.rotation.y = k * (2 - k) * Math.PI * 2 * E.spin.turns; // un tour, qui ralentit à la fin
+    } else if (s === 'attack') {
       const k = Math.min(1, this.t / this.move.active[1]), big = this.moveIdx === 2;
       const side = this.moveIdx === 1 ? 'F' : 'N';
       pose(o, { ...GUARD, ['sh' + side]: 160 - k * 130, ['el' + side]: 20 - k * 20, torso: -8 + k * (big ? 30 : 18), hipN: 20, hipF: -20, kneeF: -10 });
@@ -147,7 +173,9 @@ export class Ultra extends Entity {
       o.userData.model.rotation.z = -this.t / T.roll.duration * Math.PI * 2;
     } else if (s === 'hurt') pose(o, { torso: -25, head: -20, shN: -30, shF: -20, elN: 30, elF: 30, hipN: 10, kneeN: -15 });
     else if (s === 'dead') pose(o, { torso: -40, head: -30, shN: 150, shF: 140, hipN: 20, kneeN: -40 }, -Math.min(1, this.t * 2) * 0.6);
-    else pose(o, GUARD, Math.sin(this.time * 3) * 0.03);
+    else pose(o, guard, Math.sin(this.time * 3) * 0.03);
+    const back = arm && (s === 'run' || s === 'idle'); // arc en main : l'épée dans le dos ; elle revient pour frapper
+    sw?.update({ where: back ? 'back' : 'hand', roll, trail, glow });
     o.visible = !(this.inv > 0 && s !== 'roll' && Math.floor(this.time * 20) % 2);
   }
 }

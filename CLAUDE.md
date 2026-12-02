@@ -18,7 +18,7 @@ de nouveaux chemins), ton satirique et loufoque, 100 % Strasbourg.
 
 | # | Niveau | Filiale du consortium | Peuple libéré → objet | Boss |
 |---|--------|----------------------|------------------------|------|
-| 1 | Petite France (futur) | BlingCo Restauration (restos à touristes hors de prix) | winstubs, petits commerçants → bretzel-boomerang | Androïde de Service Restauration ASR-67 |
+| 1 | Petite France (futur) | BlingCo Restauration (restos à touristes hors de prix) | winstubs, petits commerçants → bretzel-boomerang + épée de satin | Androïde de Service Restauration ASR-67 |
 | 2 | Meinau (quartier + stade) | BlingCo Football (multipropriété) | habitants, anciens du kop → Arc-Drapeau | Le Multipropriétaire (hydre à têtes de clubs) |
 | 3 | Port du Rhin | BlingCo Immobilier (boboïsation) | dockers, mariniers → gaffe-grappin | Le Promoteur et sa grue |
 | 4 | Place Kléber | Siège du marché de Noël permanent | tout le monde | PDG déguisé en Père Noël en costard (la corruption) |
@@ -38,7 +38,8 @@ le futur (partie 2), final à la Meinau du futur. L'année du futur est **2067**
 (`YEAR` / `TEXTS.year` dans `texts.fr.js`), jamais écrite en dur dans le code ni les textes.
 
 Héros : veste en jean noire, casquette, lunettes de soleil, écharpe en satin bleu et blanc (arme de départ
-et signe de ralliement).
+et signe de ralliement). Aux Ponts Couverts (niveau 1), en même temps que le bretzel, l'écharpe devient **l'épée de satin**
+(`docs/designs/epee-satin.md`), qui la remplace pour le reste du jeu.
 
 ## 3. Règles de contenu (non négociables)
 - Satire de **types** (le restaurateur arnaqueur, le promoteur, le consortium), jamais de personnes, élus,
@@ -91,7 +92,7 @@ src/
     Puzzle.js             briques d'énigmes : interrupteur, séquence, porte, minuterie (TimedSwitchGroup)
     Interact.js           interaction de proximité (touche E) + indication HUD par événement 'hud:prompt'
     Cutscene.js           cinématiques : plans de caméra + sous-titres minutés (événement 'hud:caption')
-    Animator.js           poses procédurales sur les pivots (hipN, kneeN, shN, elN, torso, head...)
+    Animator.js           poses procédurales sur les pivots (hipN, kneeN, shN, elN, torso, head... ; tw, sw, ab : coups d'épée)
     Hud.js                interface HTML (cœurs, objet équipé, barre de boss)
     Prompts.js            indications qui suivent le dernier appareil : jetons {use}, {attack}... -> E / Y / △ (icônes canvas)
     Menus.js              textes des menus avec icônes + écran « Commandes » (clavier / manette)
@@ -103,6 +104,8 @@ src/
   entities/               une entité = un fichier, construit par composition
     Entity.js             base : position, orientation, état, composants
     player/Ultra.js       le héros (déplacements, roulade, attaques, utilisation d'objets)
+    player/EpeeSatin.js   l'épée de satin (modèle en main / dans le dos, traînée) ; SwordMoves.js : poses, charge,
+                          tourbillon ; Transfo.js : cinématique de la transformation
     enemies/<Nom>.js      un fichier par ennemi (ServeurArnaqueur.js, StewardRobot.js, ...)
     bosses/<Nom>.js       un fichier par boss, machine à états explicite
     props/<Nom>.js        coffres, pots, portes, leviers, PNJ
@@ -158,6 +161,10 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   Boss : `bosses/PhasedBoss.js` (générique : phases par PV, garde de face, point faible) → `bosses/Asr67.js`.
   Cinématiques : `game.playCutscene(plans, sous-titres, suite)` ; HUD : 'hud:fade', 'hud:glitch', 'hud:cinema'.
   Objet : `items/BretzelBoomerang.js` via `systems/Inventory.js` (clic droit si rien n'est verrouillé, sinon F).
+  **Épée de satin** (02/12, variante B validée) : au coffre du péage, juste après le bretzel, cinématique de transformation
+  (`entities/player/Transfo.js`) ; l'épée remplace l'écharpe-fouet (même combo et mêmes dégâts, plus {attack} maintenu =
+  charge, relâché = tourbillon ; `SwordMoves.js`, `TUNING.epee`), dans le dos quand l'arc est en main. Les autres niveaux la
+  donnent au départ (`sword: false` seulement pour la Petite France et `meinau-ouest`, dans `levels/index.js`).
   Le layout déclare ses objets génériques dans `objects: [{ type, ... }]` (barque, leviers, PNJ...).
   Modèles : `tools/blender/{sbires,decor_pf,salles_pf}.py`.
 - **Niveaux 2 et 3 : la Meinau** (brief `docs/designs/brief-greybox-meinau.md`, plans `meinau-*-plan.svg`, 23/11) :
@@ -211,7 +218,7 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   `playwright-core`, sans fenêtre). `niveau1` (parcours complet via F2), `boss-asr67` (graine `?seed=1`,
   instantané des réglages `tests/snapshots/asr67.json`, mise à jour volontaire : `npm run test:update-snapshots`),
   `petite-france-rive` (rive ouest), `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `marche2000`, `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
-  visée, munitions, tactile). Outils communs : `tests/helpers.mjs`. Sans Chrome installé (conteneur) :
+  visée, munitions, tactile), `epee-satin` (combo, charge, tourbillon, épée dans le dos, transformation au niveau 1). Outils communs : `tests/helpers.mjs`. Sans Chrome installé (conteneur) :
   `CHROME_PATH=<binaire Chromium> npm test`.
   Toute PR garde `npm test` vert ; une PR qui touche `entities/bosses/` met à jour le test du boss.
 - Aléatoire : la logique de jeu (IA, attaques, objets lâchés) tire dans `core/Random.js` (`rng()`), graine `?seed=<n>` ;

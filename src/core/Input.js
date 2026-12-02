@@ -20,6 +20,7 @@ const KEYS = {
 };
 const ARROW_KEYS = { Digit1: 1, Digit2: 2, Digit3: 3, Digit4: 4 }; // choix direct du type de flèche
 // boutons de la disposition standard (indices W3C) → actions
+const KEEP = new Set(['attack', 'roll', 'throw', 'alt', 'lock', 'use', 'switch', 'switchPrev']); // voir endTick
 const PAD = { attack: [2], roll: [0], use: [3], throw: [5], lock: [6], ok: [0], back: [1], pause: [9], rumble: [8],
   aim: [4], switch: [12], switchPrev: [13], arrowPrev: [14], arrowNext: [15] }; // LB, croix haut / bas / gauche / droite
 const ESC_AFTER_RELEASE_MS = 300; // Échap qui vient de libérer la souris : ne pas le compter deux fois
@@ -45,15 +46,15 @@ export class Input {
     element.addEventListener('mousedown', e => {
       onFirstInput?.(); this.device = 'kb';
       if (!this.locked) { this.pressed.capture = true; this.capture(); return; } // 1er clic : capture seulement
-      if (e.button === 0) this.pressed.attack = true;
+      if (e.button === 0) { this.pressed.attack = true; this.held.attack = true; } // maintenu : charge de l'épée
       if (e.button === 2) press('alt'); // objet si rien n'est verrouillé, sinon verrouillage (voir Inventory)
     });
-    addEventListener('mouseup', e => { if (e.button === 2) this.held.alt = false; });
+    addEventListener('mouseup', e => { if (e.button === 2) this.held.alt = false; if (e.button === 0) this.held.attack = false; });
     // molette : type de flèche suivant / précédent (souris capturée seulement)
     addEventListener('wheel', e => { if (this.locked && e.deltaY) this.pressed[e.deltaY > 0 ? 'arrowNext' : 'arrowPrev'] = true; }, { passive: true });
     addEventListener('mousemove', e => { if (this.locked) { this.device = 'kb'; this.look.dx += e.movementX; this.look.dy += e.movementY; } });
     document.addEventListener('pointerlockchange', () => {
-      if (!this.locked) { this.releasedAt = performance.now(); this.pressed.release = true; this.held.lock = false; }
+      if (!this.locked) { this.releasedAt = performance.now(); this.pressed.release = true; this.held.lock = false; this.held.attack = false; }
     });
   }
   get locked() { return document.pointerLockElement === this.el; }
@@ -116,8 +117,10 @@ export class Input {
     if (this.touchMove.x || this.touchMove.y) return { x: this.touchMove.x, y: -this.touchMove.y };
     return { x: (this.held.right ? 1 : 0) - (this.held.left ? 1 : 0), y: (this.held.up ? 1 : 0) - (this.held.down ? 1 : 0) };
   }
+  // keepActions (posé par le jeu pendant un gel d'impact) : les appuis de jeu attendent la fin du gel au lieu d'être perdus
   endTick() {
-    for (const k in this.pressed) this.pressed[k] = false;
+    const keep = this.keepActions; this.keepActions = false;
+    for (const k in this.pressed) if (!(keep && KEEP.has(k))) this.pressed[k] = false;
     this.arrowPick = 0;
     this.look.dx = 0; this.look.dy = 0;
   }

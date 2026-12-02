@@ -1,5 +1,5 @@
 // Dialogues NOUVEAUX du niveau 1 (Petite France, 2067) : la rive ouest, ajoutée pour l'exploration (02/12/2026,
-// docs/designs/refonte-exploration.md). Brouillons d'IA (status 'draft') : seul Maxime les passe en 'ok'.
+// docs/designs/refonte-exploration.md), et l'épée de satin aux Ponts Couverts (docs/designs/epee-satin.md). Brouillons d'IA (status 'draft') : seul Maxime les passe en 'ok'.
 // Satire de la mise sous licence (BlingCo), jamais des gens ni des traditions. Aucun fait historique ici.
 // Les textes validés pendant la démo restent dans TEXTS.pf (texts.fr.js).
 export default [
@@ -12,5 +12,9 @@ export default [
   { id: 'pf.quai.borneBretzel', who: "L'ULTRA", txt: "La borne sur la pile... Le bretzel devrait l'atteindre ({throw}).", status: 'draft' },
   { id: 'pf.cave.ouverte', who: "L'ULTRA", txt: "Une porte de cave s'est ouverte, là, sur le quai.", status: 'draft' },
   { id: 'pf.grille.ferme', who: "L'ULTRA", txt: "Une grille vers le barrage, fermée de l'autre côté. Il doit y avoir un levier là-bas.", status: 'draft' },
-  { id: 'pf.passerelle', who: "L'ULTRA", txt: "La passerelle est ouverte : un raccourci vers la place et la rue. Pratique pour revenir.", status: 'draft' }
+  { id: 'pf.passerelle', who: "L'ULTRA", txt: "La passerelle est ouverte : un raccourci vers la place et la rue. Pratique pour revenir.", status: 'draft' },
+  // salle 3, coffre du péage ouvert : l'écharpe devient l'épée de satin
+  { id: 'pf.epee.1', who: 'LA WINSTUBIÈRE', txt: "Tu entends ? Les commerçants chantent dans les tours ! Lève ton écharpe, petit, comme au stade !", status: 'draft' },
+  { id: 'pf.epee.2', who: "L'ULTRA", txt: "Le satin s'est raidi... C'est une lame !", status: 'draft' },
+  { id: 'pf.epee.3', who: 'LA WINSTUBIÈRE', txt: "Une ville qui chante, ça ne se vend pas. Ton épée de satin non plus. Va !", status: 'draft' }
 ];

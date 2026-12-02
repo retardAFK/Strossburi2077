@@ -1,18 +1,17 @@
-# L'épée-écharpe : planche des MOUVEMENTS (proposition, à valider par Maxime), avec la variante A par défaut
-# (S3K_VAR=B ou C pour une autre). Chaque coup en 3 temps (armé, impact, fin), la traînée bleu et blanc dessine le geste :
+# L'épée de satin : planche des MOUVEMENTS (validée par Maxime le 02/12/2026, docs/designs/epee-satin.md).
+# Chaque coup en 3 temps (armé, impact, fin), la traînée bleu et blanc dessine le geste :
 #   combo 1 taille (de droite à gauche), 2 revers, 3 coup vertical (gros dégâts, onde au sol) ;
 #   attaque chargée : maintenir {attack} = lame levée qui brille, relâcher = tourbillon (touche tout autour) ;
 #   rangée dans le dos quand un autre objet est en main ; transformation (la « phase ») en 4 temps.
-# Poses : mêmes angles que systems/Animator.js (avant / arrière), plus 3 rotations nouvelles à ajouter au moteur :
-#   tw (buste qui pivote, axe vertical), swN (bras qui balaie à l'horizontale), yaw (tout le corps, tourbillon).
+# Poses : mêmes angles que systems/Animator.js (avant / arrière, plus tw, sw, ab) ; le jeu les reprend dans
+# entities/player/SwordMoves.js. roll = rotation du poignet (plat de la lame), yaw = tout le corps (tourbillon).
 #   planche : blender -b --factory-startup --python tools/blender/epee_mouvements.py → tools/blender/out/epee_mvt_*.png
 import os, sys, math
 import bpy
 from mathutils import Vector
 ROOT3 = r"C:\Users\mbarbe\dev\Stras3000"
-_src = open(os.path.join(ROOT3, 'tools', 'blender', 'epee_echarpe.py'), encoding='utf-8').read().split('\nif __name__')[0]
-exec(compile(_src, 'epee_echarpe.py', 'exec'))
-VAR = os.environ.get('S3K_VAR', 'A')
+_src = open(os.path.join(ROOT3, 'tools', 'blender', 'epee_satin.py'), encoding='utf-8').read().split('\nif __name__')[0]
+exec(compile(_src, 'epee_satin.py', 'exec'))
 LIGHT, PALE = '#9cbcff', '#ffffff'
 
 
@@ -102,7 +101,7 @@ def render(name, q, fx, frame=440, ppu=100, yaw=35):
                 ring(b, fxp, r=0.9, cx=0, col=LIGHT)
             sparkles(b, fxp, [(hn.x + 0.35, hn.y, hn.z + 0.8), (hn.x - 0.3, hn.y, hn.z + 1.1), (hn.x, hn.y - 0.35, hn.z + 1.45)])
     else:
-        e = en_main(b, J, VAR)
+        e = en_main(b, J)
         e.rotation_euler.z = math.radians(q.get('roll', 0))                    # poignet : lame à plat
         if isinstance(fx, tuple) and fx[0] == 'dos':                                              # rangée dans le dos, en diagonale
             e.parent = J['torso']; e.location = (-0.33, 0.05, 0.75); e.rotation_euler = (math.radians(35), math.radians(180), 0)

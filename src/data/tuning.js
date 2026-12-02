@@ -21,13 +21,28 @@ export const TUNING = {
   player: {
     hp: 6, speed: 8, lockSpeed: 6, radius: 0.55, invulnAfterHit: 1.0,
     roll: { speed: 15, duration: 0.38, invuln: 0.4 },
-    // combo d'écharpe : 3 coups, le dernier repousse fort
+    // combo de l'écharpe, puis de l'épée de satin (mêmes valeurs : les boss sont réglés avec) : 3 coups, le dernier repousse fort
     combo: [
       { dmg: 1, range: 2.7, arc: 0.3, active: [0.07, 0.18], duration: 0.28, knock: 7 },
       { dmg: 1, range: 2.7, arc: 0.3, active: [0.07, 0.18], duration: 0.28, knock: 7 },
       { dmg: 2, range: 3.0, arc: 0.0, active: [0.10, 0.24], duration: 0.42, knock: 16 }
     ],
     comboWindow: 0.35, lockRange: 18
+  },
+  // épée de satin (docs/designs/epee-satin.md) : prise en main (pivot handN) et dans le dos (pivot torso), en repère Blender
+  // (position, rotation XYZ en degrés, convertis par EpeeSatin.js) ; charge (maintenir {attack} après un coup : durée, vitesse
+  // de marche) puis tourbillon (dégâts, portée, recul, durée, fenêtre de coup, tours) ; onde du 3e coup (visuelle) ; traînée
+  // (nombre de points, couleurs) ; traîne de l'écharpe (amplitude en degrés) ; lueur de la lame chargée ; transformation (fin
+  // de chaque temps, en s : tendue, levée, spirale, épée ; caméra : distance, hauteur)
+  epee: {
+    hand: { pos: [0.03, 0, -0.08], rot: [0, 150, 0] },
+    back: { pos: [-0.33, 0.05, 0.75], rot: [35, 180, 0] },
+    charge: 0.8, chargeSpeed: 0.45,
+    spin: { dmg: 2, range: 3.2, knock: 12, duration: 0.45, active: [0.06, 0.36], turns: 1 },
+    wave: 1.6,
+    trail: { points: 12, head: 0xffffff, tail: 0x5f8fff, opacity: 0.8 },
+    tailSway: 16, glow: 0x6fa8ff,
+    transfo: { t: [1.2, 2.3, 3.1, 4.6], camDist: 4.2, camH: 1.7 }
   },
   consultant: { hp: 3, speed: 4.4, radius: 0.6, reach: 1.9, windup: 0.5, lunge: 11, lungeTime: 0.22, recover: 0.7, dmg: 1 },
   juriste: { hp: 3, speed: 3.6, radius: 0.65, keepDist: 8, throwEvery: 2.3, throwWindup: 0.5, projSpeed: 11, dmg: 1 },

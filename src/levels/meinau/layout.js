@@ -70,9 +70,9 @@ export default {
     grey(39, 12, 1.2, 1.2, 3, 'TUYAUX'), grey(42, 15, 3, 1, 2, 'TABLEAU ÉLECTRIQUE'), grey(39, 23, 2, 2, 1.6, 'CHAUDIÈRE')
   ],
   doors: [
-    { id: 'local', rect: [-26, -24, -16.6, -17], open: false },
-    { id: 'loges', rect: [-37, -36, 14, 12], open: false },
-    { id: 'soussols', rect: [36, 37, 18, 16], open: false }
+    { id: 'local', rect: [-26, -24, -16.6, -17], open: false, style: 'porte', color: '#1f5fd0' },
+    { id: 'loges', rect: [-37, -36, 14, 12], open: false, style: 'porte', color: '#c9a227' },
+    { id: 'soussols', rect: [36, 37, 18, 16], open: false, style: 'porte', color: '#5d6478' }
   ],
   gates: [{ id: 'pelouse', model: 'pf_herse_laser', x: 0, z: 17, rotY: PI / 2, rect: [-2, 2, 17.3, 16.7] }],
   labels: [

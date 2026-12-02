@@ -1,6 +1,7 @@
 // Construit le décor d'un niveau à partir de ses DONNÉES (levels/<id>/layout.js).
 import * as THREE from 'three';
-import { TEX, canvasTex, adTexture, graffitiTexture, silhouetteTexture } from './Textures.js';
+import { TEX, adTexture, graffitiTexture, silhouetteTexture } from './Textures.js';
+import { buildDoor, updateDoor } from './Doors.js';
 import { TUNING } from '../data/tuning.js';
 
 const WALL_H = 6;
@@ -112,16 +113,7 @@ export class World {
     sign.position.set(b.x, 3.4, b.z + (b.signDz || -0.4)); sign.rotation.y = b.rotY || 0; S.add(sign);
     this.game.collision.addBox(b.x - b.w / 2, b.x + b.w / 2, b.z - 0.5, b.z + 0.5, 'buvette');
   }
-  buildDoor(d) {  // rideau métallique qui monte / descend
-    const [x0, x1, z0, z1] = d.rect;
-    const box = this.game.collision.addBox(x0, x1, z0, z1, 'door');
-    const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, WALL_H, Math.abs(z1 - z0)),
-      new THREE.MeshLambertMaterial({ map: canvasTex(16, 16, g => { g.fillStyle = '#7a7f92'; g.fillRect(0, 0, 16, 16); g.fillStyle = '#5a5f72'; for (let y = 0; y < 16; y += 3) g.fillRect(0, y, 16, 1); }, (x1 - x0) / 2, 3) }));
-    m.position.set((x0 + x1) / 2, WALL_H / 2, (z0 + z1) / 2); this.scene.add(m);
-    const door = { box, m, open: !!d.open, t: d.open ? 1 : 0 };
-    box.on = !door.open;
-    this.doors[d.id] = door;
-  }
+  buildDoor(d) { this.doors[d.id] = buildDoor(this, d, WALL_H); } // apparence selon d.style (systems/Doors.js)
   buildLaser(l) {
     const box = this.game.collision.addBox(l.x0, l.x1, l.z - 0.15, l.z + 0.15, 'laser');
     const beams = [];
@@ -214,12 +206,7 @@ export class World {
   }
   update(dt, t) {
     for (const f of this.anim) f(t);
-    for (const id in this.doors) {
-      const d = this.doors[id];
-      d.t = Math.max(0, Math.min(1, d.t + (d.open ? dt : -dt) * 1.2));
-      // rideau qui s'enroule vers le haut (ne dépasse jamais du mur, même en extérieur)
-      const h = Math.max(0.02, 1 - d.t * 0.94); d.m.scale.y = h; d.m.position.y = WALL_H - WALL_H * h / 2;
-    }
+    for (const id in this.doors) updateDoor(this.doors[id], dt);
     for (const id in this.waters) { // l'eau monte / descend doucement vers le niveau demandé
       const w = this.waters[id], target = w.levels[w.level];
       w.y += Math.sign(target - w.y) * Math.min(Math.abs(target - w.y), dt * TUNING.water.speed);

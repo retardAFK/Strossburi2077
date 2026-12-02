@@ -17,7 +17,7 @@ T.check('réglages TUNING.promoteur = instantané', same,
 
 const { browser, h } = await launch(T, { query: 'debug=1&level=port-rhin&seed=1' });
 await h.start();
-for (let i = 0; i < 5; i++) await h.warp(); // jusqu'au chantier
+await h.warpTo('chantier');
 await h.skipDialogs();
 await h.run(() => { const g = window.S3K; window.__ev = []; g.events.on('boss:phase', n => window.__ev.push('phase' + n)); g.events.on('boss:defeated', () => window.__ev.push('defeated')); });
 const boss = () => h.run(() => { const b = window.S3K.entities.find(e => e.isBoss); return { st: b.stateName, hp: b.hp, phase: b.phase }; });

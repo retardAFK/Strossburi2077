@@ -96,6 +96,7 @@ src/
     Prompts.js            indications qui suivent le dernier appareil : jetons {use}, {attack}... -> E / Y / △ (icônes canvas)
     Menus.js              textes des menus avec icônes + écran « Commandes » (clavier / manette)
     World.js              construit le décor d'un niveau à partir de son layout (murs, néons, pubs holo, herses...)
+    Doors.js              portes du layout selon leur style (rideau, palissade, grille, porte à battant)
     Textures.js           textures procédurales en pixels (pavés, grès rose, carrelage, panneaux holo...)
     Fx.js / Particles.js  réticule, ondes de choc, étoiles, bulles de texte, particules
   entities/               une entité = un fichier, construit par composition

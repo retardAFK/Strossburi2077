@@ -16,7 +16,7 @@ const goText = () => h.run(() => document.querySelector('#title .go').textConten
 
 // 1) première partie : pas de sauvegarde, titre « JOUER »
 T.check('sans sauvegarde : pas de reprise', await h.run(() => !window.S3K.progress.fromSave));
-await h.start(); for (let i = 0; i < 5; i++) await h.warp(); // jusqu'au barrage : le bretzel est en main
+await h.start(); await h.warpTo('salle4'); // jusqu'au barrage : le bretzel est en main
 T.check('bretzel en main avant la fin du niveau', await h.run(() => window.S3K.inventory.has('boomerang')));
 
 // 2) fin du niveau 1 : sauvegarde (objets compris)

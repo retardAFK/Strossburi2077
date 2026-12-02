@@ -16,7 +16,7 @@ T.check('réglages TUNING.asr = instantané', same,
 
 const { browser, h } = await launch(T, { query: 'debug=1&seed=1' });
 await h.start();
-for (let i = 0; i < 6; i++) await h.warp(); // jusqu'à la cuisine (salle 5)
+await h.warpTo('salle5'); // jusqu'à la cuisine (salle 5)
 await h.skipDialogs(); await h.god();
 await h.run(() => { const g = window.S3K; window.__phases = []; window.__defeated = 0;
   g.events.on('boss:phase', n => window.__phases.push(n)); g.events.on('boss:defeated', () => window.__defeated++); });

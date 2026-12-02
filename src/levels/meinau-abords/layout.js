@@ -84,8 +84,8 @@ export default {
     grey(-4, 31, 3, 3, 2.4, 'CABANE'), grey(6, 33, 3, 3, 2.4, 'CABANE'), grey(-3, 44, 3, 3, 2.4, 'CABANE'), grey(9.5, 42, 3, 3, 2.4, 'CABANE')
   ],
   doors: [
-    { id: 'raccourci', rect: [-26.8, -26, -25.4, -32.2], open: false }, // côté parking de l'alcôve C
-    { id: 'grilleB', rect: [22.2, 24.6, -32.6, -33.4], open: false } // grille côté Rhin : l'accréditation BlingCo l'ouvre
+    { id: 'raccourci', rect: [-26.8, -26, -25.4, -32.2], open: false, style: 'porte', color: '#4f7d62' }, // côté parking de l'alcôve C
+    { id: 'grilleB', rect: [22.2, 24.6, -32.6, -33.4], open: false, style: 'grille' } // grille côté Rhin : l'accréditation BlingCo l'ouvre
   ],
   lasers: [{ id: 'portique', x0: -5.1, x1: -0.7, z: -8.5 }],
   objects: [

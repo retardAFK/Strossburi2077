@@ -50,7 +50,7 @@ export default {
     { x: -6, z: -70, w: 6, d: 6, h: 0.5, y: -0.4, tex: 'sol' }, { x: 0, z: -78, w: 6, d: 6, h: 0.5, y: -0.4, tex: 'sol' },
     { x: -10, z: -60, w: 4, d: 2.4, h: 2.6, tex: 'beton', solid: true }, { x: 4, z: -60, w: 16, d: 2.4, h: 2.6, tex: 'beton', solid: true }
   ],
-  doors: [{ id: 'palissade', rect: [-6, 4, -25.5, -26.5], open: false }],
+  doors: [{ id: 'palissade', rect: [-6, 4, -25.5, -26.5], open: false, style: 'palissade' }],
   gates: [{ id: 'chantier', model: 'pf_herse_laser', x: 0, z: -94.5, rotY: PI / 2, rect: [-3, 3, -94.2, -94.8] }],
   props: [
     { model: 'decor_port_rhin', x: 26, y: -0.45, z: -12, rotY: -PI / 2 },

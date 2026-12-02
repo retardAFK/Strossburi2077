@@ -69,6 +69,13 @@ export function helpers(page) {
     },
     // debug F2 : salle suivante (points de passage du layout)
     warp: async () => { await h.key('F2'); await wait(250); await h.skipDialogs(); },
+    // F2 jusqu'au point de passage `id` (les scripts remettent chaque salle en état au passage) ;
+    // ajouter une salle au layout ne casse donc pas les tests qui visent une salle par son nom
+    warpTo: async id => {
+      const cur = () => page.evaluate(() => { const g = window.S3K; return g.level.layout.warps?.[g.debugWarp ?? -1]?.id; });
+      for (let i = 0; i < 40; i++) { if (await cur() === id) return true; await h.warp(); }
+      throw new Error(`warpTo : point de passage « ${id} » introuvable`);
+    },
     // attend une condition évaluée dans la page (fonction sans argument), jusqu'à ms
     until: (fn, ms = 20000) => page.waitForFunction(fn, null, { timeout: ms, polling: 100 }).then(() => true, () => false),
     // l'Ultra ne perd plus de vie (les tests de boss ne testent pas la survie)

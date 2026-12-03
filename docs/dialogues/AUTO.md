@@ -2,7 +2,7 @@
 
 Générée par `node tools/dialogues-export.mjs` : les répliques dont la remarque commence par « auto ».
 Pour corriger : le fichier docs/dialogues/<niveau>.md, puis `node tools/dialogues-import.mjs`.
-Total : 75 réplique(s).
+Total : 74 réplique(s).
 
 | niveau | id | qui | réplique |
 |---|---|---|---|
@@ -13,7 +13,6 @@ Total : 75 réplique(s).
 | meinau-abords | abords.raccourci | L'ULTRA | La borne du parking commande l'issue de secours. Une entrée discrète. |
 | meinau-abords | abords.supporter | SUPPORTER | Ils filtrent l'entrée avec leurs portiques. Paraît que côté parking, il y a une issue de secours... |
 | meinau-abords | abords.habitante | HABITANTE | J'habite le quartier depuis quarante ans. Les soirs de match, tout le monde chante. Pas à leurs prix. |
-| meinau-abords | abords.jardinier | JARDINIER | Les jardins familiaux, c'est sacré. Des gamins ont perdu une écharpe par ici, du côté des cabanes. |
 | meinau | mei.parvis.1 | L'ULTRA | 2026... La Meinau, avant tout ça. Enfin, pas tout à fait avant : ils sont déjà là. |
 | meinau | mei.parvis.2 | ROBOT-STEWARD | Bienvenue à la BlingCo Arena. Merci de présenter votre billet, votre abonnement et votre score de crédit. |
 | meinau | mei.parvis.3 | TUTO | {attack} pour l'écharpe, {lock} pour verrouiller. Les stewards scannent tout, même les pigeons : profite du scan pour frapper. |

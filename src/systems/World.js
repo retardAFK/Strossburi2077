@@ -1,7 +1,10 @@
 // Construit le décor d'un niveau à partir de ses DONNÉES (levels/<id>/layout.js).
 import * as THREE from 'three';
-import { TEX, canvasTex, adTexture, graffitiTexture, silhouetteTexture } from './Textures.js';
+import { TEX, adTexture, graffitiTexture, silhouetteTexture } from './Textures.js';
+import { buildDoor, updateDoor } from './Doors.js';
+import { buildWater } from './Water.js';
 import { TUNING } from '../data/tuning.js';
+import { batchStatic } from '../core/StaticBatch.js';
 
 const WALL_H = 6;
 
@@ -26,12 +29,18 @@ export class World {
   build() {
     const L = this.layout, S = this.scene, col = this.game.collision;
     this.game.renderer.setAtmosphere(L.bg, L.fog[0], L.fog[1]);
-    S.add(new THREE.HemisphereLight(0xc8d8ff, 0x201838, 0.9));
-    const key = new THREE.DirectionalLight(0xffffff, 0.5); key.position.set(4, 12, 6); S.add(key);
+    const T = TUNING.toon; // toon : soleil plus fort, il dessine la limite lumière / ombre
+    if (T.on) {
+      S.add(new THREE.HemisphereLight(T.hemi.sky, T.hemi.ground, T.hemi.i));
+      const key = new THREE.DirectionalLight(T.key.color, T.key.i); key.position.set(...T.key.pos); S.add(key);
+    } else {
+      S.add(new THREE.HemisphereLight(0xc8d8ff, 0x201838, 0.9));
+      const key = new THREE.DirectionalLight(0xffffff, 0.5); key.position.set(4, 12, 6); S.add(key);
+    }
     for (const f of L.floors) {
-      const [x0, x1, z0, z1] = f.rect, w = x1 - x0, d = z0 - z1;
+      const [x0, x1, z0, z1] = f.rect, w = Math.abs(x1 - x0), d = Math.abs(z0 - z1);
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ map: TEX[f.tex](w / 4, d / 4) }));
-      m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); S.add(m);
+      m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, f.y || 0, (z0 + z1) / 2); S.add(m); // y : sol posé sur un autre
       if (f.sky) continue; // extérieur : pas de plafond
       const c = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ color: 0x24263a }));
       c.rotation.x = Math.PI / 2; c.position.set((x0 + x1) / 2, WALL_H, (z0 + z1) / 2); S.add(c);   // plafond bas des coursives
@@ -72,6 +81,7 @@ export class World {
     }
     for (const l of L.lights) { const p = new THREE.PointLight(l.color, l.i || 12, l.d || 14, 1.6); p.position.set(l.x, l.y || 4.5, l.z); S.add(p); }
     for (const b of L.buvettes || []) this.buildBuvette(b);
+    const still = [];
     for (const p of L.props || []) {
       const o = this.game.assets.instance(p.model); o.position.set(p.x, p.y || 0, p.z); o.rotation.y = p.rotY || 0;
       if (p.scale) o.scale.setScalar(p.scale);
@@ -80,6 +90,7 @@ export class World {
       if (p.box) col.addBox(...p.box, p.boxTag || 'prop'); // obstacle rectangulaire (vitre anti-écharpe : boxTag 'vitre')
       if (p.holo) this.makeHolo(o);
       if (p.hidden) o.visible = false;
+      if (!p.id && !p.holo && !p.hidden) still.push(o); // posé une fois pour toutes : regroupable
     }
     for (const t of L.tables || []) this.buildTable(t);
     for (const b of L.blocks || []) this.buildBlock(b);
@@ -87,13 +98,14 @@ export class World {
     for (const [x0, x1, z0, z1, tag] of L.glass || []) col.addBox(x0, x1, z0, z1, tag || 'vitre'); // vitres sans modèle
     for (const s of L.screens || []) this.buildScreen(s);
     for (const g of L.gates || []) this.buildGate(g);
-    for (const w of L.waters || []) this.buildWater(w);
+    for (const w of L.waters || []) this.waters[w.id] = buildWater(this, w, L.waters); // rivières, canaux (systems/Water.js)
     for (const d of L.drones || []) {
       const o = this.game.assets.instance('drone'); S.add(o);
       this.anim.push(t => { const a = t * d.speed + d.phase; o.position.set(d.x + Math.cos(a) * d.r, d.y + Math.sin(t * 3) * 0.15, d.z + Math.sin(a) * d.r); o.rotation.y = -a; });
     }
     for (const d of L.doors || []) this.buildDoor(d);
     for (const l of L.lasers || []) this.buildLaser(l);
+    if (TUNING.render.batch) batchStatic(S, still, TUNING.render.batch); // décor statique fusionné (core/StaticBatch.js)
   }
   buildBuvette(b) {
     const S = this.scene;
@@ -106,16 +118,7 @@ export class World {
     sign.position.set(b.x, 3.4, b.z + (b.signDz || -0.4)); sign.rotation.y = b.rotY || 0; S.add(sign);
     this.game.collision.addBox(b.x - b.w / 2, b.x + b.w / 2, b.z - 0.5, b.z + 0.5, 'buvette');
   }
-  buildDoor(d) {  // rideau métallique qui monte / descend
-    const [x0, x1, z0, z1] = d.rect;
-    const box = this.game.collision.addBox(x0, x1, z0, z1, 'door');
-    const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, WALL_H, Math.abs(z1 - z0)),
-      new THREE.MeshLambertMaterial({ map: canvasTex(16, 16, g => { g.fillStyle = '#7a7f92'; g.fillRect(0, 0, 16, 16); g.fillStyle = '#5a5f72'; for (let y = 0; y < 16; y += 3) g.fillRect(0, y, 16, 1); }, (x1 - x0) / 2, 3) }));
-    m.position.set((x0 + x1) / 2, WALL_H / 2, (z0 + z1) / 2); this.scene.add(m);
-    const door = { box, m, open: !!d.open, t: d.open ? 1 : 0 };
-    box.on = !door.open;
-    this.doors[d.id] = door;
-  }
+  buildDoor(d) { this.doors[d.id] = buildDoor(this, d, WALL_H); } // apparence selon d.style (systems/Doors.js)
   buildLaser(l) {
     const box = this.game.collision.addBox(l.x0, l.x1, l.z - 0.15, l.z + 0.15, 'laser');
     const beams = [];
@@ -172,22 +175,6 @@ export class World {
     const [x0, x1, z0, z1] = g.rect;
     this.gates[g.id] = { box: this.game.collision.addBox(x0, x1, z0, z1, 'gate'), beams, open: false };
   }
-  // canal à niveau d'eau variable : plan d'eau + parois intérieures. levels = hauteurs (y), start = indice.
-  // Le bassin est bloqué (collision) ; la barque le désactive quand l'Ultra est à bord.
-  buildWater(w) {
-    const [x0, x1, z0, z1] = w.rect, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, W = x1 - x0, D = z0 - z1, deep = 2.6;
-    const tex = TEX.eau(W / 3, D / 3);
-    const plane = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.92 }));
-    plane.rotation.x = -Math.PI / 2; this.scene.add(plane);
-    const stone = new THREE.MeshLambertMaterial({ map: TEX.gres(Math.max(W, D) / 4, 1) });
-    for (const [px, pz, sw, ry] of [[x0, cz, D, Math.PI / 2], [x1, cz, D, -Math.PI / 2], [cx, z0, W, Math.PI], [cx, z1, W, 0]]) {
-      const m = new THREE.Mesh(new THREE.PlaneGeometry(sw, deep), stone); m.position.set(px, -deep / 2, pz); m.rotation.y = ry; this.scene.add(m);
-    }
-    const water = { plane, levels: w.levels, level: w.start ?? 0, y: w.levels[w.start ?? 0], box: this.game.collision.addBox(x0, x1, z0, z1, 'water') };
-    plane.position.set(cx, water.y, cz);
-    this.anim.push(t => { tex.offset.set(Math.sin(t * 0.3) * 0.05, t * 0.02); });
-    this.waters[w.id] = water;
-  }
   setWaterLevel(id, level) {
     const w = this.waters[id]; if (!w || w.level === level) return;
     w.level = level; this.game.audio.play('door');
@@ -208,12 +195,7 @@ export class World {
   }
   update(dt, t) {
     for (const f of this.anim) f(t);
-    for (const id in this.doors) {
-      const d = this.doors[id];
-      d.t = Math.max(0, Math.min(1, d.t + (d.open ? dt : -dt) * 1.2));
-      // rideau qui s'enroule vers le haut (ne dépasse jamais du mur, même en extérieur)
-      const h = Math.max(0.02, 1 - d.t * 0.94); d.m.scale.y = h; d.m.position.y = WALL_H - WALL_H * h / 2;
-    }
+    for (const id in this.doors) updateDoor(this.doors[id], dt);
     for (const id in this.waters) { // l'eau monte / descend doucement vers le niveau demandé
       const w = this.waters[id], target = w.levels[w.level];
       w.y += Math.sign(target - w.y) * Math.min(Math.abs(target - w.y), dt * TUNING.water.speed);

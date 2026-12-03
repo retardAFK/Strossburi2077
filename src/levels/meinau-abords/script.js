@@ -1,11 +1,14 @@
-// Niveau 2 : la Meinau, abords du stade (2026, maquette grise). Zones ouvertes, trois façons d'entrer dans le stade
+// Niveau 2 : la Meinau, abords du stade (2026). Zones ouvertes, trois façons d'entrer dans le stade
 // (niveau 3), transmises au niveau suivant par la sauvegarde (completeLevel(texte, { entry })) :
 //  - A : le portique du parvis, coupé une fois les stewards-robots du parvis éliminés (entrée normale) ;
 //  - B : la grille côté Rhin tortu, qu'ouvre l'accréditation BlingCo trouvée sur le chantier du terrain vague (par la
 //    passerelle, gardé par deux stewards) ;
 //  - C : l'issue de secours ouest (secret), derrière le raccourci du parking qu'ouvre la borne cachée entre les voitures.
+// Exploration : la parcelle saisie des jardins (borne au bretzel → écharpe, soin) ; la rive est, gardée, mène au pont du
+// parc dont le portail s'ouvre au levier, côté rive est (boucle terrain vague → parc).
 // Répliques : data/dialogues/meinau-abords.fr.js (+ celles des stewards, meinau.fr.js).
 import { BretzelBoomerang } from '../../items/BretzelBoomerang.js';
+import { Pickup } from '../../entities/props/Pickup.js';
 
 const PI = Math.PI;
 
@@ -25,6 +28,8 @@ export default function script(game) {
     // le chantier BlingCo du terrain vague, gardé
     game.spawn('steward', 40, -30, 'chantier', { face: PI, patrol: [[34, -30], [52, -30]] });
     game.spawn('steward', 46, -18, 'chantier', { face: 0, patrol: [[52, -18], [34, -18]] });
+    // la rive est, le long du centre d'entraînement
+    game.spawn('steward', 25.5, 12, 'riveEst', { face: -PI / 2, patrol: [[25.5, 32], [25.5, 4]] });
   });
   // entrée A : parvis vidé → le portique est coupé
   game.onGroupCleared('parvis', () => { W.setLaser('portique', false); game.hud.banner(...T.portiqueOpen); game.setCheckpoint(-3, -4, PI / 2); });
@@ -44,6 +49,22 @@ export default function script(game) {
   // entrée C : la borne du parking ouvre le raccourci de l'issue de secours
   E.on('terminal:parking', () => { W.setDoor('raccourci', true); game.hud.banner(...T.raccourci); say(['abords.raccourci']); });
   game.trigger([-26, -23.8, -26.4, -31.2], () => game.completeLevel(T.endC, { entry: 'C' }));
+  // jardins familiaux : la parcelle saisie, borne au milieu (seul le bretzel l'atteint) → écharpe et soin
+  game.add(new Pickup(game, { x: 4.5, z: 47.5 }));
+  game.trigger([4, 8, 35.8, 33], () => { if (!W.doors.parcelle.open) say(['abords.parcelle.ferme']); });
+  E.on('switch:on', s => {
+    if (s.group !== 'parcelle' || W.doors.parcelle.open) return;
+    W.setDoor('parcelle', true); game.hud.banner(...T.parcelleOpen); say(['abords.parcelle.ouverte']);
+  });
+  // rive est : le pont du parc, verrouillé côté rive est ; le levier l'ouvre pour de bon (boucle)
+  game.add(new Pickup(game, { x: 40, z: 48 }));
+  game.trigger([23.5, 29.2, 2, -4.5], () => say(['abords.riveEst']));
+  game.trigger([16, 20.5, 41.2, 38.8], () => { if (!W.doors.pontSud.open) say(['abords.pont.ferme']); });
+  E.on('lever:used', id => {
+    if (id !== 'pontSud' || W.doors.pontSud.open) return;
+    W.setDoor('pontSud', true); E.emit('lever:enable:pontSud', false);
+    game.hud.banner(...T.pontOpen); say(['abords.pont.ouvert']);
+  });
   // PNJ du quartier
   E.on('pnj:talk', id => { if (['supporter', 'habitante', 'jardinier'].includes(id)) say([`abords.${id}`]); });
 

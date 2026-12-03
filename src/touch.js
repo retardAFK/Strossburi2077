@@ -50,6 +50,7 @@ export function setupTouch(game, dom) {
     touch.setVisible('throw', !!item); touch.setVisible('switch', count > 1); touch.setVisible('aim', !!item?.aimOnAlt);
     if (item) touch.setLabel('throw', T.itemButtons[item.id] || T.buttons.throw);
   });
+  game.events.on('player:sword', () => touch.setLabel('attack', T.sword)); // ÉCHARPE → ÉPÉE (épée de satin)
   game.events.on('hud:aim', on => touch.btn.aim.classList.toggle('lit', on)); // VISER allumé pendant la visée
   // hors du jeu (titre, cinématique, pause, fin) : on ne garde que le bouton pause et le toucher
   // (et pendant un dialogue, pour ne pas cacher la boîte de texte : on touche l'écran pour avancer)

@@ -1,16 +1,30 @@
-// Rendu Three.js en basse résolution, agrandi en pixels nets (look N64).
+// Rendu Three.js en basse résolution, agrandi en pixels nets (look N64 / GameCube), style toon (core/Toon.js).
 import * as THREE from 'three';
 import { TUNING } from '../data/tuning.js';
+import { installToon, ToonOutline } from './Toon.js';
+
+// rendu logiciel du navigateur : SwiftShader (Chrome), llvmpipe (Linux), pilote de base de Windows...
+function isSoftware(ctx) {
+  let name = ctx.getParameter(ctx.RENDERER) || '';
+  if (/^WebKit/i.test(name)) { const e = ctx.getExtension('WEBGL_debug_renderer_info'); if (e) name = ctx.getParameter(e.UNMASKED_RENDERER_WEBGL); }
+  return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
 
 export class Renderer {
   constructor(canvas, stage) {
-    const R = TUNING.render;
-    this.w = R.width; this.h = R.height;
+    const R = TUNING.render, T = TUNING.toon;
+    if (T.on) installToon(T); // avant la compilation du premier matériau
     this.gl = new THREE.WebGLRenderer({ canvas, antialias: false });
+    // pas de carte graphique (rendu logiciel) : petite image, sinon quelques images/s
+    this.software = isSoftware(this.gl.getContext());
+    const S = this.software ? R.low : R;
+    this.w = S.width; this.h = S.height;
     this.gl.setPixelRatio(1);
     this.gl.setSize(this.w, this.h, false);
+    if (T.on && T.smoothUpscale) canvas.style.imageRendering = 'auto'; // toon : agrandissement lissé (GameCube sur écran HD)
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(R.fov, this.w / this.h, 0.1, 150);
+    this.outline = T.on && T.outline.on ? new ToonOutline(this.gl, this.w, this.h, T.outline) : null;
     this.stage = stage;
     // zone réellement visible (visualViewport : barres de Safari) moins les encoches / coins arrondis
     // (env(safe-area-inset-*), lus via un élément témoin) ; le cadre (#wrap) est calé dessus
@@ -37,8 +51,14 @@ export class Renderer {
     fit();
   }
   setAtmosphere(bg, fogNear, fogFar) {
-    this.scene.background = new THREE.Color(bg);
-    this.scene.fog = new THREE.Fog(bg, fogNear, fogFar);
+    const c = new THREE.Color(bg), N = TUNING.toon.on && TUNING.toon.night;
+    if (N && c.r * 0.2126 + c.g * 0.7152 + c.b * 0.0722 < N.below) c.lerp(new THREE.Color(N.color), N.k); // nuit toon, pas noire
+    this.scene.background = c;
+    this.scene.fog = new THREE.Fog(c, fogNear, fogFar);
+    this.outline?.setFog(fogNear, fogFar);
   }
-  render() { this.gl.render(this.scene, this.camera); }
+  render() {
+    if (this.outline) this.outline.render(this.scene, this.camera);
+    else this.gl.render(this.scene, this.camera);
+  }
 }

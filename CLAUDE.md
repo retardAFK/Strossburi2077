@@ -18,7 +18,7 @@ de nouveaux chemins), ton satirique et loufoque, 100 % Strasbourg.
 
 | # | Niveau | Filiale du consortium | Peuple libéré → objet | Boss |
 |---|--------|----------------------|------------------------|------|
-| 1 | Petite France (futur) | BlingCo Restauration (restos à touristes hors de prix) | winstubs, petits commerçants → bretzel-boomerang | Androïde de Service Restauration ASR-67 |
+| 1 | Petite France (futur) | BlingCo Restauration (restos à touristes hors de prix) | winstubs, petits commerçants → bretzel-boomerang + épée de satin | Androïde de Service Restauration ASR-67 |
 | 2 | Meinau (quartier + stade) | BlingCo Football (multipropriété) | habitants, anciens du kop → Arc-Drapeau | Le Multipropriétaire (hydre à têtes de clubs) |
 | 3 | Port du Rhin | BlingCo Immobilier (boboïsation) | dockers, mariniers → gaffe-grappin | Le Promoteur et sa grue |
 | 4 | Place Kléber | Siège du marché de Noël permanent | tout le monde | PDG déguisé en Père Noël en costard (la corruption) |
@@ -38,7 +38,8 @@ le futur (partie 2), final à la Meinau du futur. L'année du futur est **2067**
 (`YEAR` / `TEXTS.year` dans `texts.fr.js`), jamais écrite en dur dans le code ni les textes.
 
 Héros : veste en jean noire, casquette, lunettes de soleil, écharpe en satin bleu et blanc (arme de départ
-et signe de ralliement).
+et signe de ralliement). Aux Ponts Couverts (niveau 1), en même temps que le bretzel, l'écharpe devient **l'épée de satin**
+(`docs/designs/epee-satin.md`), qui la remplace pour le reste du jeu.
 
 ## 3. Règles de contenu (non négociables)
 - Satire de **types** (le restaurateur arnaqueur, le promoteur, le consortium), jamais de personnes, élus,
@@ -83,6 +84,7 @@ src/
     Events.js             bus d'événements (emit/on) : seul moyen pour les systèmes de se parler
     Collision.js          murs AABB, cylindres, triggers (zones)
     Camera.js             caméra 3e personne, verrouillage, cadrage des boss
+    StaticBatch.js        décor statique fusionné par matière (moins d'appels de dessin)
   systems/                règles de jeu génériques, réutilisées par tous les niveaux
     Combat.js             hitbox, dégâts, invincibilité, recul, knockback
     Health.js             bretzels de vie, soins, mort, checkpoint
@@ -91,16 +93,20 @@ src/
     Puzzle.js             briques d'énigmes : interrupteur, séquence, porte, minuterie (TimedSwitchGroup)
     Interact.js           interaction de proximité (touche E) + indication HUD par événement 'hud:prompt'
     Cutscene.js           cinématiques : plans de caméra + sous-titres minutés (événement 'hud:caption')
-    Animator.js           poses procédurales sur les pivots (hipN, kneeN, shN, elN, torso, head...)
+    Animator.js           poses procédurales sur les pivots (hipN, kneeN, shN, elN, torso, head... ; tw, sw, ab : coups d'épée)
     Hud.js                interface HTML (cœurs, objet équipé, barre de boss)
     Prompts.js            indications qui suivent le dernier appareil : jetons {use}, {attack}... -> E / Y / △ (icônes canvas)
     Menus.js              textes des menus avec icônes + écran « Commandes » (clavier / manette)
     World.js              construit le décor d'un niveau à partir de son layout (murs, néons, pubs holo, herses...)
+    Doors.js              portes du layout selon leur style (rideau, palissade, grille, porte à battant)
+    Water.js              plans d'eau (rivières, canaux) : berges côté terre seulement
     Textures.js           textures procédurales en pixels (pavés, grès rose, carrelage, panneaux holo...)
     Fx.js / Particles.js  réticule, ondes de choc, étoiles, bulles de texte, particules
   entities/               une entité = un fichier, construit par composition
     Entity.js             base : position, orientation, état, composants
     player/Ultra.js       le héros (déplacements, roulade, attaques, utilisation d'objets)
+    player/EpeeSatin.js   l'épée de satin (modèle en main / dans le dos, traînée) ; SwordMoves.js : poses, charge,
+                          tourbillon ; Transfo.js : cinématique de la transformation
     enemies/<Nom>.js      un fichier par ennemi (ServeurArnaqueur.js, StewardRobot.js, ...)
     bosses/<Nom>.js       un fichier par boss, machine à états explicite
     props/<Nom>.js        coffres, pots, portes, leviers, PNJ
@@ -136,8 +142,10 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
 - **Pivots nommés obligatoires** (empties) pour l'animation procédurale :
   `root, pelvis, torso, head, hipN/hipF, kneeN/kneeF, shN/shF, elN/elF, handN/handF`
   (N = côté proche, F = côté éloigné). Le personnage regarde vers +X dans Blender.
-- Style : low poly, arêtes arrondies (`rbox`), couleurs franches, motifs en petites textures (`tex:`),
-  shading plat (`flatShading`) dans le jeu.
+- Style **toon** (défaut depuis le 02/12/2026, fiche `docs/designs/style-toon.md`) : low poly aux arêtes arrondies (`rbox`),
+  couleurs franches, proportions de dessin animé, cel-shading 2 tons et contour encré (planches Eevee ; en jeu
+  `core/Toon.js`, réglages `TUNING.toon`, `TUNING.toon.on = false` pour l'ancien rendu). Ancien rendu des planches :
+  `S3K_STYLE=classic`. Tout régénérer (modèles + planches) : `node tools/blender/build_all.mjs [script ...]`.
 - Chaque nouveau design est d'abord **rendu en planche de présentation** et validé avant d'être intégré.
 
 ## 7. Où en est-on
@@ -147,19 +155,30 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   arène, 3 vagues, coffre → bretzel-boomerang, puis Videur-Maître d'hôtel en combat-tuto du bretzel, borne sur pile,
   plaque 3), salle 4 (Barrage Vauban « Rooftop Premium » : cibles-TPE dans l'ordre des néons, indices progressifs,
   écran du PDG, plaque 4), salle 5 (boss ASR-67 en 3 phases, puis cliffhanger SCN → « Strasbourg, 2026 », « À suivre »).
-  Un fichier de script par salle (`salle1.js` … `salle5.js`).
+  Un fichier de script par salle (`salle1.js` … `salle5.js`). **Rive ouest** (exploration facultative, refonte du 02/12/2026,
+  `layout-rive.js` + `rive.js`) : rue du Bain-aux-Plantes depuis le quai A, place Benjamin-Zix (terrasse sous licence),
+  cour de la winstub (rouvre quand la winstubière est libérée), bord de l'Ill (borne sur pile au bretzel → cave),
+  passerelle vers le barrage (levier : raccourci en boucle), 3 écharpes. Les portes se rouvrent après les vagues.
   Boss : `bosses/PhasedBoss.js` (générique : phases par PV, garde de face, point faible) → `bosses/Asr67.js`.
   Cinématiques : `game.playCutscene(plans, sous-titres, suite)` ; HUD : 'hud:fade', 'hud:glitch', 'hud:cinema'.
   Objet : `items/BretzelBoomerang.js` via `systems/Inventory.js` (clic droit si rien n'est verrouillé, sinon F).
+  **Épée de satin** (02/12, variante B validée) : au coffre du péage, juste après le bretzel, cinématique de transformation
+  (`entities/player/Transfo.js`) ; l'épée remplace l'écharpe-fouet (même combo et mêmes dégâts, plus {attack} maintenu =
+  charge, relâché = tourbillon ; `SwordMoves.js`, `TUNING.epee`), dans le dos quand l'arc est en main. Les autres niveaux la
+  donnent au départ (`sword: false` seulement pour la Petite France et `meinau-ouest`, dans `levels/index.js`).
   Le layout déclare ses objets génériques dans `objects: [{ type, ... }]` (barque, leviers, PNJ...).
   Modèles : `tools/blender/{sbires,decor_pf,salles_pf}.py`.
-- **Niveaux 2 et 3 : la Meinau en maquette grise** (brief `docs/designs/brief-greybox-meinau.md`, plans `meinau-*-plan.svg`, 23/11) :
-  `levels/meinau-abords` (`?level=meinau-abords`) = les abords, zones ouvertes (tram, parvis et stewards, parking, parc, berge du Rhin
-  tortu), 3 entrées vers le niveau 3 (A portique, B grille ouverte par l'accréditation BlingCo du chantier du terrain vague, par la passerelle, C issue de secours secrète), transmises par la sauvegarde
-  (`completeLevel(texte, { entry })`) ; `levels/meinau` (`?level=meinau`) = l'intérieur : coursive en anneau, local du kop
-  (Arc-Drapeau, tuto 3 cibles), kop en tribune ouest (tifo), terminal + tifo → tunnel de la pelouse, loges VIP et sous-sols (verrous
-  Arc-Drapeau), vestiaires, pelouse (boss Egboehly, `bosses/Egboehly.js` + `HydraHead.js`). Blocs gris étiquetés (`blocks[].label`,
-  `labels` du layout), écharpes-marqueurs (`props/EcharpeMarqueur.js`). Anciens décors `decor_meinau_*` (Blender) non utilisés.
+- **Niveaux 2 et 3 : la Meinau** (brief `docs/designs/brief-greybox-meinau.md`, plans `meinau-*-plan.svg`, 23/11) :
+  `levels/meinau-abords` (`?level=meinau-abords`) = les abords, **habillés en toon** (02/12 : décor `tools/blender/abords_*.py` →
+  `ma_*.glb`, posé par `layout-decor.js`), zones ouvertes (tram, parvis et stewards, parking, parc et jardins familiaux, berge du Rhin
+  tortu, rive est), Rhin tortu en plans d'eau continus, parcelle saisie des jardins (borne au bretzel → écharpe), pont du parc ouvert
+  au levier côté rive est (boucle), 3 entrées vers le niveau 3 (A portique, B grille ouverte par l'accréditation BlingCo du chantier du terrain vague, par la passerelle, C issue de secours secrète), transmises par la sauvegarde
+  (`completeLevel(texte, { entry })`) ; `levels/meinau` (`?level=meinau`) = l'intérieur, **habillé en toon** (02/12 : décor
+  `tools/blender/interieur_{bol,salles}.py` → `mi_*.glb`) : coursive en anneau (buvettes, escaliers barrés), local du kop
+  (Arc-Drapeau, tuto 3 cibles), kop en tribune ouest (tifo), vomitoire du kop (levier côté kop → coursive sud : boucle), loges VIP
+  (verrou Arc-Drapeau : caisse de flèches, soin), sous-sols (verrou Arc-Drapeau) avec le terminal ; terminal + tifo → tunnel de la
+  pelouse ; vestiaires, pelouse (boss Egboehly, `bosses/Egboehly.js` + `HydraHead.js`). Écharpes-marqueurs
+  (`props/EcharpeMarqueur.js`). Anciens décors `decor_meinau_*` (Blender) non utilisés.
   Personnages sans design (anciens du kop, pigeon, kop) : placeholders gris étiquetés (`systems/Placeholder.js`).
   Répliques auto-validées à relire : `docs/dialogues/AUTO.md`.
 - **Niveau 3 jouable (maquette grise)** : `levels/port-rhin` (`?level=port-rhin`) : quai et palissade (agents immobiliers-clones),
@@ -199,9 +218,11 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
 - Tests (filet anti-régression) : `npm test` = build + `tests/run-all.mjs` (Chrome installé piloté par
   `playwright-core`, sans fenêtre). `niveau1` (parcours complet via F2), `boss-asr67` (graine `?seed=1`,
   instantané des réglages `tests/snapshots/asr67.json`, mise à jour volontaire : `npm run test:update-snapshots`),
-  `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `marche2000`, `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
-  visée, munitions, tactile). Outils communs : `tests/helpers.mjs`. Sans Chrome installé (conteneur) :
-  `CHROME_PATH=<binaire Chromium> npm test`.
+  `petite-france-rive` (rive ouest), `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `marche2000`, `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
+  visée, munitions, tactile), `epee-satin` (combo, charge, tourbillon, épée dans le dos, transformation au niveau 1). Outils communs : `tests/helpers.mjs`. Sans Chrome installé (conteneur) :
+  `CHROME_PATH=<binaire Chromium> npm test`. Les tests ouvrent le jeu avec `?catchup=1` (le temps de jeu suit le temps réel
+  même à quelques images/s, `TUNING.loop`) ; reproduire la CI sans carte graphique : `S3K_NOGPU=1 node tests/<nom>.test.mjs`.
+  Sans carte graphique (rendu logiciel), le jeu passe seul en petite image (`TUNING.render.low`, forcée par `?lowgfx=1`).
   Toute PR garde `npm test` vert ; une PR qui touche `entities/bosses/` met à jour le test du boss.
 - Aléatoire : la logique de jeu (IA, attaques, objets lâchés) tire dans `core/Random.js` (`rng()`), graine `?seed=<n>` ;
   les effets visuels gardent `Math.random()`.

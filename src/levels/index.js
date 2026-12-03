@@ -2,6 +2,7 @@
 // les modèles .glb à charger et les types d'entités que layout/script peuvent faire apparaître.
 // Ajouter un niveau = un dossier levels/<id>/ + une entrée ici. Choix : ?level=<id> dans l'URL.
 // debugOnly : accessible seulement avec ?debug=1 (bac à sable de test).
+// sword: false : l'Ultra commence sans l'épée de satin (niveau 1, où il la gagne ; ancien prototype). Sinon il l'a.
 import { TEXTS } from '../data/texts.fr.js';
 import { Consultant } from '../entities/enemies/Consultant.js';
 import { Juriste } from '../entities/enemies/Juriste.js';
@@ -121,6 +122,7 @@ import prefab_boite from '../../assets/models/prefab_boite.glb';
 import prefab_bureau from '../../assets/models/prefab_bureau.glb';
 import prefab_loft from '../../assets/models/prefab_loft.glb';
 import gaffe_grappin from '../../assets/models/gaffe_grappin.glb';
+import epee_satin from '../../assets/models/epee_satin.glb';
 import vigile_nuit from '../../assets/models/vigile_nuit.glb';
 import chariot_robot from '../../assets/models/chariot_robot.glb';
 import gerant_nuit from '../../assets/models/gerant_nuit.glb';
@@ -137,6 +139,31 @@ import marco_ceklair from '../../assets/models/marco_ceklair.glb';
 import cadeau_interdiction from '../../assets/models/cadeau_interdiction.glb';
 import cadeau_billet from '../../assets/models/cadeau_billet.glb';
 import decor_kleber from '../../assets/models/decor_kleber.glb';
+import echarpe from '../../assets/models/echarpe.glb';
+// abords de la Meinau (tools/blender/abords_*.py)
+import mi_bol from '../../assets/models/mi_bol.glb';
+import mi_coursive from '../../assets/models/mi_coursive.glb';
+import mi_local from '../../assets/models/mi_local.glb';
+import mi_loges from '../../assets/models/mi_loges.glb';
+import mi_vestiaires from '../../assets/models/mi_vestiaires.glb';
+import mi_soussols from '../../assets/models/mi_soussols.glb';
+import ma_stade from '../../assets/models/ma_stade.glb';
+import ma_tram from '../../assets/models/ma_tram.glb';
+import ma_avenue from '../../assets/models/ma_avenue.glb';
+import ma_talus from '../../assets/models/ma_talus.glb';
+import ma_maisons from '../../assets/models/ma_maisons.glb';
+import ma_jardins from '../../assets/models/ma_jardins.glb';
+import ma_chantier from '../../assets/models/ma_chantier.glb';
+import ma_centre from '../../assets/models/ma_centre.glb';
+import ma_passerelle from '../../assets/models/ma_passerelle.glb';
+import ma_voiture_r from '../../assets/models/ma_voiture_r.glb';
+import ma_voiture_b from '../../assets/models/ma_voiture_b.glb';
+import ma_voiture_w from '../../assets/models/ma_voiture_w.glb';
+import ma_voiture_j from '../../assets/models/ma_voiture_j.glb';
+import ma_arbre from '../../assets/models/ma_arbre.glb';
+import ma_peuplier from '../../assets/models/ma_peuplier.glb';
+import ma_banc from '../../assets/models/ma_banc.glb';
+import ma_lampadaire from '../../assets/models/ma_lampadaire.glb';
 
 export const DEFAULT_LEVEL = 'petite-france'; // l'ancien prototype reste accessible avec ?level=meinau-ouest
 // Partie 1, dans l'ordre (docs/decisions.md). Seuls les niveaux déjà inscrits dans LEVELS sont joués ;
@@ -145,56 +172,61 @@ export const CAMPAIGN_ORDER = ['petite-france', 'meinau-abords', 'meinau', 'port
 
 export const LEVELS = {
   'meinau-ouest': {
-    layout: meinauLayout, script: meinauScript, texts: TEXTS, subtitle: TEXTS.subtitle,
-    models: { ultra, consultant, juriste, directeur, drone, terminal, portique },
+    sword: false, layout: meinauLayout, script: meinauScript, texts: TEXTS, subtitle: TEXTS.subtitle,
+    models: { ultra, epee_satin, consultant, juriste, directeur, drone, terminal, portique },
     types: { consultant: Consultant, juriste: Juriste, directeur: Directeur, terminal: Terminal }
   },
   'petite-france': {
-    layout: pfLayout, script: pfScript, texts: TEXTS.pf, subtitle: TEXTS.pf.subtitle,
-    models: { ultra, serveur, sommelier, terminal, pf_maison_a, pf_maison_b, pf_maison_b_licence, pf_maison_c,
+    sword: false, layout: pfLayout, script: pfScript, texts: TEXTS.pf, subtitle: TEXTS.pf.subtitle,
+    models: { ultra, epee_satin, serveur, sommelier, terminal, pf_maison_a, pf_maison_b, pf_maison_b_licence, pf_maison_c,
       pf_quai, pf_lampadaire, pf_compteur, pf_borne, pf_herse_laser, pnj_celle_du_stade,
       pnj_winstubiere, pf_pont, pf_barque, pf_vanne, pf_levier, pf_cage, drone, pf_tour_peage, pf_coffre, bretzel_boomerang,
-      pf_cible_tpe, pf_vitre, pf_arche_barrage, asr, pnj_celui_du_stade },
+      pf_cible_tpe, pf_vitre, pf_arche_barrage, asr, pnj_celui_du_stade, echarpe },
     types: { serveur: Serveur, sommelier: Sommelier, terminal: Terminal, borne: Borne, plaque: Plaque,
-      barque: Barque, lever: Lever, pnj: Pnj, coffre: Coffre, videur: VideurMaitreHotel, cible: Cible, asr: Asr67 }
+      barque: Barque, lever: Lever, pnj: Pnj, coffre: Coffre, videur: VideurMaitreHotel, cible: Cible, asr: Asr67,
+      echarpe: EcharpeMarqueur }
   },
   'meinau-abords': {
     layout: abordsLayout, script: abordsScript, texts: TEXTS.meinauAbords, subtitle: TEXTS.meinauAbords.subtitle,
-    models: { ultra, steward_robot, bretzel_boomerang, terminal },
-    types: { steward: StewardRobot, figurant: Figurant, terminal: Terminal, echarpe: EcharpeMarqueur, objet: ObjetQuete }
+    models: { ultra, epee_satin, steward_robot, bretzel_boomerang, terminal, echarpe, pf_borne, pf_levier, ma_stade, ma_tram, ma_avenue,
+      ma_talus, ma_maisons, ma_jardins, ma_chantier, ma_centre, ma_passerelle, ma_voiture_r, ma_voiture_b, ma_voiture_w,
+      ma_voiture_j, ma_arbre, ma_peuplier, ma_banc, ma_lampadaire },
+    types: { steward: StewardRobot, figurant: Figurant, terminal: Terminal, echarpe: EcharpeMarqueur, objet: ObjetQuete,
+      borne: Borne, lever: Lever }
   },
   meinau: {
     layout: mei2Layout, script: mei2Script, texts: TEXTS.meinau, subtitle: TEXTS.meinau.subtitle,
-    models: { ultra, steward_robot, egboehly, arc_drapeau, bretzel_boomerang, pf_cible_tpe, pf_herse_laser, terminal },
+    models: { ultra, epee_satin, steward_robot, egboehly, arc_drapeau, bretzel_boomerang, pf_cible_tpe, pf_herse_laser, terminal, echarpe,
+      pf_levier, mi_bol, mi_coursive, mi_local, mi_loges, mi_vestiaires, mi_soussols },
     types: { steward: StewardRobot, egboehly: Egboehly, figurant: Figurant, crochet: Crochet, ecran: EcranGeant,
-      tifo: TifoGeant, caisse: CaisseFleches, cible: Cible, terminal: Terminal, echarpe: EcharpeMarqueur }
+      tifo: TifoGeant, caisse: CaisseFleches, cible: Cible, terminal: Terminal, echarpe: EcharpeMarqueur, lever: Lever }
   },
   'port-rhin': {
     layout: prhLayout, script: prhScript, texts: TEXTS.portRhin, subtitle: TEXTS.portRhin.subtitle,
-    models: { ultra, agent_immo, pancarte_vendu, promoteur, prefab_boite, prefab_bureau, prefab_loft, gaffe_grappin,
+    models: { ultra, epee_satin, agent_immo, pancarte_vendu, promoteur, prefab_boite, prefab_bureau, prefab_loft, gaffe_grappin,
       arc_drapeau, bretzel_boomerang, pf_herse_laser, decor_port_rhin },
     types: { agent: AgentImmo, promoteur: Promoteur, anneau: Anneau, tractable: Tractable, pancarte: Pancarte, figurant: Figurant }
   },
   marche2000: {
     layout: m2kLayout, script: m2kScript, texts: TEXTS.marche2000, subtitle: TEXTS.marche2000.subtitle,
-    models: { ultra, vigile_nuit, chariot_robot, gerant_nuit, stork, arc_drapeau, bretzel_boomerang, gaffe_grappin, decor_marche2000 },
+    models: { ultra, epee_satin, vigile_nuit, chariot_robot, gerant_nuit, stork, arc_drapeau, bretzel_boomerang, gaffe_grappin, decor_marche2000 },
     types: { vigile: VigileNuit, chariot: ChariotRobot, gerant: GerantNuit, neon: NeonCour, camera: CameraScanner,
       lettre: LettreNeon, stork: StorkAllie, figurant: Figurant, caisse: CaisseFleches }
   },
   'kalt-abords': {
     layout: kaltAbordsLayout, script: kaltAbordsScript, texts: TEXTS.kaltAbords, subtitle: TEXTS.kaltAbords.subtitle,
-    models: { ultra, physio_kalt, robot_cordon, arc_drapeau, bretzel_boomerang, gaffe_grappin },
+    models: { ultra, epee_satin, physio_kalt, robot_cordon, arc_drapeau, bretzel_boomerang, gaffe_grappin },
     types: { physio: Physio, cordon: RobotCordon, figurant: Figurant, tractable: Tractable, echarpe: EcharpeMarqueur }
   },
   kalt: {
     layout: kaltLayout, script: kaltScript, texts: TEXTS.kalt, subtitle: TEXTS.kalt.subtitle,
-    models: { ultra, physio_kalt, robot_cordon, magnat_vip, dylagne, arc_drapeau, bretzel_boomerang, gaffe_grappin },
+    models: { ultra, epee_satin, physio_kalt, robot_cordon, magnat_vip, dylagne, arc_drapeau, bretzel_boomerang, gaffe_grappin },
     types: { physio: Physio, cordon: RobotCordon, magnat: MagnatVip, sono: Sono, projo: Projecteur, dylagne: DylagneAllie,
       figurant: Figurant, caisse: CaisseFleches, tractable: Tractable, echarpe: EcharpeMarqueur }
   },
   kleber: {
     layout: kleberLayout, script: kleberScript, texts: TEXTS.kleber, subtitle: TEXTS.kleber.subtitle,
-    models: { ultra, agent_kleber_peagiste, agent_kleber_bouclier, agent_kleber_neigeur, marco_ceklair, cadeau_interdiction,
+    models: { ultra, epee_satin, agent_kleber_peagiste, agent_kleber_bouclier, agent_kleber_neigeur, marco_ceklair, cadeau_interdiction,
       cadeau_billet, stork, dylagne, terminal, arc_drapeau, bretzel_boomerang, gaffe_grappin, decor_kleber },
     types: { peagiste: Peagiste, bouclier: AgentBouclier, neigeur: Neigeur, marco: MarcoCeKlair, neige: NeigePayante,
       tampon: TamponOfficiel, tractable: Tractable, projo: Projecteur, stork: StorkAllie, dylagne: DylagneAllie,
@@ -202,7 +234,7 @@ export const LEVELS = {
   },
   'bac-a-sable': {
     debugOnly: true, layout: bacLayout, script: bacScript, texts: TEXTS.bac, subtitle: TEXTS.bac.subtitle,
-    models: { ultra, arc_drapeau, bretzel_boomerang, pf_cible_tpe, pf_herse_laser },
+    models: { ultra, epee_satin, arc_drapeau, bretzel_boomerang, pf_cible_tpe, pf_herse_laser },
     types: { cible: Cible, mannequin: Mannequin, sbire: Sbire, caisse: CaisseFleches } // sbire / caisse : tests du socle
   }
 };

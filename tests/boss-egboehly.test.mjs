@@ -17,7 +17,7 @@ T.check('réglages TUNING.egboehly = instantané', same,
 
 const { browser, h } = await launch(T, { query: 'debug=1&level=meinau&seed=1' });
 await h.start();
-for (let i = 0; i < 5; i++) await h.warp(); // jusqu'à la pelouse
+await h.warpTo('pelouse');
 await h.skipDialogs(); await h.god();
 await h.run(() => { const g = window.S3K; window.__ev = []; window.__heads = [];
   g.events.on('boss:phase', n => window.__ev.push('phase' + n)); g.events.on('boss:defeated', () => window.__ev.push('defeated'));

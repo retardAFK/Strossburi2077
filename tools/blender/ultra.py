@@ -1,104 +1,121 @@
 # Le heros : l'Ultra de la Meinau (design v1 retenu : moustache, sans barbe). Executer dans Blender :
-#   exec(open(r"C:\Users\mbarbe\Desktop\Stras3000\tools\blender\ultra.py").read())
+#   exec(open(r"C:\Users\mbarbe\dev\Stras3000\tools\blender\ultra.py").read())
+# ou en arriere-plan : blender -b --factory-startup --python tools/blender/ultra.py
 # Produit : assets/models/ultra.glb + planche de presentation tools/blender/out/ultra_*.png
+# Style toon (02/12/2026) : grosse tete (~1/3 de la hauteur), membres courts et epais, grandes mains et baskets,
+# formes arrondies ; meme identite (veste en jean noire, sweat gris, casquette + losange RCS, lunettes de soleil,
+# moustache, echarpe en satin bleu et blanc, jean retrousse, baskets blanches). Hauteur totale ~2,25.
 import importlib, sys, os, math
-sys.path.insert(0, r"C:\Users\mbarbe\Desktop\Stras3000\tools")
+sys.path.insert(0, r"C:\Users\mbarbe\dev\Stras3000\tools")
 import s3k_lib
 importlib.reload(s3k_lib)
 from s3k_lib import *
 
-ROOT3 = r"C:\Users\mbarbe\Desktop\Stras3000"
+ROOT3 = r"C:\Users\mbarbe\dev\Stras3000"
 SHEET_DIR = os.path.join(ROOT3, "tools", "blender", "out")
 MODEL_DIR = os.path.join(ROOT3, "assets", "models")
 os.makedirs(SHEET_DIR, exist_ok=True)
 os.makedirs(MODEL_DIR, exist_ok=True)
 
-# motifs : echarpe en satin bleu / blanc, jean noir, jean bleu
-s3k_lib.PATTERNS['satin_bw'] = s3k_lib._pattern_stripes('#1f5fd0', '#f4f6ff', w=4, vertical=False)
-s3k_lib.PATTERNS['denim_black'] = [[('#2a2a34' if (x + y) % 4 else '#33333f') for x in range(16)] for y in range(16)]
-s3k_lib.PATTERNS['jeans'] = [[('#3a5a9a' if (x + 2 * y) % 5 else '#4a6aaa') for x in range(16)] for y in range(16)]
+# motif : echarpe en satin bleu / blanc (le reste en aplats, plus lisible en toon)
+s3k_lib.PATTERNS['satin_bw'] = s3k_lib._pattern_stripes('#1f5fd0', '#f6f8ff', w=4, vertical=False)
 
-C = dict(skin='#e8b48c', skin_d='#c99070', denim='tex:denim_black', stitch='#8a8a9e', jeans='tex:jeans',
-         hood='#8a8f9a', cap='#1a2340', shoe='#f2f2f2', sole='#d9b27a', glass='#111118', lens='#3a4a70',
-         mustache='#5a3a26', silver='#c8ccd8')
+C = dict(skin='#f2b98f', skin_d='#e09c76', denim='#262a3e', denim_l='#3c4262', stitch='#7a82a8', jeans='#3f67b8',
+         hem='#5b83cf', hood='#9ca2b2', hood_d='#7c8294', cap='#1d2b5e', shoe='#fbfbf4', sole='#e2b878',
+         glass='#141424', lens='#2d4486', mustache='#4e2e1c', hair='#3a2416', silver='#d0d4e0', blue='#1f5fd0')
+
+HIP_H = 0.78  # hauteur du bassin (reprise dans TUNING.arc.back.torsoZ)
 
 
 def build_ultra(b):
     J = {}
     root = b.piv('root')
-    thigh, shin = 0.44, 0.42
-    hip_h = thigh + shin + 0.16
-    pel = b.piv('pelvis', (0, 0, hip_h), root)
+    thigh, shin = 0.3, 0.28
+    pel = b.piv('pelvis', (0, 0, HIP_H), root)
     tor = b.piv('torso', (0, 0, 0), pel)
-    J.update(root=root, pelvis=pel, torso=tor, _hip_h=hip_h)
-    tw_x, tw_y, th = 0.46, 0.5, 0.7
+    J.update(root=root, pelvis=pel, torso=tor, _hip_h=HIP_H)
+    b.part('rbox', (0.36, 0.52, 0.22), (0, 0, -0.04), C['jeans'], pel)                     # bassin (jean)
+    tw_x, tw_y, th = 0.46, 0.52, 0.6
     for side, far in (('N', False), ('F', True)):
         sg = 1 if far else -1
         h = b.piv('hip' + side, (0, sg * 0.13, 0), pel)
-        b.part('rbox', (0.24, 0.24, thigh + 0.06), (0, 0, -thigh / 2), C['jeans'], h)
+        b.part('rbox', (0.27, 0.27, thigh + 0.08), (0, 0, -thigh / 2), C['jeans'], h)
         k = b.piv('knee' + side, (0, 0, -thigh), h)
-        b.part('rbox', (0.22, 0.22, shin + 0.04), (0, 0, -shin / 2), C['jeans'], k)
-        b.part('rbox', (0.25, 0.25, 0.08), (0, 0, -shin + 0.06), '#2d4a85', k)          # ourlet retrousse
+        b.part('rbox', (0.25, 0.25, shin + 0.04), (0, 0, -shin / 2), C['jeans'], k)
+        b.part('rbox', (0.3, 0.3, 0.1), (0, 0, -shin + 0.07), C['hem'], k)                  # ourlet retrousse
         ft = b.piv('foot' + side, (0, 0, -shin), k)
-        b.part('rbox', (0.42, 0.27, 0.17), (0.08, 0, -0.08), C['shoe'], ft)              # basket
-        b.part('rbox', (0.44, 0.28, 0.06), (0.08, 0, -0.15), C['sole'], ft)              # semelle gomme
-        b.part('box', (0.22, 0.02, 0.06), (0.06, sg * 0.14, -0.07), '#1f5fd0', ft)      # bande bleue
+        b.part('rbox', (0.5, 0.32, 0.19), (0.08, 0, -0.1), C['shoe'], ft, r2=0.42)          # grosse basket
+        b.part('rbox', (0.53, 0.34, 0.07), (0.08, 0, -0.18), C['sole'], ft, r2=0.4)         # semelle gomme
+        b.part('rbox', (0.26, 0.02, 0.07), (0.06, sg * 0.165, -0.1), C['blue'], ft, r2=0.4)  # bande bleue
+        b.part('rbox', (0.16, 0.2, 0.05), (0.2, 0, -0.01), '#e8e8f0', ft, r2=0.45)          # languette
         J.update({'hip' + side: h, 'knee' + side: k, 'foot' + side: ft})
-        # bras
-        s = b.piv('sh' + side, (0, sg * (tw_y / 2 + 0.09), th - 0.1), tor)
-        b.part('rbox', (0.19, 0.19, 0.36), (0, 0, -0.17), C['denim'], s)
-        e = b.piv('el' + side, (0, 0, -0.34), s)
-        b.part('rbox', (0.18, 0.18, 0.3), (0, 0, -0.14), C['denim'], e)
-        b.part('rbox', (0.2, 0.2, 0.07), (0, 0, -0.29), C['stitch'], e)                 # poignet
-        hd = b.piv('hand' + side, (0, 0, -0.32), e)
-        b.part('rbox', (0.2, 0.18, 0.2), (0.02, 0, -0.08), C['skin'], hd)
+        # bras : courts et epais, grosses mains en moufle
+        s = b.piv('sh' + side, (0, sg * (tw_y / 2 + 0.11), th - 0.12), tor)
+        b.part('rbox', (0.23, 0.23, 0.3), (0, 0, -0.13), C['denim'], s)
+        e = b.piv('el' + side, (0, 0, -0.26), s)
+        b.part('rbox', (0.21, 0.21, 0.24), (0, 0, -0.1), C['denim'], e)
+        b.part('rbox', (0.23, 0.23, 0.07), (0, 0, -0.22), C['hood'], e)                     # poignet du sweat
+        hd = b.piv('hand' + side, (0, 0, -0.26), e)
+        b.part('sph', (0.24, 0.22, 0.25), (0.02, 0, -0.07), C['skin'], hd)                  # main
+        b.part('sph', (0.1, 0.09, 0.12), (0.09, -sg * 0.09, -0.02), C['skin'], hd)          # pouce
         J.update({'sh' + side: s, 'el' + side: e, 'hand' + side: hd})
-    # torse : sweat a capuche gris sous la veste en jean noire ouverte
+    # torse : sweat gris sous la veste en jean noire ouverte, epaules larges
     b.part('rbox', (tw_x - 0.04, tw_y - 0.06, th - 0.04), (0, 0, th / 2), C['hood'], tor)
     for sg in (-1, 1):  # pans de la veste
-        b.part('rbox', (tw_x, 0.2, th), (0, sg * 0.16, th / 2), C['denim'], tor)
-        b.part('box', (0.02, 0.012, th - 0.1), (tw_x / 2 + 0.005, sg * 0.07, th / 2), C['stitch'], tor)  # surpiqures
-        b.part('rbox', (0.05, 0.14, 0.12), (tw_x / 2 + 0.01, sg * 0.15, th - 0.2), '#33333f', tor)      # poche poitrine
-        b.part('sph', (0.035, 0.035, 0.035), (tw_x / 2 + 0.04, sg * 0.15, th - 0.15), C['silver'], tor, seg=4)
-    b.part('rbox', (tw_x + 0.02, tw_y + 0.02, 0.1), (0, 0, 0.05), '#33333f', tor)          # ceinture de veste
-    b.part('rbox', (0.22, 0.4, 0.2), (-0.2, 0, th - 0.02), C['hood'], tor)                 # capuche dans le dos
-    b.part('box', (0.03, 0.03, 0.22), (tw_x / 2 + 0.01, -0.03, th - 0.22), '#d8d8e0', tor)  # cordons
-    b.part('box', (0.03, 0.03, 0.18), (tw_x / 2 + 0.01, 0.03, th - 0.22), '#d8d8e0', tor)
-    # echarpe en satin bleu et blanc : tour de cou + deux pans qui tombent devant
-    b.part('cyl', (0.5, 0.52, 0.16), (0, 0, th + 0.02), 'tex:satin_bw', tor, seg=10)
-    for sg, ln in ((-1, 0.62), (1, 0.5)):
-        pan = b.piv('scarf' + ('N' if sg < 0 else 'F'), (0.2, sg * 0.1, th), tor)
-        pan.rotation_euler = (math.radians(sg * 6), math.radians(-12), 0)
-        b.part('rbox', (0.05, 0.16, ln), (0, 0, -ln / 2), 'tex:satin_bw', pan, r2=0.2)
+        b.part('rbox', (tw_x, 0.22, th), (0, sg * 0.17, th / 2), C['denim'], tor)
+        b.part('box', (0.02, 0.014, th - 0.16), (tw_x / 2 + 0.002, sg * 0.075, th / 2), C['stitch'], tor)  # surpiqure
+        b.part('rbox', (0.05, 0.15, 0.13), (tw_x / 2 + 0.005, sg * 0.17, th - 0.22), C['denim_l'], tor)    # poche poitrine
+        b.part('sph', (0.045, 0.045, 0.045), (tw_x / 2 + 0.035, sg * 0.17, th - 0.17), C['silver'], tor)
+    b.part('rbox', (tw_x + 0.06, tw_y + 0.2, 0.2), (0, 0, th - 0.12), C['denim'], tor, r2=0.45)  # epaules
+    b.part('rbox', (tw_x + 0.03, tw_y + 0.03, 0.1), (0, 0, 0.05), C['denim_l'], tor)            # ceinture de veste
+    b.part('rbox', (0.24, 0.42, 0.22), (-0.22, 0, th - 0.02), C['hood_d'], tor)                  # capuche dans le dos
+    for dy in (-0.035, 0.035):                                                                   # cordons
+        b.part('rbox', (0.035, 0.035, 0.2), (tw_x / 2 - 0.005, dy, th - 0.22), '#eceef4', tor)
+    # echarpe en satin bleu et blanc : tour de cou epais + deux pans qui tombent devant
+    b.part('cyl', (0.56, 0.6, 0.18), (0, 0, th + 0.02), 'tex:satin_bw', tor, seg=14)
+    for sg, ln in ((-1, 0.5), (1, 0.4)):
+        pan = b.piv('scarf' + ('N' if sg < 0 else 'F'), (0.22, sg * 0.11, th), tor)
+        pan.rotation_euler = (math.radians(sg * 6), math.radians(-14), 0)
+        b.part('rbox', (0.07, 0.18, ln), (0, 0, -ln / 2), 'tex:satin_bw', pan, r2=0.3)
         for i in range(3):  # franges
-            b.part('box', (0.02, 0.03, 0.08), (0, -0.05 + i * 0.05, -ln - 0.03), '#f4f6ff', pan)
-    # tete : visage lisse, moustache seule (pas de barbe ni de machoire rapportee)
+            b.part('rbox', (0.03, 0.04, 0.08), (0, -0.055 + i * 0.055, -ln - 0.03), '#f6f8ff', pan, r2=0.4)
+    # tete : grosse, ronde ; gros nez, moustache epaisse, lunettes de soleil, sourcils decides
     head = b.piv('head', (0, 0, th + 0.06), tor)
     J['head'] = head
-    hs = 0.5
-    b.part('sph', (hs * 0.92, hs * 0.86, hs), (0.02, 0, hs / 2), C['skin'], head, seg=12, smooth=True)
-    b.part('rbox', (0.06, 0.22, 0.05), (0.225, 0, 0.13), C['mustache'], head)              # moustache
-    b.part('sph', (0.09, 0.08, 0.1), (0.24, 0, 0.21), C['skin_d'], head, seg=6, smooth=True)  # nez
-    b.part('rbox', (0.08, 0.44, 0.1), (0.21, 0, 0.29), C['glass'], head)                    # lunettes de soleil
-    b.part('box', (0.03, 0.17, 0.07), (0.25, -0.1, 0.29), C['lens'], head)
-    b.part('box', (0.03, 0.17, 0.07), (0.25, 0.1, 0.29), C['lens'], head)
-    b.part('box', (0.02, 0.05, 0.02), (0.265, -0.13, 0.31), '#ffffff', head)                 # reflet
+    hc, hr = (0.02, 0, 0.3), (0.33, 0.31, 0.32)
+    b.part('sph', (hr[0] * 2, hr[1] * 2, hr[2] * 2), hc, C['skin'], head, seg=16)
+    b.part('sph', (0.58, 0.56, 0.36), (0.05, 0, 0.17), C['skin'], head, seg=16)                 # joues / machoire
+    b.part('sph', (0.17, 0.14, 0.15), (0.38, 0, 0.25), C['skin_d'], head, seg=12)               # nez
     for sg in (-1, 1):
-        b.part('sph', (0.08, 0.06, 0.12), (0.0, sg * 0.24, 0.22), C['skin_d'], head, seg=6)  # oreilles
-    # casquette bleu nuit, visiere vers l'avant, petite cigogne blanche brodee
-    cap = b.piv('cap', (0, 0, 0.38), head)
-    b.part('sph', (0.5, 0.47, 0.34), (0, 0, 0.04), C['cap'], cap, seg=12)
-    b.part('cyl', (0.49, 0.46, 0.08), (0, 0, -0.04), C['cap'], cap, seg=12)
-    b.part('rbox', (0.32, 0.4, 0.04), (0.3, 0, -0.06), C['cap'], cap, rot=(0, -8, 0))       # visiere
-    b.part('sph', (0.07, 0.07, 0.04), (0, 0, 0.21), C['cap'], cap, seg=6)                   # bouton
-    rcs_badge(b, cap)                                                                        # losange RCS
+        b.part('sph', (0.1, 0.07, 0.15), (0.0, sg * 0.32, 0.29), C['skin_d'], head)               # oreilles
+        mu = b.piv('fx_moustache', (0.35, sg * 0.085, 0.165), head)
+        mu.rotation_euler = (math.radians(sg * 14), 0, math.radians(sg * 18))
+        b.part('rbox', (0.09, 0.17, 0.08), (0, 0, 0), C['mustache'], mu, r2=0.48)                # moustache (2 lobes)
+        lens = b.piv('fx_lens', (0.335, sg * 0.125, 0.37), head)
+        lens.rotation_euler = (0, 0, math.radians(sg * 16))
+        b.part('rbox', (0.06, 0.21, 0.15), (0, 0, 0), C['glass'], lens, r2=0.45)                 # verre (monture)
+        b.part('rbox', (0.03, 0.17, 0.11), (0.02, 0, 0), C['lens'], lens, r2=0.45)
+        b.part('box', (0.02, 0.07, 0.025), (0.037, -0.03, 0.03), '#ffffff', lens, rot=(-25, 0, 0))  # reflet
+        b.part('box', (0.3, 0.025, 0.03), (0.17, sg * 0.31, 0.4), C['glass'], head)                # branches
+        toon_brow(b, head, (0.33, sg * 0.13, 0.5), w=0.17, yaw=sg * 16, tilt=sg * 12, col=C['hair'], t=0.045)
+        b.part('rbox', (0.08, 0.06, 0.16), (0.08, sg * 0.3, 0.42), C['hair'], head)               # pattes
+    b.part('box', (0.06, 0.08, 0.04), (0.35, 0, 0.38), C['glass'], head)                            # pont des lunettes
+    b.part('rbox', (0.03, 0.11, 0.03), (0.355, -0.02, 0.095), '#8a3a2a', head, r2=0.45)            # sourire en coin
+    b.part('sph', (0.6, 0.62, 0.3), (-0.08, 0, 0.42), C['hair'], head)                              # cheveux sous la casquette
+    # casquette bleu nuit, visiere vers l'avant, losange RCS
+    cap = b.piv('cap', (0, 0, 0.5), head)
+    b.part('sph', (0.7, 0.66, 0.44), (0, 0, 0.04), C['cap'], cap, seg=16)
+    b.part('cyl', (0.69, 0.65, 0.1), (0, 0, -0.03), C['cap'], cap, seg=16)
+    b.part('rbox', (0.38, 0.5, 0.05), (0.38, 0, -0.06), C['cap'], cap, rot=(0, -9, 0), r2=0.4)  # visiere
+    b.part('sph', (0.08, 0.08, 0.05), (0, 0, 0.26), C['cap'], cap)                               # bouton
+    rcs_badge(b, cap, loc=(0.352, 0, 0.06), k=1.25)                                              # losange RCS
     return J
 
 
 LOGO = os.path.join(ROOT3, "assets", "textures", "rcs_logo.png")
 
 
-def rcs_badge(b, parent):
+def rcs_badge(b, parent, loc=(0.245, 0, 0.05), k=1.0):
     """Ecusson en losange sur le devant de la casquette, texture = logo fourni par Maxime."""
     img = bpy.data.images.get("rcs_logo.png") or bpy.data.images.load(LOGO)
     img.pack()
@@ -113,7 +130,7 @@ def rcs_badge(b, parent):
     # losange : sommets du logo dans l'image (350x501 px) -> UV
     W_, H_ = 350.0, 501.0
     pts = [(175, 3), (3, 247), (175, 498), (347, 247)]  # ordre choisi pour une normale vers +X
-    hgt, wid = 0.2, 0.14
+    hgt, wid = 0.2 * k, 0.14 * k
     bm = bmesh.new()
     uvl = bm.loops.layers.uv.new()
     vs = []
@@ -134,21 +151,21 @@ def rcs_badge(b, parent):
     o = bpy.data.objects.new("rcs_badge", me)
     b.sc.collection.objects.link(o)
     o.parent = parent
-    o.location = (0.245, 0, 0.05)
-    o.rotation_euler = (0, math.radians(-18), 0)
+    o.location = loc
+    o.rotation_euler = (0, math.radians(-22), 0)
     return o
 
 
 GUARD = dict(shN=25, elN=70, shF=30, elF=60, hipN=8, kneeN=-8, hipF=-8, kneeF=-4, torso=4)
 
 
-def render_views(sc, J, name, views, frame=420, ppu=150, pose=None):
+def render_views(sc, J, name, views, frame=420, ppu=160, pose=None):
     paths = []
     apply_pose(J, pose if pose is not None else {}, GUARD if pose is None else None)
     for label, yaw in views:
         for o in [o for o in sc.collection.objects if o.type == 'CAMERA']:
             bpy.data.objects.remove(o, do_unlink=True)
-        sprite_camera(sc, frame, 1.25, yaw=yaw, ppu=ppu)
+        sprite_camera(sc, frame, 1.12, yaw=yaw, ppu=ppu)
         p = os.path.join(SHEET_DIR, "%s_%s.png" % (name, label))
         render_to(sc, p)
         paths.append(p)
@@ -163,14 +180,5 @@ out += render_views(sc, J, 'ultra_coup', [('pose', 35)], pose=dict(GUARD, shN=95
 out += render_views(sc, J, 'ultra_chant', [('pose', 55)], pose=dict(shN=170, elN=10, shF=150, elF=30, head=-14, torso=-6))
 # export du modele pour le jeu (pose neutre)
 apply_pose(J, {})
-for o in [o for o in sc.collection.objects if o.type == 'CAMERA']:
-    bpy.data.objects.remove(o, do_unlink=True)
-win = bpy.context.window
-prev = win.scene
-win.scene = sc
-try:
-    bpy.ops.export_scene.gltf(filepath=os.path.join(MODEL_DIR, "ultra.glb"), export_format='GLB', use_active_scene=True,
-                              export_cameras=False, export_lights=False, export_yup=True)
-finally:
-    win.scene = prev
+export_glb(sc, os.path.join(MODEL_DIR, "ultra.glb"))
 result = {"renders": out}

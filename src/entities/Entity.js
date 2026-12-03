@@ -1,6 +1,20 @@
 // Base des entités : position, orientation, vie, recul, machine à états explicite.
 // Une sous-classe déclare `this.states = { nom: { enter(), update(dt), exit() } }`.
+import * as THREE from 'three';
 import { tint } from '../systems/Animator.js';
+import { TUNING } from '../data/tuning.js';
+
+// ombre ronde sous les personnages (style toon, TUNING.toon.blob) : un disque sombre posé aux pieds, enfant du modèle
+let BLOB = null;
+function blobShadow(radius) {
+  const B = TUNING.toon.blob;
+  BLOB ??= { geo: new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2),
+    mat: new THREE.MeshBasicMaterial({ color: B.color, transparent: true, opacity: B.opacity, depthWrite: false,
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }) };
+  const m = new THREE.Mesh(BLOB.geo, BLOB.mat);
+  m.scale.setScalar(radius * B.size); m.position.y = 0.02; m.renderOrder = -1;
+  return m;
+}
 
 export const faceOf = (dx, dz) => Math.atan2(-dz, dx);
 export const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
@@ -11,7 +25,10 @@ export class Entity {
     this.hp = hp; this.maxHp = hp; this.alive = true; this.removed = false;
     this.vx = 0; this.vz = 0; this.inv = 0; this.flash = 0; this.t = 0; this.time = 0;
     this.states = {}; this.stateName = null; this.telegraph = false;
-    if (model) { this.obj = game.assets.instance(model); this.obj.scale.setScalar(scale); game.renderer.scene.add(this.obj); }
+    if (model) {
+      this.obj = game.assets.instance(model); this.obj.scale.setScalar(scale); game.renderer.scene.add(this.obj);
+      if (TUNING.toon.on && TUNING.toon.blob && this.obj.userData.J.pelvis) this.obj.add(blobShadow(r / scale));
+    }
   }
   get fx() { return Math.cos(this.face); }
   get fz() { return -Math.sin(this.face); }

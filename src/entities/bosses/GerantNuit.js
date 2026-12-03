@@ -18,7 +18,7 @@ const P = TUNING.gerant;
 export class GerantNuit extends Enemy {
   constructor(game, opts) {
     super(game, { ...opts, r: 1.4, hp: P.hp, model: 'gerant_nuit', scale: P.scale });
-    Object.assign(this, { isBoss: true, baseScale: P.scale, lookY: 2.6, hitY: 0.6, storkY: 0.6, phase: 0, cd: P.attackEvery, next: 'label' });
+    Object.assign(this, { isBoss: true, baseScale: P.scale, lookY: 2.6, hitY: 0.6, storkY: 1.35, phase: 0, cd: P.attackEvery, next: 'label' });
     this.home = { x: this.x, z: this.z };
     const J = this.obj.userData.J;
     this.tiroir0 = J.tiroir ? J.tiroir.position.x : 0;

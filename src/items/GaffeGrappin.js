@@ -11,7 +11,7 @@ import { Weapon } from './Weapon.js';
 import { TUNING } from '../data/tuning.js';
 
 const G = TUNING.gaffe;
-const PASS = new Set(['water', 'vitre', 'gate', 'switch', 'terminal', 'plaque', 'target', 'gap']); // survolés
+const PASS = new Set(['water', 'vitre', 'rambarde', 'gate', 'switch', 'terminal', 'plaque', 'target', 'gap']); // survolés
 
 class Hook extends Entity {
   constructor(game, item) {

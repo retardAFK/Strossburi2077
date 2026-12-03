@@ -18,7 +18,7 @@ T.check('réglages TUNING.magnat = instantané', same,
 
 const { browser, h } = await launch(T, { query: 'debug=1&level=kalt&seed=1' });
 await h.start(); await h.skipDialogs();
-for (let i = 0; i < 5; i++) await h.warp(); // jusqu'à la piste
+await h.warpTo('piste');
 await h.skipDialogs();
 await h.run(() => { const g = window.S3K; window.__ev = []; g.events.on('boss:phase', n => window.__ev.push('phase' + n)); g.events.on('boss:defeated', () => window.__ev.push('defeated')); });
 const boss = () => h.run(() => { const b = window.S3K.entities.find(e => e.isBoss); return { st: b.stateName, hp: b.hp, phase: b.phase, y: b.y }; });

@@ -1,7 +1,8 @@
-// Parcours du niveau 2 (la Meinau, abords du stade, maquette grise) : arrivée au tram Krimmeri, stewards du parvis →
+// Parcours du niveau 2 (la Meinau, abords du stade, habillés en toon) : arrivée au tram Krimmeri, stewards du parvis →
 // portique A coupé → entrée A (fin du niveau, la sauvegarde retient l'entrée) ; borne cachée du parking → raccourci →
-// issue de secours C (entrée secrète) ; grille B fermée (objet requis) ; écharpe-marqueur ramassée ; bords fermés ;
-// le niveau 3 commence à l'entrée choisie (sauvegarde). Puis F2 partout.
+// issue de secours C (entrée secrète) ; grille B fermée (objet requis) ; écharpe ramassée ; bords fermés, plus de fuite
+// (nord du stade, Rhin tortu) ; parcelle saisie des jardins (borne au bretzel → écharpe) ; pont du parc ouvert au levier
+// côté rive est (boucle) ; le niveau 3 commence à l'entrée choisie (sauvegarde). Puis F2 partout.
 import { launch, checker } from './helpers.mjs';
 
 const T = checker('meinau-abords');
@@ -11,17 +12,33 @@ const blocked = (x, z) => h.run(([x, z]) => window.S3K.collision.resolve({ x, z 
 const save = () => h.run(() => JSON.parse(localStorage.getItem('s3k.save') || 'null'));
 
 await h.start(); await h.god(); await h.skipDialogs();
+await h.run(() => { window.__ech = []; window.S3K.events.on('echarpe:trouvee', id => window.__ech.push(id)); });
 T.check('départ : arrivée du tram Krimmeri', (await h.state()).room.includes('TRAM'));
 T.check('bretzel donné (niveau lancé seul)', await h.run(() => window.S3K.inventory.has('boomerang')));
 T.check('3 stewards-robots en ronde sur le parvis', await h.run(() => window.S3K.entities.filter(e => e.group === 'parvis' && e.alive).length) === 3);
-T.check('maquette grise : étiquettes des zones', await h.run(() => window.S3K.renderer.scene.children.filter(o => o.isSprite).length) >= 12);
+T.check('décor toon : stade, quartier et jardins en .glb, plus de blocs gris étiquetés', await h.run(() => {
+  const g = window.S3K, L = g.level.layout;
+  return ['ma_stade', 'ma_talus', 'ma_jardins', 'ma_chantier'].every(m => g.assets.protos[m]) && !L.labels?.length && L.blocks.every(b => !b.label);
+}));
 T.check('bords fermés (voie ferrée, maisons, avenue, grillage)', await blocked(0, -52.8) && await blocked(0, 52.8) && await blocked(-55, 0) && await blocked(62.5, 0));
 T.check('tribune sud : gros volume, on ne la traverse pas', await blocked(-0.8, -12));
+T.check('plus de fuite au nord du stade (talus de la voie ferrée)', await blocked(0, -51.6) && await blocked(-23, -51.6) && await blocked(21.5, -51.6));
+T.check('Rhin tortu continu : pas de passage entre deux morceaux de rivière', await blocked(24, -4.6) && await blocked(21, 20) && await blocked(19.5, 30));
 
-// écharpe du parking (marqueur)
-await h.run(() => { window.__ech = []; window.S3K.events.on('echarpe:trouvee', id => window.__ech.push(id)); });
+// jardins familiaux : la parcelle saisie s'ouvre au bretzel (borne hors de portée), écharpe
+const door = id => h.run(id => window.S3K.world.doors[id].open, id);
+await tp(8.5, 34.5); await h.wait(300); await h.skipDialogs();
+T.check('jardins familiaux', (await h.state()).room.includes('JARDINS'));
+T.check('parcelle saisie : grille fermée', !(await door('parcelle')) && await blocked(6, 36));
+await h.run(() => { const p = window.S3K.player; p.faceTo(7, 42); p.sync(); }); await h.wait(100); await h.key('KeyF');
+T.check('bretzel sur la borne de la parcelle → grille ouverte', await h.until(() => window.S3K.world.doors.parcelle.open, 4000));
+await h.wait(1500); await h.skipDialogs();
+await tp(11.5, 46.5); await h.wait(300);
+T.check('parcelle : écharpe secrète ramassée', await h.run(() => window.__ech.includes('abords-jardins')));
+
+// écharpe du parking
 await tp(-39.5, -18.2); await h.wait(300);
-T.check('écharpe du parking ramassée (marqueur)', await h.run(() => window.__ech.includes('abords-parking')));
+T.check('écharpe du parking ramassée', await h.run(() => window.__ech.includes('abords-parking')));
 
 // grille B : fermée sans accréditation
 await tp(23.3, -28.5, Math.PI / 2); await h.wait(300); await h.skipDialogs();
@@ -31,6 +48,14 @@ T.check('passerelle : on traverse le Rhin tortu', await blocked(25.5, -21.4) ===
 await tp(30, -21.4); await h.wait(300);
 T.check('terrain vague : le chantier BlingCo, gardé', (await h.state()).room.includes('CHANTIER BLINGCO') &&
   await h.run(() => window.S3K.entities.filter(e => e.group === 'chantier' && e.alive).length) === 2);
+
+// rive est : gardée ; le pont du parc est fermé côté parc, le levier (côté rive est) l'ouvre
+T.check('rive est : un steward en ronde', await h.run(() => window.S3K.entities.filter(e => e.group === 'riveEst' && e.alive).length) === 1);
+T.check('pont du parc : portail fermé', !(await door('pontSud')) && await blocked(20.8, 40));
+await tp(23, 38.3, Math.PI / 2); await h.wait(300); await h.skipDialogs(); await h.key('KeyE'); await h.wait(400); await h.skipDialogs();
+T.check('levier côté rive est → pont du parc ouvert (boucle)', await door('pontSud') && !(await blocked(20.8, 40)));
+await tp(25.5, 30); await h.wait(300);
+T.check('rive est du Rhin tortu', (await h.state()).room.includes('RIVE EST'));
 
 // entrée C : la borne cachée du parking ouvre le raccourci
 T.check('issue de secours C : raccourci fermé', await blocked(-26.4, -28.8));
@@ -84,6 +109,7 @@ await page.goto(page.url().split('?')[0] + '?debug=1&seed=1&level=meinau-abords'
 await page.waitForFunction(() => window.S3K?.player, null, { timeout: 30000 });
 await h.start();
 const rooms = [];
-for (let i = 0; i < 6; i++) { await h.warp(); await h.wait(300); rooms.push((await h.state()).room); }
-T.check('F2 : tram, parking, parvis, berge, parc, terrain vague', ['TRAM', 'PARKING', 'PARVIS', 'BERGE', 'PARC', 'TERRAIN'].every(r => rooms.some(x => x.includes(r))), rooms.join(' | '));
+for (let i = 0; i < 8; i++) { await h.warp(); await h.wait(300); rooms.push((await h.state()).room); }
+T.check('F2 : tram, parking, parvis, berge, parc, terrain vague, jardins, rive est',
+  ['TRAM', 'PARKING', 'PARVIS', 'BERGE', 'PARC', 'TERRAIN', 'JARDINS', 'RIVE EST'].every(r => rooms.some(x => x.includes(r))), rooms.join(' | '));
 await T.finish(browser);

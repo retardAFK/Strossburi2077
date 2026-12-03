@@ -18,7 +18,7 @@ T.check('réglages TUNING.marco = instantané', same,
 
 const { browser, h } = await launch(T, { query: 'debug=1&level=kleber&seed=1' });
 await h.start(); await h.skipDialogs();
-for (let i = 0; i < 4; i++) await h.warp(); // jusqu'à l'estrade
+await h.warpTo('estrade');
 await h.skipDialogs();
 await h.run(() => { const g = window.S3K; window.__ev = []; for (const n of ['boss:phase', 'boss:defeated', 'marco:dazed', 'stork:dive', 'dylagne:drum'])
   g.events.on(n, () => window.__ev.push(n)); });

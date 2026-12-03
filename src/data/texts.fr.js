@@ -18,7 +18,7 @@ export const TEXTS = {
       'Satire de types : marques, noms et personnages inventés', 'Merci aux Strasbourgeoises et aux Strasbourgeois.']
   },
   nextLevel: '{ok} : NIVEAU SUIVANT', // écran de fin de niveau (campagne)
-  controls: '{move} bouger · {camera} caméra · {attack} écharpe (3 coups) · {roll} roulade · {lock} cible<br>{throw} objet · {use} interagir · {ok} valider · {pause} pause<br>{use} sur cet écran : toutes les commandes · au clavier, clic : capturer la souris',
+  controls: '{move} bouger · {camera} caméra · {attack} écharpe / épée (3 coups) · {roll} roulade · {lock} cible<br>{throw} objet · {use} interagir · {ok} valider · {pause} pause<br>{use} sur cet écran : toutes les commandes · au clavier, clic : capturer la souris',
   items: { boomerang: ['BRETZEL-BOOMERANG', '{throw}'], arc: ['ARC-DRAPEAU', '{throw} tirer · {aim} viser'], gaffe: ['GAFFE-GRAPPIN', '{throw} : grappin'] },
   itemSwitch: '{switch} changer',
   // types de flèches (data/arrows.js), affichés sous l'objet équipé
@@ -50,13 +50,14 @@ export const TEXTS = {
   },
   commands: {
     title: 'COMMANDES', kb: 'CLAVIER / SOURIS', pad: 'MANETTE', close: '{back} : FERMER',
-    rows: [['move', 'Bouger'], ['camera', 'Caméra'], ['attack', 'Écharpe (3 coups)'], ['roll', 'Roulade'], ['lock', 'Verrouiller une cible'],
+    rows: [['move', 'Bouger'], ['camera', 'Caméra'], ['attack', 'Écharpe / épée (3 coups ; épée : maintenir = tourbillon)'], ['roll', 'Roulade'], ['lock', 'Verrouiller une cible'],
       ['throw', 'Objet (bretzel, tir de l\'arc)'], ['switch', 'Changer d\'objet'], ['aim', 'Viser (arc)'], ['arrow', 'Type de flèche'],
       ['use', 'Interagir'], ['ok', 'Valider / dialogues'], ['back', 'Retour'], ['pause', 'Pause'], ['rumble', 'Vibrations oui / non']]
   },
   // ------------------------------------------------ tactile (téléphone / tablette)
   touch: {
     buttons: { attack: 'ÉCHARPE', roll: 'ROULADE', lock: 'CIBLE', throw: 'BRETZEL', use: 'AGIR', pause: '❚❚', switch: '⇄', aim: 'VISER' },
+    sword: 'ÉPÉE', // le bouton ÉCHARPE une fois l'épée de satin reçue
     itemButtons: { boomerang: 'BRETZEL', arc: 'ARC', gaffe: 'GRAPPIN' }, // libellé du bouton d'objet selon l'objet équipé
     rotate: 'Tourne ton téléphone en paysage 📱↻',
     // écran d'accueil sur mobile (src/install.js) : installer le jeu comme une appli (plein écran, sans barres)
@@ -70,7 +71,7 @@ export const TEXTS = {
     },
     // textes remplacés quand on joue au doigt : [chemin dans TEXTS, nouveau texte]
     overrides: [
-      ['controls', 'Pouce gauche : bouger · Glisser à droite : caméra<br>ÉCHARPE : 3 coups · ROULADE · CIBLE : verrouiller · BRETZEL : objet · AGIR : interagir<br>Toucher l\'écran : dialogues'],
+      ['controls', 'Pouce gauche : bouger · Glisser à droite : caméra<br>ÉCHARPE / ÉPÉE : 3 coups · ROULADE · CIBLE : verrouiller · BRETZEL : objet · AGIR : interagir<br>Toucher l\'écran : dialogues'],
       ['pressStart', "TOUCHE L'ÉCRAN"],
       ['continueStart', "TOUCHE L'ÉCRAN : CONTINUER"],
       ['doneStart', "TOUCHE L'ÉCRAN : REJOUER LA PLACE KLÉBER"],
@@ -85,7 +86,9 @@ export const TEXTS = {
       ['pf.boomerangGot.1', 'BOUTON BRETZEL : lancer'],
       ['pf.boomerangTuto.0.txt', "Le bouton BRETZEL lance le bretzel-boomerang. Il touche à distance : ennemis, bornes, cibles. Il revient tout seul."],
       ['pf.videur.intro.1.txt', "Il pare tout au plateau ! Envoie-lui le bretzel (bouton BRETZEL) pour l'assommer, puis tape pendant qu'il voit des étoiles."],
-      ['pf.videur.hint.txt', "L'écharpe ne passe pas son plateau ! Le BRETZEL d'abord, l'ÉCHARPE ensuite !"]
+      ['pf.videur.hint.txt', "L'épée ne passe pas son plateau ! Le BRETZEL d'abord, l'ÉPÉE ensuite !"],
+      ['pf.epeeGot.1', 'ÉPÉE : 3 coups · maintenir ÉPÉE : tourbillon'],
+      ['pf.epeeTuto.0.txt', "Le bouton ÉPÉE : trois coups. Garde-le appuyé après un coup pour charger la lame, relâche : tourbillon."]
     ]
   },
   hero: "L'ULTRA",
@@ -173,7 +176,10 @@ export const TEXTS = {
       ruelle: 'PETITE FRANCE · RUELLE SOUS LICENCE', foodcourt: 'QUARTIER DES TANNEURS · « FOOD COURT PREMIUM »', terrasse: 'TERRASSE (ACCÈS PAYANT)',
       ecluse: "L'ÉCLUSE · « PASSAGE PREMIUM »", canal: 'CANAL · BARQUE AUTONOME (2 BC / MIN)', quaiHaut: 'QUAI HAUT',
       peage: 'PONTS COUVERTS · « PÉAGE PATRIMOINE »', ponts: 'PONTS COUVERTS · ARÈNE DU PÉAGE', sortie3: 'VERS LE BARRAGE VAUBAN',
-      barrage: 'BARRAGE VAUBAN · « ROOFTOP PREMIUM »', cuisine: 'SOUS LE BARRAGE · CUISINE AUTOMATISÉE', meinau: ''
+      barrage: 'BARRAGE VAUBAN · « ROOFTOP PREMIUM »', cuisine: 'SOUS LE BARRAGE · CUISINE AUTOMATISÉE', meinau: '',
+      bainPlantes: 'RUE DU BAIN-AUX-PLANTES · « COLOMBAGES® »', zix: 'PLACE BENJAMIN-ZIX · TERRASSE SOUS LICENCE',
+      cour: 'LA COUR DE LA WINSTUB', quaiOuest: "BORD DE L'ILL · « VUE PREMIUM »", cave: 'UNE CAVE DE TANNEUR',
+      passerelle: 'PASSERELLE DU BARRAGE'
     },
     ads: [
       ['FOOD COURT PREMIUM', 'EXPÉRIENCE AUTHENTIQUE®'],
@@ -190,7 +196,10 @@ export const TEXTS = {
       ['PAIEMENT SANS CONTACT', 'SUIVEZ LES NÉONS'],
       ['SERVEUR CENTRAL', 'BLINGCO · ACCÈS RACINE'],
       ['CUISINE AUTOMATISÉE', '0 HUMAIN · 100 % MARGE'],
-      ['STADE DE LA MEINAU', 'STRASBOURG']
+      ['STADE DE LA MEINAU', 'STRASBOURG'],
+      ['PLACE BENJAMIN-ZIX®', 'TERRASSE : 15 BC / CHAISE'],
+      ['WINSTUB FERMÉE', 'FONDS RACHETÉ PAR BLINGCO'],
+      ['VUE SUR LES PONTS', '5 BC / REGARD']
     ],
     intro: [
       { who: "L'ULTRA", txt: "La Petite France, de nuit. Avant, ça sentait le bois mouillé et la tarte flambée. Maintenant ça sent le terminal de paiement." },
@@ -246,7 +255,7 @@ export const TEXTS = {
         { who: "LE VIDEUR-MAÎTRE D'HÔTEL", txt: "Vous n'êtes pas sur la liste. Personne n'est sur la liste. C'est ça, l'exclusivité." },
         { who: 'LA WINSTUBIÈRE', txt: "Il pare tout au plateau ! Envoie-lui le bretzel ({throw}) pour l'assommer, puis tape pendant qu'il voit des étoiles." }
       ],
-      hint: { who: 'LA WINSTUBIÈRE', txt: "L'écharpe ne passe pas son plateau ! Le BRETZEL ({throw}) d'abord, l'écharpe ensuite !" }
+      hint: { who: 'LA WINSTUBIÈRE', txt: "L'épée ne passe pas son plateau ! Le BRETZEL ({throw}) d'abord, l'épée ensuite !" }
     },
     // après la vague 2 : la winstubière arrive avec la clé du coffre, avant le Videur
     coffre: [
@@ -259,11 +268,16 @@ export const TEXTS = {
       { who: 'LA WINSTUBIÈRE', txt: "La herse de sortie s'ouvre avec la borne, là-bas, sur la pile du pont. Personne ne peut l'atteindre... sauf ton bretzel." }
     ],
     boomerangGot: ['BRETZEL-BOOMERANG', "{throw} : lancer (ou clic droit si rien n'est verrouillé)"],
+    // l'épée de satin (docs/designs/epee-satin.md), juste après le bretzel
+    epeeGot: ['ÉPÉE DE SATIN', '{attack} : 3 coups · maintenir {attack} : tourbillon'],
+    epeeTuto: [
+      { who: 'TUTO', txt: "{attack} : trois coups d'épée. Garde {attack} enfoncé après un coup pour charger la lame, relâche : tourbillon." }
+    ],
     boomerangTuto: [
       { who: 'TUTO', txt: "{throw} pour lancer le bretzel-boomerang. Il touche à distance : ennemis, bornes, cibles. Il revient tout seul." },
       { who: "LE VIDEUR-MAÎTRE D'HÔTEL", txt: "(au loin) Qui a ouvert le coffre ? Ce n'est pas sur la liste, ça !" }
     ],
-    winstubHintVideur: "Le bretzel dans son plateau, puis l'écharpe pendant qu'il est sonné !",
+    winstubHintVideur: "Le bretzel dans son plateau, puis l'épée pendant qu'il est sonné !",
     winstubHint3: "La borne sur la pile du pont ! Vise-la avec le bretzel.",
     // salle 4 : le Barrage Vauban, « Rooftop Premium »
     rooftop: [
@@ -331,15 +345,19 @@ export const TEXTS = {
     tutoDone: ['TUTO RÉUSSI', 'LE KOP VOUS ATTEND'], gateOpen: ['PORTIQUE COUPÉ', 'LES ANCIENS SONT LIBRES'], tifoDone: ['TIFO DÉPLOYÉ', 'LE KOP CHANTE'],
     accesStep: ['ACCÈS PELOUSE : 1 / 2', 'LE TIFO ET LE TERMINAL OUVRENT LE TUNNEL'], accesOpen: ['ACCÈS PELOUSE OUVERT', 'LE TUNNEL SUD EST LIBRE'],
     verrouLoges: ['VERROU TOUCHÉ', 'LES LOGES VIP SONT OUVERTES'], verrouSoussols: ['VERROU TOUCHÉ', 'LES SOUS-SOLS SONT OUVERTS'],
+    vomitoireOpen: ['VOMITOIRE OUVERT', 'RACCOURCI ENTRE LE KOP ET LA COURSIVE SUD'],
     opening: [`Strasbourg, 2026. La Meinau.`, "Le jour où BlingCo rachète le club. Le jour où tout commence.", "Cette fois, l'Ultra arrive avant eux."],
     end: ['MEINAU LIBÉRÉE', 'Les anciens du kop rejoignent la résistance. Suite : le Port du Rhin.']
   },
-  // niveau 2 : la Meinau, abords du stade (maquette grise, brief docs/designs/brief-greybox-meinau.md)
+  // niveau 2 : la Meinau, abords du stade (brief docs/designs/brief-greybox-meinau.md, habillé en toon le 02/12)
   meinauAbords: {
     subtitle: 'NIVEAU 2 : LA MEINAU, LES ABORDS DU STADE (2026)',
     rooms: { tram: 'ARRIVÉE TRAM KRIMMERI', parking: 'LE PARKING OUEST', parvis: 'LE PARVIS SUD · FILE DES PORTIQUES',
       berge: 'LA BERGE DU RHIN TORTU', parc: "LE PARC DE L'EXTENWOERTHFELD", terrain: 'LE TERRAIN VAGUE · CHANTIER BLINGCO',
-      centre: "LE CENTRE D'ENTRAÎNEMENT", nord: 'LES ABORDS DU STADE' },
+      centre: "LE CENTRE D'ENTRAÎNEMENT", nord: 'LES ABORDS DU STADE', jardins: 'LES JARDINS FAMILIAUX',
+      riveEst: 'LA RIVE EST DU RHIN TORTU' },
+    graffiti: ['LE KOP, PAR ICI'],
+    parcelleOpen: ['PARCELLE LIBÉRÉE', 'RENDUE AUX JARDINIERS'], pontOpen: ['PORTAIL DU PONT OUVERT', 'RACCOURCI ENTRE LA RIVE EST ET LE PARC'],
     ads: [['BLINGCO ARENA', 'PORTIQUES : PRÉSENTEZ VOTRE SCORE DE CRÉDIT'], ['ABONNEMENT', 'PREMIUM+ : 89 BC / MATCH'],
       ['PROJET BLINGCO', 'ICI, VOTRE FUTUR PARKING VIP']],
     portiqueOpen: ['PORTIQUE A COUPÉ', "L'ENTRÉE DU PARVIS EST LIBRE"], raccourci: ['RACCOURCI OUVERT', 'ISSUE DE SECOURS C'],

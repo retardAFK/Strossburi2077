@@ -16,7 +16,7 @@ T.check('réglages TUNING.asr = instantané', same,
 
 const { browser, h } = await launch(T, { query: 'debug=1&seed=1' });
 await h.start();
-for (let i = 0; i < 6; i++) await h.warp(); // jusqu'à la cuisine (salle 5)
+await h.warpTo('salle5'); // jusqu'à la cuisine (salle 5)
 await h.skipDialogs(); await h.god();
 await h.run(() => { const g = window.S3K; window.__phases = []; window.__defeated = 0;
   g.events.on('boss:phase', n => window.__phases.push(n)); g.events.on('boss:defeated', () => window.__defeated++); });
@@ -26,7 +26,8 @@ T.check('ASR-67 en jeu', await h.run(() => window.S3K.entities.some(e => e.isBos
 const attack = st => h.run(async st => {
   const g = window.S3K, b = g.entities.find(e => e.isBoss), seen = new Set(g.entities); let n = 0;
   b.setState(st);
-  for (let i = 0; i < 40; i++) { for (const e of g.entities) if (!seen.has(e)) { seen.add(e); if (st === 'tickets' ? e.isProjectile : e.isHazard) n++; } await new Promise(r => setTimeout(r, 50)); }
+  // 2 s de temps de JEU (sans GPU, en CI, 40 x 50 ms réelles en duraient bien plus : une 2e salve entrait dans le compte)
+  for (const t0 = g.time; g.time - t0 < 2;) { for (const e of g.entities) if (!seen.has(e)) { seen.add(e); if (st === 'tickets' ? e.isProjectile : e.isHazard) n++; } await new Promise(r => setTimeout(r, 50)); }
   return n;
 }, st);
 const tickets = await attack('tickets');

@@ -5,7 +5,18 @@ une décision « tranché » ne se rediscute pas sans Maxime. Les valeurs chiffr
 à mettre dans `tuning.js` et à ajuster en jeu dans le bac à sable (`?level=bac-a-sable&debug=1`).
 
 Contrainte transversale : tout doit être jouable **au clavier/souris, à la manette (Xbox / PlayStation) et au tactile**.
-Le niveau 1 (Petite France) et le bretzel-boomerang ne changent pas de comportement.
+Le niveau 1 (Petite France) et le bretzel-boomerang ne changent pas de comportement (sauf l'arrivée de l'épée de satin,
+décision du 02/12/2026 ci-dessous).
+
+---
+
+## 02/12/2026 — L'épée de satin (tranché par Maxime)
+| Sujet | Décision |
+|---|---|
+| Apparence | **Variante B « Lame de tribune »** : lame d'acier à gouttière bleue, l'écharpe nouée sur la garde et en traîne (`docs/designs/epee-satin.md`). |
+| Moment | **En même temps que le bretzel** : coffre du péage des Ponts Couverts (niveau 1, salle 3), cinématique de transformation. |
+| Rôle | **Remplace l'écharpe-fouet** pour la suite du jeu (même bouton, même combo, plus charge et tourbillon). |
+| Nom | **« L'épée de satin »**. |
 
 ---
 
@@ -51,7 +62,7 @@ rallier les foules. L'objet du niveau 2 (Meinau 2026) est l'**Arc-Drapeau**. Tab
 ### Niveaux : 13, dans cet ordre (la Meinau et le Kalt en deux niveaux depuis le 23/11)
 | # | Niveau | Époque | Objet / compagnon gagné | Boss |
 |---|---|---|---|---|
-| 1 | Petite France | 2067 | bretzel-boomerang | ASR-67 (fait) |
+| 1 | Petite France | 2067 | bretzel-boomerang + épée de satin | ASR-67 (fait) |
 | 2 | La Meinau : abords du stade | 2026 | — (3 entrées vers le niveau 3) | — |
 | 3 | La Meinau : intérieur du stade | 2026 | Arc-Drapeau | Egboehly |
 | 4 | Port du Rhin | 2026 | gaffe-grappin | Le Promoteur |
@@ -93,6 +104,7 @@ et son test fumée reste en place.
 | Date | Élément | Fiche / décision utilisée | Notes |
 |---|---|---|---|
 | 21/11/2026 | Bac à sable `?level=bac-a-sable&debug=1` | prompt 05, étape D | cibles-TPE, 3 mannequins gris (placeholders), fossé, grille, mur haut |
+| 02/12/2026 | Épée de satin | `docs/designs/epee-satin.md`, décision du 02/12 | modèle `epee_satin.glb` en main (pivot `handN`) ou dans le dos (arc en main) ; poses de la planche (`entities/player/SwordMoves.js`, 3 rotations ajoutées à `systems/Animator.js`) ; charge + tourbillon ; transformation au coffre du péage (`entities/player/Transfo.js`) ; mêmes dégâts que l'écharpe ; répliques `pf.epee.*` en brouillon |
 | 21/11/2026 | Sélecteur d'objets + Arc-Drapeau (flèche simple) | `docs/designs/arc-drapeau.md`, décisions ci-dessus | modèle `arc_drapeau.glb` sur le dos / en main, drapeau roulé / déployé ; flèche simple en **placeholder gris** (pas de design validé) ; corde non animée (les tronçons de corde du modèle ne sont pas attachés au pivot `nock`) ; flèches spéciales en données, désactivées |
 
 ---

@@ -1,11 +1,14 @@
 # Strasbourg 3000 - bibliotheque commune pour generer les assets dans Blender
-# (rendu Workbench, sans anti-aliasing => look pixel art 16 bits)
+# Style 'ww' (par defaut) : toon facon GameCube (formes arrondies, normales propres, planches en cel-shading
+# 2 tons + contour encre, rendu Eevee). Style 'classic' : ancien rendu Workbench pixel art (S3K_STYLE=classic).
 import bpy, bmesh, math, os, json
 import numpy as np
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
-ROOT = r"C:\Users\mbarbe\Desktop\Stras3000"
+STYLE = os.environ.get('S3K_STYLE', 'ww')
+WW = STYLE == 'ww'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) if '__file__' in globals() else r"C:\Users\mbarbe\dev\Stras3000"
 OUT = os.path.join(ROOT, "game", "assets")
 TMP = os.path.join(ROOT, "tools", "_frames")
 PPU = 24  # pixels par unite Blender (identique pour sprites et decor)
@@ -136,6 +139,13 @@ def setup_scene(name, w, h, style='classic'):
     sh.show_shadows = False
     sc.view_settings.view_transform = 'Standard'
     sc.view_settings.look = 'None'
+    if WW:  # planches toon : Eevee, materiaux convertis en cel-shading au moment du rendu (render_to)
+        r.engine = 'BLENDER_EEVEE'
+        r.film_transparent = False
+        r.filter_size = 1.0
+        sc.eevee.taa_render_samples = 16
+        sc.world = _toon_world()
+        return sc
     if style == 'funk':  # cel-shading "dessin anime annees 80" + motifs
         sh.light = 'MATCAP'
         sh.studio_light = 'toon_light.exr'
@@ -153,8 +163,32 @@ def clear(sc):
         bpy.data.objects.remove(o, do_unlink=True)
 
 
+def _ww_normals(me, kind, size, off):
+    """Normales 'toon' : boite arrondie = normale analytique (faces plates bien plates, aretes rondes),
+    sphere lisse, cylindre lisse sauf les bouchons ; le reste reste a facettes."""
+    if kind == 'rbox':
+        h = [s / 2 - off for s in size]
+        ns = []
+        for v in me.vertices:
+            d = Vector([c - max(-hh, min(hh, c)) for c, hh in zip(v.co, h)])
+            ns.append(d.normalized() if d.length > 1e-6 else v.normal.copy())
+        me.shade_smooth()
+        me.normals_split_custom_set_from_vertices(ns)
+    elif kind == 'sph':
+        me.shade_smooth()
+    elif kind in ('cyl', 'cone'):
+        me.shade_smooth()
+        me.set_sharp_from_angle(angle=math.radians(61))
+
+
 def mk_mesh(kind, size, seg=8, r2=0.0):
     bm = bmesh.new()
+    off = 0.0
+    if WW:  # un peu plus de segments : silhouettes rondes facon GameCube
+        if kind == 'sph':
+            seg = max(seg, 12)
+        elif kind in ('cyl', 'cone') and seg >= 8:
+            seg = max(seg, 14)
     if kind == 'box':
         bmesh.ops.create_cube(bm, size=1.0)
     elif kind == 'sph':
@@ -184,8 +218,9 @@ def mk_mesh(kind, size, seg=8, r2=0.0):
         v.co.y *= size[1]
         v.co.z *= size[2]
     if kind == 'rbox':
-        off = min(size) * (r2 or 0.28)
-        bmesh.ops.bevel(bm, geom=list(bm.edges) + list(bm.verts), offset=off, segments=2, profile=0.5, affect='EDGES')
+        off = min(size) * (r2 or (0.34 if WW else 0.28))
+        segs = (3 if max(size) > 0.3 else 2) if WW else 2
+        bmesh.ops.bevel(bm, geom=list(bm.edges) + list(bm.verts), offset=off, segments=segs, profile=0.5, affect='EDGES')
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     # UV "box projection" a densite constante (motifs a l'echelle du monde)
     uv = bm.loops.layers.uv.new()
@@ -203,6 +238,8 @@ def mk_mesh(kind, size, seg=8, r2=0.0):
     me = bpy.data.meshes.new("s3k_" + kind)
     bm.to_mesh(me)
     bm.free()
+    if WW:
+        _ww_normals(me, kind, size, off)
     return me
 
 
@@ -220,6 +257,8 @@ class B:
         o.location = loc
         o.rotation_euler = [math.radians(a) for a in rot]
         me.materials.append(M(col))
+        if WW and not str(col).startswith('tex:') and me.uv_layers:
+            me.uv_layers.remove(me.uv_layers[0])  # aplat sans motif : pas d'UV (2 a 3 fois moins de sommets dans le .glb)
         if smooth:
             for p in me.polygons:
                 p.use_smooth = True
@@ -267,6 +306,8 @@ def sprite_camera(sc, frame_px, center_z, yaw=20, ppu=None):
 
 def render_to(sc, path):
     sc.render.filepath = path
+    if WW:
+        _toon_on(sc)
     win = bpy.context.window
     prev = win.scene
     win.scene = sc
@@ -274,6 +315,207 @@ def render_to(sc, path):
         bpy.ops.render.render(write_still=True, scene=sc.name)
     finally:
         win.scene = prev
+        if WW:
+            _toon_off(sc)
+
+
+def export_glb(sc, path):
+    """Exporte la scene en .glb (pose neutre, sans camera ni lampe). Marche dans Blender ouvert ou en -b."""
+    for o in [o for o in sc.collection.all_objects if o.type == 'CAMERA']:
+        bpy.data.objects.remove(o, do_unlink=True)
+    win = bpy.context.window
+    prev = win.scene
+    win.scene = sc
+    try:
+        bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_active_scene=True,
+                                  export_cameras=False, export_lights=False, export_yup=True)
+    finally:
+        win.scene = prev
+
+
+# ---------------------------------------------------------------- style toon (planches)
+# Lumiere fixe par rapport a la camera (droite, haut, vers la camera) : chaque vue est eclairee pareil ; venant de la
+# droite, elle eclaire le visage des persos (ils regardent vers la droite de l'image en vue 3/4).
+TOON = dict(light=(0.5, 0.62, 0.6), edge=0.56, shadow='#a6a2d8', ink='#241a30', ink_px=2.2,
+            sky_top='#3f9fe6', sky_bot='#d6f1fb', min_ink=0.12)
+_TOON_STATE = {'mats': [], 'mods': [], 'slots': []}
+
+
+def _lin(h):
+    return [_s2l(c) for c in hexrgb(h)] + [1.0]
+
+
+def _toon_world():
+    w = bpy.data.worlds.get('S3K_ww') or bpy.data.worlds.new('S3K_ww')
+    w.use_nodes = True
+    nt = w.node_tree
+    nt.nodes.clear()
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = _lin(TOON['sky_bot'])
+    ramp.color_ramp.elements[1].color = _lin(TOON['sky_top'])
+    bg = nt.nodes.new('ShaderNodeBackground')
+    out = nt.nodes.new('ShaderNodeOutputWorld')
+    nt.links.new(tc.outputs['Window'], sep.inputs[0])
+    nt.links.new(sep.outputs['Y'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], bg.inputs['Color'])
+    nt.links.new(bg.outputs[0], out.inputs['Surface'])
+    return w
+
+
+def _toon_group():
+    """Groupe de noeuds : couleur * rampe 2 tons (ombre teintee) selon dot(normale, lumiere), en emission."""
+    g = bpy.data.node_groups.get('S3K_toon')
+    if g:
+        return g
+    g = bpy.data.node_groups.new('S3K_toon', 'ShaderNodeTree')
+    g.interface.new_socket('Color', in_out='INPUT', socket_type='NodeSocketColor')
+    g.interface.new_socket('Shader', in_out='OUTPUT', socket_type='NodeSocketShader')
+    n, L = g.nodes, g.links
+    gi, go = n.new('NodeGroupInput'), n.new('NodeGroupOutput')
+    geo = n.new('ShaderNodeNewGeometry')
+    light = n.new('ShaderNodeCombineXYZ')
+    light.name = 'light'
+    dot = n.new('ShaderNodeVectorMath')
+    dot.operation = 'DOT_PRODUCT'
+    mad = n.new('ShaderNodeMath')
+    mad.operation = 'MULTIPLY_ADD'
+    mad.inputs[1].default_value = 0.5
+    mad.inputs[2].default_value = 0.5
+    ramp = n.new('ShaderNodeValToRGB')
+    ramp.color_ramp.interpolation = 'CONSTANT'
+    ramp.color_ramp.elements[0].color = _lin(TOON['shadow'])
+    ramp.color_ramp.elements[1].position = TOON['edge']
+    ramp.color_ramp.elements[1].color = (1, 1, 1, 1)
+    mul = n.new('ShaderNodeVectorMath')
+    mul.operation = 'MULTIPLY'
+    em = n.new('ShaderNodeEmission')
+    L.new(geo.outputs['Normal'], dot.inputs[0])
+    L.new(light.outputs[0], dot.inputs[1])
+    L.new(dot.outputs['Value'], mad.inputs[0])
+    L.new(mad.outputs[0], ramp.inputs['Fac'])
+    L.new(gi.outputs['Color'], mul.inputs[0])
+    L.new(ramp.outputs['Color'], mul.inputs[1])
+    L.new(mul.outputs['Vector'], em.inputs['Color'])
+    L.new(em.outputs[0], go.inputs['Shader'])
+    return g
+
+
+def _ink_material():
+    m = bpy.data.materials.get('S3K_ink')
+    if m:
+        return m
+    m = bpy.data.materials.new('S3K_ink')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    em = nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = _lin(TOON['ink'])
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    nt.links.new(em.outputs[0], out.inputs['Surface'])
+    m.use_backface_culling = True
+    return m
+
+
+def _toon_mat(m):
+    nt = m.node_tree
+    if not nt or nt.nodes.get('S3K_toon') or m.name == 'S3K_ink':
+        return
+    out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL' and n.is_active_output), None) or \
+        next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
+    bsdf = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
+    if not out or not bsdf:
+        return
+    g = nt.nodes.new('ShaderNodeGroup')
+    g.node_tree = _toon_group()
+    g.name = 'S3K_toon'
+    src = bsdf.inputs['Base Color']
+    if src.is_linked:
+        nt.links.new(src.links[0].from_socket, g.inputs[0])
+    else:
+        g.inputs[0].default_value = src.default_value
+    nt.links.new(g.outputs[0], out.inputs['Surface'])
+    _TOON_STATE['mats'].append((m, out, bsdf))
+
+
+def _toon_on(sc):
+    sc.view_layers[0].update()  # camera fraichement creee : matrix_world pas encore calculee sinon
+    cam = sc.camera
+    if cam:  # lumiere fixe dans le repere camera ; contour d'epaisseur constante en pixels
+        d = cam.matrix_world.to_3x3() @ Vector(TOON['light'])
+        d.normalize()
+        node = _toon_group().nodes['light']
+        for i, c in enumerate(d):
+            node.inputs[i].default_value = c
+        upp = cam.data.ortho_scale / max(sc.render.resolution_x, sc.render.resolution_y) if cam.data.type == 'ORTHO' else 0.01
+    else:
+        upp = 0.01
+    ink = _ink_material()
+    for o in sc.collection.all_objects:
+        if o.type != 'MESH' or not o.visible_get(view_layer=sc.view_layers[0]):
+            continue
+        for s in o.material_slots:
+            if s.material:
+                _toon_mat(s.material)
+        if max(o.dimensions) < TOON['min_ink']:
+            continue  # petits details (yeux, coutures) : pas de contour
+        me = o.data
+        if ink.name not in [m.name for m in me.materials if m]:
+            me.materials.append(ink)
+            _TOON_STATE['slots'].append(me)
+        mod = o.modifiers.new('S3K_ink', 'SOLIDIFY')
+        mod.thickness = TOON['ink_px'] * upp
+        mod.offset = 1.0
+        mod.use_flip_normals = True
+        mod.use_rim = False
+        mod.material_offset = len(me.materials) - 1
+        _TOON_STATE['mods'].append(o)
+
+
+def _toon_off(sc):
+    for m, out, bsdf in _TOON_STATE['mats']:
+        nt = m.node_tree
+        g = nt.nodes.get('S3K_toon')
+        if g:
+            nt.nodes.remove(g)
+        nt.links.new(bsdf.outputs[0], out.inputs['Surface'])
+    for o in _TOON_STATE['mods']:
+        mod = o.modifiers.get('S3K_ink')
+        if mod:
+            o.modifiers.remove(mod)
+    for me in _TOON_STATE['slots']:
+        i = next((k for k, m in enumerate(me.materials) if m and m.name == 'S3K_ink'), None)
+        if i is not None:
+            me.materials.pop(index=i)
+    _TOON_STATE.update(mats=[], mods=[], slots=[])
+
+
+# ---------------------------------------------------------------- visages toon
+def on_ellipsoid(center, radii, yaw, pitch, inset=0.0):
+    """Point a la surface d'une tete ellipsoide (yaw : 0 = devant +X, + vers +Y ; pitch : + vers le haut)."""
+    y, p = math.radians(yaw), math.radians(pitch)
+    d = (math.cos(p) * math.cos(y), math.cos(p) * math.sin(y), math.sin(p))
+    return tuple(c + (r - inset) * k for c, r, k in zip(center, radii, d))
+
+
+def toon_eye(b, parent, loc, w=0.13, h=0.17, yaw=0, look=(0.0, 0.0), iris='#2a1e3a', white='#fffaf0', pitch=0):
+    """Grand oeil de dessin anime : blanc ovale, pupille sombre, reflet. Pose sur la surface (loc), tourne vers yaw."""
+    e = b.piv('fx_eye', loc, parent)
+    e.rotation_euler = (0, math.radians(-pitch), math.radians(yaw))
+    b.part('sph', (0.06, w, h), (0, 0, 0), white, e, seg=12)
+    px, pz = look[0] * w * 0.22, look[1] * h * 0.2
+    b.part('sph', (0.05, w * 0.56, h * 0.64), (0.018, px, pz), iris, e, seg=12)
+    b.part('sph', (0.03, w * 0.2, w * 0.2), (0.036, px - w * 0.1, pz + h * 0.14), '#ffffff', e, seg=8)
+    return e
+
+
+def toon_brow(b, parent, loc, w=0.15, yaw=0, tilt=0, col='#3a2418', t=0.035):
+    """Sourcil epais (tilt en degres : + = air fache cote exterieur)."""
+    e = b.piv('fx_brow', loc, parent)
+    e.rotation_euler = (math.radians(tilt), 0, math.radians(yaw))
+    b.part('rbox', (0.04, w, t), (0, 0, 0), col, e, r2=0.45)
+    return e
 
 
 def project_px(sc, cam, p):

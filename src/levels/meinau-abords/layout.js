@@ -1,19 +1,27 @@
-// Niveau 2 : la Meinau, abords du stade, 2026, de jour. MAQUETTE GRISE (docs/designs/brief-greybox-meinau.md, plan
-// docs/designs/meinau-abords-plan.svg, validés le 23/11) : blocs gris étiquetés, aucune matière finale.
-// DONNÉES UNIQUEMENT. Plan calé sur la vue satellite, nord en haut : x = (x_plan − 344) × 0,2 ; z = (y_plan − 344) × 0,2
-// (z négatif = nord). Zones ouvertes reliées : 1 arrivée tram (ouest) · 2 parvis sud · 3 tribune sud (repère) ·
-// 4 parking ouest · 5 parc et jardins (sud) · 6 terrain vague, chantier BlingCo (par la passerelle) · 7 centre d'entraînement
-// (est, au-delà du Rhin tortu, grillagé).
+// Niveau 2 : la Meinau, abords du stade, 2026, de jour. Plan validé le 23/11 (docs/designs/brief-greybox-meinau.md,
+// docs/designs/meinau-abords-plan.svg), habillé en toon et rouvert à l'exploration le 02/12 (docs/designs/refonte-exploration.md).
+// DONNÉES UNIQUEMENT ; décor (modèles .glb) : layout-decor.js. Plan calé sur la vue satellite, nord en haut (z négatif) :
+// x = (x_plan − 344) × 0,2 ; z = (y_plan − 344) × 0,2. Zones ouvertes reliées : arrivée tram (ouest) · parking · parvis sud ·
+// parc et jardins familiaux (sud) · berge du Rhin tortu · terrain vague, chantier BlingCo (par la passerelle) · rive est
+// (chemin le long du centre d'entraînement grillagé, jusqu'au pont du parc : boucle).
 // Entrées du stade (→ niveau 3) : A portique (parvis) · B grille côté Rhin (accréditation BlingCo, trouvée sur le chantier)
-// · C issue de secours (secret). Décisions de Maxime du 23/11 : passerelle, accréditation, terrain vague = BlingCo.
+// · C issue de secours (secret, borne du parking). Décisions de Maxime du 23/11 : passerelle, accréditation, terrain vague = BlingCo.
+// Rhin tortu : plusieurs rectangles d'eau qui se touchent (berges seulement côté terre, systems/Water.js) ; sous les
+// passerelles, l'eau ne bloque pas (walk) et le tablier du modèle la recouvre.
+import { TEXTS } from '../../data/texts.fr.js';
+import { DECOR } from './layout-decor.js';
+
 const PI = Math.PI;
-const grey = (x, z, w, d, h, label, solid = true) => ({ x, z, w, d, h, tex: 'ph_gris', solid, label });
-const car = (x, z) => ({ x, z, w: 2, d: 4.4, h: 1.5, tex: 'ph_gris', solid: true });
-const tree = (x, z) => ({ x, z, w: 1.2, d: 1.2, h: 4.5, tex: 'ph_gris', solid: true });
+const RIVER = { levels: [-0.45], tex: 'riviere', bank: 'terre' };
+const river = (id, rect, walk = false) => ({ id, rect, ...RIVER, walk });
+const herbe = rect => ({ rect, tex: 'herbe', sky: true });
+const over = (rect, tex, y = 0.01) => ({ rect, tex, y, sky: true }); // sol posé sur l'herbe
+const glassX = (x0, x1, z) => [x0, x1, z + 0.15, z - 0.15, 'rambarde'];   // clôture le long de x (le bretzel passe)
+const glassZ = (x, z0, z1) => [x - 0.15, x + 0.15, z1, z0, 'rambarde'];   // clôture le long de z
 
 export default {
   id: 'meinau-abords',
-  bg: 0x9fb8d8, fog: [45, 150], // ciel de jour urbain
+  bg: 0x9fc8ec, fog: [55, 160], // ciel de jour
   playerStart: { x: -38, z: -45, face: 0 },
   opening: {
     shots: [
@@ -26,72 +34,69 @@ export default {
   zones: [
     { id: 'tram', rect: [-50, -26.8, -38.8, -52.4] },
     { id: 'parking', rect: [-50, -23.8, -6.8, -38.8] },
+    { id: 'jardins', rect: [-8.8, 13.2, 49.2, 25.2] },
     { id: 'parvis', rect: [-23.8, 17, 12, -10.4] },
-    { id: 'berge', rect: [17, 26, 12, -52.4] },
-    { id: 'parc', rect: [-50, 20, 52.4, 12] },
+    { id: 'riveEst', rect: [23.5, 29.2, 20.5, -4.5] },
+    { id: 'riveEst', rect: [20.5, 29.2, 52.4, 20.5] },
+    { id: 'riveEst', rect: [29.2, 62, 52.4, 44] },
+    { id: 'berge', rect: [16, 25, 52.4, -52.4] },
+    { id: 'parc', rect: [-50, 16, 52.4, 12] },
     { id: 'terrain', rect: [26, 62, 0, -52.4] },
     { id: 'centre', rect: [26, 62, 52.4, 0] },
-    { id: 'nord', rect: [-50, 26, -6.8, -52.4] }
+    { id: 'nord', rect: [-62, 62, 52.4, -52.4] }
   ],
+  // herbe partout sauf sur le Rhin tortu ; enrobé, dalles, gravier et terre posés dessus
   floors: [
-    { rect: [-62, 62, 52.4, -52.4], tex: 'ph_gris', sky: true },
-    { rect: [-48.8, -26.8, -6.8, -36.8], tex: 'sol', sky: true } // marquages du parking
+    herbe([-62, 18.5, 52.4, -52.4]), herbe([18.5, 21.5, 18.5, -52.4]), herbe([21.5, 25, -6.5, -52.4]),
+    herbe([20.5, 62, 52.4, 20.5]), herbe([23.5, 62, 20.5, -4.5]), herbe([27, 62, -4.5, -52.4]),
+    over([-50, -23.8, -38.8, -52.4], 'dalles'), over([-50, -23.8, -6.8, -38.8], 'asphalte'),         // tram, parking
+    over([-23.8, 25, -6.8, -52.4], 'dalles'), over([-23.8, 21.5, 12, -6.8], 'dalles'),               // tour du stade, parvis
+    over([15.5, 18.5, 52.4, 12], 'gravier'), over([-48, 15.5, 24, 21.6], 'gravier', 0.012),          // berge, allée du parc
+    over([-31, -28.6, 52.4, 12], 'gravier'), over([27, 62, -4.5, -52.4], 'terre'),                    // allée, terrain vague
+    over([23.5, 28.6, 20.5, -4.5], 'gravier'), over([20.5, 28.6, 52.4, 20.5], 'gravier')              // chemin de la rive est
   ],
-  // bords réels, fermés (aucun vide visible) : voie ferrée (N-NE), grillage du centre d'entraînement (E), maisons (S), av. de Colmar (O)
-  walls: [
-    [-63, 63, -52.4, -53.4, 'ph_gris'], [-63, 63, 53.4, 52.4, 'ph_gris'],
-    [-63, -62, 53.4, -53.4, 'ph_gris'], [62, 63, 53.4, -53.4, 'ph_gris']
+  waters: [
+    river('rhinN', [25, 27, -22.6, -52.4]), river('sousPasserelle', [25, 27, -20.2, -22.6], true),
+    river('rhinB', [25, 27, -6.5, -20.2]), river('coude1', [21.5, 27, -4.5, -6.5]), river('rhinC', [21.5, 23.5, 18.5, -4.5]),
+    river('coude2', [18.5, 23.5, 20.5, 18.5]), river('rhinS', [18.5, 20.5, 38.8, 20.5]),
+    river('sousPont', [18.5, 20.5, 41.2, 38.8], true), river('rhinSud', [18.5, 20.5, 52.4, 41.2])
   ],
-  blockers: [[-62, -50, 52.4, -52.4]], // le tram et l'avenue : on ne quitte pas le quartier par là
-  labels: [
-    { x: 0, z: -53, y: 7.5, text: 'VOIE FERRÉE (BORD)' }, { x: 62.5, z: 10, y: 7.5, text: 'GRILLAGE (BORD)' },
-    { x: -10, z: 53, y: 7.5, text: 'MAISONS RUE DES CIRIERS / STOEDEL' }, { x: -56, z: 0, y: 5, text: 'AV. DE COLMAR · TRAM A/E' },
-    { x: -38, z: -48, text: '1 · ARRIVÉE TRAM KRIMMERI' }, { x: -38, z: -34, text: '4 · PARKING OUEST' },
-    { x: -4, z: 9, text: '2 · PARVIS SUD' }, { x: -20, z: 30, text: '5 · PARC DE L\'EXTENWOERTHFELD' },
-    { x: 2, z: 27, text: 'JARDINS FAMILIAUX' }, { x: 45, z: -26, text: '6 · TERRAIN VAGUE · CHANTIER BLINGCO' },
-    { x: 45, z: 4, text: "7 · CENTRE D'ENTRAÎNEMENT" }, { x: 24, z: 30, y: 1.5, text: 'RHIN TORTU' }
+  walls: [],
+  blockers: [
+    [-62, -50, 52.4, -52.4],                                                       // le tram et l'avenue de Colmar
+    [-63, 63, -52.4, -53.4], [-63, 63, 53.4, 52.4], [-63, -62, 53.4, -53.4], [62, 63, 53.4, -53.4], // talus, maisons, bords
+    [-23.8, 22.2, -13.6, -52.4], [-23.8, 22.2, -10.4, -13.6],                       // le stade jusqu'au talus, tribune sud
+    [-6.1, -5.1, -8.3, -10.5], [-0.7, 0.3, -8.3, -10.5],                           // poteaux du portique A
+    [-26.8, -23.8, -25.4, -25.8], [-26.8, -23.8, -31.8, -32.2],                    // murets de l'alcôve C
+    [35, 45, -39.85, -40.15], [55.85, 56.15, -13, -27], [33.4, 41, -6.3, -9.7],    // chantier : palissades, pelleteuse
+    [45, 51, -34, -38], [53.4, 54.6, -37.4, -38.6], [40.4, 43.6, -12.5, -15.5],    // bungalow, toilettes, tas de sable
+    [48.9, 53.1, -9.05, -12.95], [51.6, 54.4, -26.65, -29.35], [61.4, 62, 0, -52.4], // tas, gravier, clôture du bord est
+    [37.8, 40.2, -33.65, -34.35], [40.8, 43.2, -33.65, -34.35], [50.3, 52.7, -20.65, -21.35], // barrières de chantier
+    [-5.5, -2.5, 32.5, 29.5], [4.5, 7.5, 32, 29], [-4.5, -1.5, 45.5, 42.5], [8, 11, 43.5, 40.5] // cabanes des jardins
   ],
-  blocks: [
-    // le stade (niveau 3) et sa tribune sud, gros volume blanc visible de partout (façade en fuselages d'A340, à dessiner)
-    grey(-0.8, -32.2, 46, 37.2, 14, 'STADE DE LA MEINAU (NIVEAU 3)'),
-    { x: -0.8, z: -12, w: 46, d: 3.2, h: 17, tex: 'ph_blanc', solid: true, label: '3 · TRIBUNE SUD · FAÇADE FUSELAGES A340', labelSize: 1.6 },
-    // le tram à l'arrêt Krimmeri
-    grey(-55, -45, 3, 16, 3.2, 'TRAM A/E (KRIMMERI)'),
-    // la file des portiques BlingCo (entrée A) : barrières de file sur le parvis, poteaux du portique
-    grey(-8, -1, 0.3, 7, 1.1, 'FILE DES PORTIQUES BLINGCO'), grey(-5, -1, 0.3, 7, 1.1), grey(-2, -1, 0.3, 7, 1.1),
-    grey(-5.6, -9.4, 1, 2.2, 2.6, 'PORTIQUE A'), grey(-0.2, -9.4, 1, 2.2, 2.6), // les poteaux ferment les côtés
-    // le parking : voitures, et l'alcôve de l'issue de secours C (raccourci fermé côté parking)
-    car(-45, -32), car(-42, -32), car(-36, -32), car(-33, -32), car(-45, -22), car(-39, -22), car(-36, -22), car(-30, -22),
-    car(-45, -12), car(-42, -12), car(-33, -12),
-    grey(-25.3, -25.6, 3, 0.4, 2.2, 'ISSUE DE SECOURS C'), grey(-25.3, -32, 3, 0.4, 2.2),
-    // la berge du Rhin tortu (l'eau arrête l'Ultra) et la passerelle supposée, fermée
-    { x: 26, z: -41, w: 2, d: 23, h: 0.1, tex: 'eau', solid: true },
-    { x: 25.5, z: -26.05, w: 2, d: 6.9, h: 0.1, tex: 'eau', solid: true }, { x: 25.5, z: -12.35, w: 2, d: 15.7, h: 0.1, tex: 'eau', solid: true },
-    { x: 22.5, z: 8, w: 2, d: 25, h: 0.1, tex: 'eau', solid: true }, { x: 19.5, z: 36, w: 2, d: 33, h: 0.1, tex: 'eau', solid: true },
-    // la berge longe la façade est du stade jusqu'à la grille B ; la passerelle enjambe le Rhin tortu vers le terrain vague
-    { x: 26.8, z: -21.4, w: 5.2, d: 2.4, h: 0.3, tex: 'ph_gris', label: 'PASSERELLE' },
-    grey(26.9, -22.7, 4.6, 0.2, 1.1), grey(26.9, -20.1, 4.6, 0.2, 1.1), // garde-corps
-    // le terrain vague, chantier BlingCo (palissades, engins, bungalow où traîne l'accréditation) ; grillage du centre
-    grey(40, -40, 10, 0.3, 2.4, 'PALISSADE « BLINGCO PARKING VIP »'), grey(56, -20, 0.3, 14, 2.4, 'PALISSADE'),
-    grey(36, -8, 6, 4, 3, 'ENGINS DE CHANTIER'), grey(48, -36, 6, 4, 3, 'BUNGALOW DE CHANTIER BLINGCO'),
-    grey(45.6, 0.2, 32.8, 0.3, 3, 'GRILLAGE DU CENTRE'),
-    // le centre d'entraînement (terrains grillagés, inaccessible)
-    grey(29.2, 15, 0.3, 30, 3, 'GRILLAGE'), { x: 46, z: 16, w: 26, d: 24, h: 0.15, tex: 'ph_gris', label: "TERRAINS D'ENTRAÎNEMENT" },
-    // le parc (chemins sous les arbres) et les jardins familiaux (clôtures, cabanes)
-    tree(-44, 18), tree(-38, 24), tree(-30, 18), tree(-24, 26), tree(-44, 34), tree(-34, 40), tree(-26, 46), tree(-16, 18),
-    tree(-14, 38), tree(-40, 48), tree(14, 18), tree(-4, 18),
-    grey(2.2, 25.4, 22, 0.3, 1.2, 'CLÔTURES'), grey(-8.6, 37, 0.3, 23, 1.2), grey(13, 41, 0.3, 16, 1.2), grey(2.2, 49, 22, 0.3, 1.2),
-    grey(-4, 31, 3, 3, 2.4, 'CABANE'), grey(6, 33, 3, 3, 2.4, 'CABANE'), grey(-3, 44, 3, 3, 2.4, 'CABANE'), grey(9.5, 42, 3, 3, 2.4, 'CABANE')
+  // clôtures basses : l'Ultra ne passe pas, le bretzel si (tag 'rambarde')
+  glass: [
+    glassZ(-8, -4.5, 2.5), glassZ(-5, -4.5, 2.5), glassZ(-2, -4.5, 2.5),                              // file des portiques
+    glassX(-8.8, 13.2, 25.4), glassZ(-8.6, 25.4, 49), glassX(-8.8, 13.2, 49), glassZ(13, 33, 49),     // jardins familiaux
+    glassX(3, 5, 36), glassX(7, 12.85, 36), glassZ(3, 36, 48.85),                                       // parcelle saisie
+    glassZ(29.2, 0, 44), glassX(29.2, 62, 0.2), glassX(29.2, 62, 44)                                  // centre d'entraînement
   ],
+  blocks: [],
   doors: [
-    { id: 'raccourci', rect: [-26.8, -26, -25.4, -32.2], open: false }, // côté parking de l'alcôve C
-    { id: 'grilleB', rect: [22.2, 24.6, -32.6, -33.4], open: false } // grille côté Rhin : l'accréditation BlingCo l'ouvre
+    { id: 'raccourci', rect: [-26.8, -26, -25.4, -32.2], open: false, style: 'porte', color: '#4f7d62' }, // côté parking de l'alcôve C
+    { id: 'grilleB', rect: [22.2, 24.6, -32.6, -33.4], open: false, style: 'grille' }, // grille côté Rhin : l'accréditation l'ouvre
+    { id: 'parcelle', rect: [5, 7, 36.2, 35.8], open: false, style: 'grille', h: 1.8 }, // parcelle saisie : la borne au bretzel
+    { id: 'pontSud', rect: [20.5, 21.1, 41.2, 38.8], open: false, style: 'grille', h: 2.2 } // pont du parc : levier côté rive est
   ],
   lasers: [{ id: 'portique', x0: -5.1, x1: -0.7, z: -8.5 }],
+  // borne BlingCo plantée au milieu de la parcelle saisie : hors de portée à pied et de l'écharpe, pas du bretzel
+  switches: [{ group: 'parcelle', x: 7, z: 42, rotY: PI / 2 }],
   objects: [
     // borne du parking (cachée entre les voitures) : ouvre le raccourci vers l'issue de secours C
     { type: 'terminal', x: -47.5, z: -27, rotY: 0, event: 'terminal:parking' },
-    // supporters et habitants (placeholders, designs attendus de Cowork)
+    // levier du portail du pont du parc, côté rive est (hors d'atteinte depuis le pont)
+    { type: 'lever', id: 'pontSud', model: 'pf_levier', x: 23, z: 37, rotY: 0, prompt: 'lever' },
+    // supporters et habitants (placeholders, designs attendus)
     { type: 'figurant', id: 'supporter', label: 'SUPPORTER', x: -14, z: 6, rotY: PI / 2, talk: true },
     { type: 'figurant', label: 'SUPPORTRICE', x: -12.5, z: 7, rotY: PI / 2 },
     { type: 'figurant', id: 'habitante', label: 'HABITANTE', x: -30, z: 30, rotY: 0, talk: true },
@@ -99,11 +104,13 @@ export default {
     { type: 'figurant', label: 'SUPPORTER', x: -40, z: -44, rotY: 0 },
     // l'accréditation BlingCo, devant le bungalow du chantier : elle ouvre la grille B
     { type: 'objet', id: 'accreditation', x: 48, z: -33, label: 'ACCRÉDITATION BLINGCO' },
-    // écharpes (3) : marqueurs seulement (le système d'écharpes viendra plus tard)
+    // écharpes (3) : parking (entre les voitures), parcelle saisie (bretzel), terrain vague (après la passerelle)
     { type: 'echarpe', id: 'abords-parking', x: -38.4, z: -18.2, label: 'ÉCHARPE (PRINCIPALE)' },
-    { type: 'echarpe', id: 'abords-jardins', x: 7.6, z: 39.8, label: 'ÉCHARPE (SECRÈTE)' },
+    { type: 'echarpe', id: 'abords-jardins', x: 11.5, z: 46.5, label: 'ÉCHARPE (SECRÈTE)' },
     { type: 'echarpe', id: 'abords-terrain', x: 45.6, z: -12.2, label: 'ÉCHARPE (OBJET)' }
   ],
+  ...DECOR,
+  graffiti: [{ text: TEXTS.meinauAbords.graffiti[0], color: '#3f86ff', x: -25.3, z: -25.37, y: 1.3 }], // indice de l'entrée C
   ads: [{ x: -3, z: -10.3, w: 6, y: 4.5, idx: 0 }, { x: -24, z: 5, rotY: PI / 2, w: 3, y: 3, idx: 1 }, { x: 40, z: -39.7, w: 5, y: 3.6, idx: 2 }],
   neons: [],
   lights: [
@@ -113,6 +120,6 @@ export default {
   warps: [
     { id: 'tram', x: -38, z: -45, face: 0 }, { id: 'parking', x: -30, z: -28, face: 0 },
     { id: 'parvis', x: -4, z: 5, face: PI / 2 }, { id: 'berge', x: 20, z: -6, face: PI / 2 }, { id: 'parc', x: -20, z: 20, face: -PI / 2 },
-    { id: 'terrain', x: 32, z: -21.4, face: 0 }
+    { id: 'terrain', x: 32, z: -21.4, face: 0 }, { id: 'jardins', x: 6, z: 34.5, face: -PI / 2 }, { id: 'riveEst', x: 25.5, z: 30, face: -PI / 2 }
   ]
 };

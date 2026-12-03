@@ -3,17 +3,52 @@ export const TUNING = {
   // manette (disposition standard) : zone morte radiale, courbe de réponse (>1 = plus doux au centre),
   // vibrations : activées par défaut, déclenchées quand la secousse caméra dépasse rumbleFrom
   pad: { deadzone: 0.18, curve: 1.6, rumble: true, rumbleFrom: 0.25, rumbleMs: 160 },
-  render: { width: 480, height: 270, fov: 55, fogNear: 14, fogFar: 40 },
+  // batch : décor statique fusionné par matière, par cases de `batch` mètres (core/StaticBatch.js ; 0 = coupé)
+  // low : résolution quand le navigateur n'a pas de carte graphique (rendu logiciel : ~3 images/s en 854x480 sur la
+  // Petite France) ou avec ?lowgfx=1 ; un PC ordinaire, même à puce graphique intégrée, tient 60 images/s en 854x480
+  render: { width: 854, height: 480, fov: 55, fogNear: 14, fogFar: 40, batch: 16, low: { width: 214, height: 120 } },
+  // boucle à 60 Hz : temps de jeu rattrapé au plus maxFrame s par image (au-delà, le jeu ralentit au lieu de sauter) ;
+  // ?catchup=1 (tests) : jusqu'à catchup s, pour que le temps de jeu suive le temps réel sur une machine sans GPU (CI)
+  loop: { maxFrame: 0.1, catchup: 0.5 },
+  // style toon (core/Toon.js) : cel-shading 2 tons (seuil edge ± soft sur dot(normale, lumière) ; shadow = part de
+  // lumière directe gardée côté ombre), lumières du décor (ciel / sol + soleil), contour encré autour des silhouettes
+  // (threshold = écart relatif de profondeur avec le voisin, ink = assombrissement de la couleur du premier plan)
+  toon: {
+    on: true, shadow: 0.32, edge: 0.12, soft: 0.03,
+    hemi: { sky: 0xdfe6ff, ground: 0x5a4a78, i: 0.85 }, key: { color: 0xfff0d8, i: 1.6, pos: [5, 12, 7] },
+    outline: { on: true, threshold: 0.12, strength: 0.92, ink: [0.2, 0.15, 0.28] },
+    // matières procédurales en aplats (systems/Textures.js) : tolérance du lissage (0-1), passes, agrandissement
+    texTol: 0.1, texPasses: 2, texScale: 4,
+    smoothUpscale: true, // image du jeu agrandie lissée plutôt qu'en gros pixels
+    blob: { color: 0x1a1030, opacity: 0.32, size: 1.3 }, // ombre ronde sous les personnages (rayon = size x rayon de collision)
+    // ciels de nuit trop noirs (luminance linéaire < below) : tirés vers un bleu nuit de dessin animé (part k)
+    night: { below: 0.02, color: 0x22356e, k: 0.55 }
+  },
   player: {
     hp: 6, speed: 8, lockSpeed: 6, radius: 0.55, invulnAfterHit: 1.0,
     roll: { speed: 15, duration: 0.38, invuln: 0.4 },
-    // combo d'écharpe : 3 coups, le dernier repousse fort
+    // combo de l'écharpe, puis de l'épée de satin (mêmes valeurs : les boss sont réglés avec) : 3 coups, le dernier repousse fort
     combo: [
       { dmg: 1, range: 2.7, arc: 0.3, active: [0.07, 0.18], duration: 0.28, knock: 7 },
       { dmg: 1, range: 2.7, arc: 0.3, active: [0.07, 0.18], duration: 0.28, knock: 7 },
       { dmg: 2, range: 3.0, arc: 0.0, active: [0.10, 0.24], duration: 0.42, knock: 16 }
     ],
     comboWindow: 0.35, lockRange: 18
+  },
+  // épée de satin (docs/designs/epee-satin.md) : prise en main (pivot handN) et dans le dos (pivot torso), en repère Blender
+  // (position, rotation XYZ en degrés, convertis par EpeeSatin.js) ; charge (maintenir {attack} après un coup : durée, vitesse
+  // de marche) puis tourbillon (dégâts, portée, recul, durée, fenêtre de coup, tours) ; onde du 3e coup (visuelle) ; traînée
+  // (nombre de points, couleurs) ; traîne de l'écharpe (amplitude en degrés) ; lueur de la lame chargée ; transformation (fin
+  // de chaque temps, en s : tendue, levée, spirale, épée ; caméra : distance, hauteur)
+  epee: {
+    hand: { pos: [0.03, 0, -0.08], rot: [0, 150, 0] },
+    back: { pos: [-0.33, 0.05, 0.75], rot: [35, 180, 0] },
+    charge: 0.8, chargeSpeed: 0.45,
+    spin: { dmg: 2, range: 3.2, knock: 12, duration: 0.45, active: [0.06, 0.36], turns: 1 },
+    wave: 1.6,
+    trail: { points: 12, head: 0xffffff, tail: 0x5f8fff, opacity: 0.8 },
+    tailSway: 16, glow: 0x6fa8ff,
+    transfo: { t: [1.2, 2.3, 3.1, 4.6], camDist: 4.2, camH: 1.7 }
   },
   consultant: { hp: 3, speed: 4.4, radius: 0.6, reach: 1.9, windup: 0.5, lunge: 11, lungeTime: 0.22, recover: 0.7, dmg: 1 },
   juriste: { hp: 3, speed: 3.6, radius: 0.65, keepDist: 8, throwEvery: 2.3, throwWindup: 0.5, projSpeed: 11, dmg: 1 },
@@ -51,6 +86,9 @@ export const TUNING = {
   puzzle: { pfBornesTime: 6, pfCiblesTime: 9 }, // Petite France : 3 bornes en 6 s (salle 1), 3 cibles en 9 s (salle 4)
   plaque: { useRange: 2.2, glitchTime: 1.2 }, // plaques historiques : portée de E, durée du glitch (s)
   water: { speed: 0.6 }, // montée / descente de l'eau (m/s)
+  // écharpe à collectionner : hauteur du modèle (bas), hauteur du marqueur gris, rotation (rad/s), flottement (m, rad/s)
+  echarpeObjet: { y: 0.45, greyY: 0.9, spin: 2, bob: 0.08, bobSpeed: 3 },
+  door: { speed: 1.2, swing: 1.75 }, // portes du décor : part de l'animation par seconde, angle d'ouverture d'un battant (rad)
   // barque-plateforme : vitesse (m/s), demi-longueur / demi-largeur du pont, hauteur du pont au-dessus de l'eau
   boat: { speed: 3.2, halfLen: 1.5, halfWid: 0.65, deck: 0.3, useRange: 2.4, helmBias: 2 }, // helmBias : priorité basse de « larguer »
   lever: { useRange: 2.2, armAngle: 0.55 }, // leviers / vannes : portée de E, débattement du levier (rad)
@@ -68,8 +106,8 @@ export const TUNING = {
   arc: {
     cooldown: 0.6, range: 25, speed: 40, radius: 0.12, dmg: 1, knock: 3, aimSpeed: 0.5, stuck: 1.5, ammoMax: 10, height: 1.5,
     shotPose: 0.35, // s : l'arc reste en main après un tir sans visée
-    back: { pos: [-0.42, 0.12, 1.6], rot: [32, 0, 90], torsoZ: 1.02 },
-    hand: { pos: [0.55, 1.4, 0.22] }
+    back: { pos: [-0.42, 0.12, 1.28], rot: [32, 0, 90], torsoZ: 0.78 }, // torsoZ = HIP_H de tools/blender/ultra.py
+    hand: { pos: [0.5, 1.1, 0.22] }
   },
   // ASR-67 (boss du niveau 1) : PV, seuils de phase, cadence, tickets, plats brûlants, charge, flammes du four
   asr: {
@@ -132,7 +170,7 @@ export const TUNING = {
   // ---------------------------------------------------------------- niveau 3 : Port du Rhin (2026)
   // gaffe-grappin : portée, vitesses (aller, retour, Ultra tiré vers un anneau), recharge, étourdissement des sbires tirés
   gaffe: { range: 13, speed: 28, back: 34, zip: 15, cooldown: 0.3, height: 1.3, hitR: 0.7, enemyPull: 5, stun: 1.6,
-    hand: { pos: [0.15, 1.05, 0.35] }, scale: 1 },
+    hand: { pos: [0.42, 1.1, 0.37] }, scale: 1 }, // hand : poignée dans la main de l'Ultra toon (garde)
   // objets qu'on tire au grappin (conteneurs, caisses) : pas par traction (m), vitesse de glissement
   pull: { step: 4, speed: 7 },
   // agent immobilier-clone : pancartes VENDU plantées (toutes les n s, max par agent), pancarte sur l'Ultra (s)

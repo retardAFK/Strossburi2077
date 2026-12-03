@@ -6,7 +6,7 @@ import { launch, checker } from './helpers.mjs';
 const T = checker('enigmes-niveau1');
 const { browser, h } = await launch(T, { query: 'debug=1&seed=1' });
 const G = fn => h.run(fn);
-const goto = (x, z) => h.run(([x, z]) => Object.assign(window.S3K.player, { x, z, vx: 0, vz: 0 }), [x, z]);
+const goto = (x, z) => h.run(([x, z]) => { Object.assign(window.S3K.player, { x, z, vx: 0, vz: 0 }); }, [x, z]); // ne renvoie rien (le joueur ne se sérialise pas)
 const press = async (code = 'KeyE') => { await h.key(code); await h.skipDialogs(); };
 
 await h.start(); await h.god();
@@ -19,7 +19,7 @@ await borne(0); await h.wait(150); await press();
 T.check('bornes : une allumée', await G(() => window.S3K.entities.filter(e => e.group === 'bornes' && e.on).length) === 1);
 await h.wait(6800);
 T.check('bornes : trop lent → tout se rééteint', await G(() => window.S3K.entities.filter(e => e.group === 'bornes' && e.on).length) === 0);
-for (let i = 0; i < 3; i++) { await borne(i); await h.wait(150); await press(); }
+for (let i = 0; i < 3; i++) { await borne(i); await press(); } // h.key attend une image : le jeu a vu la téléportation
 T.check('bornes : les 3 à temps → herse ouverte', await G(() => window.S3K.world.gates.herse.open));
 await h.skipDialogs();
 
@@ -59,7 +59,13 @@ await G(() => { for (const e of [...window.S3K.entities]) if (e.isEnemy && e.ali
 await h.warp(); await h.warp(); // salle3 puis salle3-coffre
 await G(() => { const g = window.S3K, c = g.entities.find(e => e.isChest); Object.assign(g.player, { x: c.x + c.fx * 1.5, z: c.z + c.fz * 1.5 }); });
 await h.wait(200); await press(); await h.wait(300); await h.skipDialogs();
-T.check('ponts : le Videur entre après le tuto', await h.until(() => window.S3K.entities.some(e => e.isMiniBoss && e.alive), 4000));
+// le coffre lance la transformation de l'écharpe en épée de satin (cinématique, passée avec Entrée)
+// (cinématique, bannière et répliques s'enchaînent : on passe tout jusqu'à l'entrée du Videur)
+const videur = () => G(() => window.S3K.entities.some(e => e.isMiniBoss && e.alive));
+for (let i = 0; i < 60 && !(await videur()); i++) {
+  const s = await h.state(); if (s.dialog || s.mode === 'cutscene') await h.key('Enter'); else await h.wait(150);
+}
+T.check('ponts : le Videur entre après le tuto', await videur());
 // combat-tuto du bretzel (#16) : il pare toute l'écharpe ; le bretzel le sonne ; sonné, il prend l'écharpe
 const hitV = (side, src) => G(new Function(`const g = window.S3K, v = g.entities.find(e => e.isMiniBoss);
   const s = ${side === 'front' ? -1 : 1}, hp = v.hp, from = ${src === 'bretzel' ? '{ isPlayerShot: true }' : 'g.player'};

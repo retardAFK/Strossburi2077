@@ -4,6 +4,7 @@
 // Usage dans un script : game.dialog.sayIds(['niveau.scene.1', ...], suite) ; ou line(id) pour une réplique seule.
 // Circuit de relecture : tools/dialogues-export.mjs → docs/dialogues/<niveau>.md → tools/dialogues-import.mjs.
 import basASable from './bac-a-sable.fr.js';
+import petiteFrance from './petite-france.fr.js';
 import meinau from './meinau.fr.js';
 import meinauAbords from './meinau-abords.fr.js';
 import portRhin from './port-rhin.fr.js';
@@ -12,7 +13,7 @@ import kalt from './kalt.fr.js';
 import kaltAbords from './kalt-abords.fr.js';
 import kleber from './kleber.fr.js';
 
-export const DIALOGUES = { 'bac-a-sable': basASable, 'meinau-abords': meinauAbords, meinau, 'port-rhin': portRhin, marche2000, 'kalt-abords': kaltAbords, kalt, kleber };
+export const DIALOGUES = { 'bac-a-sable': basASable, 'petite-france': petiteFrance, 'meinau-abords': meinauAbords, meinau, 'port-rhin': portRhin, marche2000, 'kalt-abords': kaltAbords, kalt, kleber };
 
 const BY_ID = new Map();
 for (const lines of Object.values(DIALOGUES)) for (const l of lines) BY_ID.set(l.id, l);

@@ -36,8 +36,10 @@ await h.btn(13); s = await S(); T.check('croix bas : objet précédent', s.eq ==
 
 // 3. tir droit devant (F) sur le mannequin proche, puis cadence
 await towards(-6, -2, -6, -10);
+// flèches tirées comptées à leur création (sans GPU, en CI, la première a parfois déjà touché quand on regarde)
+await h.run(() => { const g = window.S3K, add = g.add.bind(g); window.__shots = 0; g.add = e => { if (e.isArrow) window.__shots++; return add(e); }; });
 await h.key('KeyF', 40);
-T.check('F : une flèche part', (await S()).arrows === 1);
+T.check('F : une flèche part', await h.run(() => window.__shots) === 1);
 await h.key('KeyF', 40);
 T.check('cadence : pas de 2e flèche avant 0,6 s', (await S()).arrows <= 1);
 T.check('la flèche touche le mannequin', await h.until(() => window.S3K.entities.find(e => e.id === 'proche').hits > 0, 3000));
@@ -87,8 +89,10 @@ T.check('RB en visée : touche le mannequin proche (8 m) visé au réticule', aw
 const z0 = (await h.state()).z;
 await h.run(() => { window.__pad.axes[1] = -1; }); await h.wait(500); await h.run(() => { window.__pad.axes[1] = 0; });
 const slow = z0 - (await h.state()).z;
-await h.btn(0, 60); s = await S();
-T.check('A (roulade) annule la visée', s.aiming === false);
+// LB reste maintenu : la visée reprend après la roulade ; on vérifie qu'elle a bien été coupée (événement 'hud:aim')
+await h.run(() => { window.__aimOff = false; window.S3K.events.on('hud:aim', on => { if (!on) window.__aimOff = true; }); });
+await h.btn(0, 60);
+T.check('A (roulade) annule la visée', await h.run(() => window.__aimOff));
 await pad(4, false); await h.wait(300);
 const z1 = (await h.state()).z;
 await h.run(() => { window.__pad.axes[1] = -1; }); await h.wait(500); await h.run(() => { window.__pad.axes[1] = 0; });

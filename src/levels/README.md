@@ -2,12 +2,13 @@
 
 `index.js` est le registre (+ `CAMPAIGN` : l'ordre de la partie 1, niveaux déjà inscrits) : pour chaque niveau, `layout`, `script`, `texts`, `subtitle`, `models` (les `.glb` à charger)
 et `types` (les classes que layout et script peuvent créer). Le niveau est choisi par `?level=<id>` (défaut : `DEFAULT_LEVEL`).
+`sword: false` : l'Ultra commence sans l'épée de satin (la Petite France, où il la gagne, et l'ancien prototype) ; sinon il l'a.
 
 | Dossier | Niveau |
 |---|---|
-| `petite-france/` | Niveau 1, Petite France (futur) : `layout.js` (données), `script.js` qui branche `salle1.js` … `salle5.js` |
-| `meinau-abords/` | Niveau 2, la Meinau en 2026, abords du stade (maquette grise) : `layout.js` (zones ouvertes, bords fermés, entrées A/B/C), `script.js` (stewards du parvis → portique A, borne du parking → issue C, grille B fermée, PNJ) |
-| `meinau/` | Niveau 3, la Meinau en 2026, intérieur du stade (maquette grise) : `arrivee.js` (entrée A/B/C de la sauvegarde, stewards, buvettes, verrous Arc-Drapeau), `local.js` (Arc-Drapeau, tuto de tir), `kop.js` (tifo, tribune ouest), `acces.js` (tifo + terminal → tunnel), `pelouse.js` (boss Egboehly) ; répliques dans `data/dialogues/meinau.fr.js` |
+| `petite-france/` | Niveau 1, Petite France (futur) : `layout.js` (données, + `layout-rive.js` pour la rive ouest), `script.js` qui branche `salle1.js` … `salle5.js` et `rive.js` (exploration facultative) |
+| `meinau-abords/` | Niveau 2, la Meinau en 2026, abords du stade (habillés en toon) : `layout.js` (zones ouvertes, Rhin tortu, bords fermés, entrées A/B/C), `layout-decor.js` (modèles `ma_*.glb`), `script.js` (stewards du parvis → portique A, borne du parking → issue C, grille B, parcelle saisie au bretzel, pont du parc au levier, PNJ) |
+| `meinau/` | Niveau 3, la Meinau en 2026, intérieur du stade (habillé en toon) : `layout.js` (anneau, tribunes, annexes), `layout-decor.js` (modèles `mi_*.glb`), `arrivee.js` (entrée A/B/C de la sauvegarde, stewards, buvettes, verrous Arc-Drapeau), `local.js` (Arc-Drapeau, tuto de tir), `kop.js` (tifo, tribune ouest), `annexes.js` (loges VIP, sous-sols et terminal, vomitoire du kop au levier), `acces.js` (tifo + terminal → tunnel), `pelouse.js` (boss Egboehly) ; répliques dans `data/dialogues/meinau.fr.js` |
 | `port-rhin/` | Niveau 3, le Port du Rhin en 2026 (maquette grise) : `quai.js` (agents, palissade), `moulin.js` (gaffe-grappin, bief, caisse), `conteneurs.js` (conteneur, grues au-dessus des péniches), `chantier.js` (boss le Promoteur) |
 | `marche2000/` | Niveau 4, le Marché 2000 la nuit en 2026 (maquette grise) : `infiltration.js` (« repéré ! » → retour au début de la salle), `arriere.js` (vigiles à lampe, néons à casser, fumigènes), `rayons.js` (chariots-robots, caméras-scanners, palettes), `reserve.js` (planque de SCN, 2 vagues), `toit.js` (enseigne « MARCHÉ 2000 » → Stork), `magasin.js` (boss le Gérant de nuit), `marchenoir.js` (passage optionnel derrière la porte violette) |
 | `kalt-abords/` | Niveau 6, le Kalt la nuit en 2026, les abords (maquette grise) : `layout.js` (rue, grille, cour, Kalt révélé, ruelle, arrière-cours), `script.js` (videurs, robots-cordons du portique → entrée « cour », palettes → soupirail → entrée « cave », toit fermé) |
@@ -19,6 +20,8 @@ et `types` (les classes que layout et script peuvent créer). Le niveau est choi
 **`layout.js` = DONNÉES uniquement** : `zones` (rect + `cam`), `floors`, `walls`, `blockers`, `doors`, `gates`, `waters`,
 `switches`, `plaques`, `objects: [{ type, ... }]`, `props` (`.glb`), `ads`, `neons`, `lights`, `opening` (cinématique),
 `warps` (points de passage de F2 en debug). Rectangles `[x0, x1, zHaut, zBas]` ; z négatif = vers le fond.
+Sols : `y` pour poser un sol sur un autre (allée sur l'herbe). Eaux : `tex`, `bank`, `walk` (voir `systems/Water.js`) ;
+des rectangles d'eau qui se touchent forment une seule rivière. Portes : `style`, `color`, `h` (voir `systems/Doors.js`).
 
 **`salleN.js`** : événements scénarisés, avec l'API de `Game` : `trigger(rect, fn)`, `spawn(type, x, z, groupe, {face})`,
 `onGroupCleared(groupe, fn)`, `say(lignes, suite)`, `setCheckpoint(x, z, face)`, `playCutscene(...)`, `win(texte)`,

@@ -68,7 +68,7 @@ export default {
   // le comptoir arrête l'Ultra mais pas les flèches, le bretzel ni les étiquettes renvoyées
   glass: [[-9, 9, -124.2, -124.8]],
   doors: [
-    { id: 'violette', rect: [10, 11, -17, -19], open: false },
+    { id: 'violette', rect: [10, 11, -17, -19], open: false, style: 'porte', color: '#7a3cff' },
     { id: 'escalier', rect: [-1.5, 1.5, -83.5, -84.5], open: false },
     { id: 'magasin', rect: [7.5, 10, -103.6, -104.6], open: false }
   ],

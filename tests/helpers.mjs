@@ -50,8 +50,9 @@ export async function launch(T, { query = 'debug=1', pad = null } = {}) {
 
 export function helpers(page) {
   const wait = ms => page.waitForTimeout(ms);
-  // deux images du jeu (sa boucle lit la manette au début de chaque image)
-  const frames = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  // deux images du jeu (sa boucle lit la manette au début de chaque image). Une touche qui recharge la page
+  // (nouvelle partie) détruit le contexte pendant l'attente : ce n'est pas une erreur
+  const frames = () => page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).catch(() => {});
   const h = {
     wait, frames,
     // état résumé du jeu

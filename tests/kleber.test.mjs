@@ -74,7 +74,7 @@ await tp(0, -58.8); await h.wait(300); await h.skipDialogs();
 T.check('le sapin : gardes', (await h.state()).room.includes('SAPIN') && await h.run(() => window.S3K.entities.filter(e => e.group === 'sapin' && e.alive).length === 3));
 await kill('sapin');
 await tp(0, -66.5); await h.wait(400);
-await h.key('KeyE'); await h.wait(300);
+await h.key('KeyE'); await h.until(() => window.__ev.includes('stork:dive') || window.__ev.includes('dylagne:drum'), 3000);
 T.check('premier {use} : un compagnon agit', await ev('stork:dive') + await ev('dylagne:drum') === 1);
 await h.wait(2500); await h.key('KeyE'); await h.wait(300);
 T.check('second {use} : l\'autre compagnon', await h.until(() => window.__ev.includes('stork:dive') && window.__ev.includes('dylagne:drum'), 3000));

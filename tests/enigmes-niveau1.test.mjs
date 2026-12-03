@@ -19,7 +19,7 @@ await borne(0); await h.wait(150); await press();
 T.check('bornes : une allumée', await G(() => window.S3K.entities.filter(e => e.group === 'bornes' && e.on).length) === 1);
 await h.wait(6800);
 T.check('bornes : trop lent → tout se rééteint', await G(() => window.S3K.entities.filter(e => e.group === 'bornes' && e.on).length) === 0);
-for (let i = 0; i < 3; i++) { await borne(i); await h.wait(150); await press(); }
+for (let i = 0; i < 3; i++) { await borne(i); await press(); } // h.key attend une image : le jeu a vu la téléportation
 T.check('bornes : les 3 à temps → herse ouverte', await G(() => window.S3K.world.gates.herse.open));
 await h.skipDialogs();
 

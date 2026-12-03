@@ -20,6 +20,13 @@ décision du 02/12/2026 ci-dessous).
 
 ---
 
+## 03/12/2026 — Navigateur sans carte graphique (validé par Maxime)
+| Sujet | Décision |
+|---|---|
+| Repli | Rendu logiciel détecté (pas de GPU : SwiftShader, llvmpipe…) → **petite image 214×120** (`TUNING.render.low`, `core/Renderer.js`), forcée par `?lowgfx=1`. Un PC ordinaire, même à puce graphique intégrée, garde 854×480 à 60 images/s. |
+
+---
+
 ## 21/11/2026 — Arc-Drapeau, flèches, compagnons, niveaux (tranché par Maxime)
 
 ### Arc-Drapeau (étape E)

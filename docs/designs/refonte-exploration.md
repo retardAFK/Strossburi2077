@@ -126,6 +126,8 @@ carrée, silos, bardage rouge, grues jaunes) ; murs du moulin en pierre (texture
 **Validé le 02/12/2026** : tous les designs faits jusque-là (style toon des 72 modèles, écharpe, rive ouest de la
 Petite France, décor des abords de la Meinau : planches `abords_{stade,quartier,objets,rive}`).
 Puis l'intérieur du stade (planches `interieur_bol`, `interieur_salles*`, captures en jeu), validé le même jour.
+**Validé le 03/12/2026** : le Port du Rhin (parcours autour du bassin, planches `port_{objets,engins,quais,chantier,fond}`,
+captures en jeu) : moulin en pierre beige, boucle vers le bassin, repères réels simplifiés et rapprochés, bâche « BlingCo LOFTS ».
 - Le plan ci-dessus, niveau par niveau (captures avant / après à chaque niveau).
 - Les faits historiques ajoutés (pont du Faisan, barrage Vauban, stade) avant affichage.
 - Les nouveaux designs de personnages (docker, marinière, anciens du kop, buvetiers, public…).

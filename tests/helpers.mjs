@@ -87,6 +87,27 @@ export function helpers(page) {
       for (let i = 0; i < 40; i++) { if (await cur() === id) return true; await h.warp(); }
       throw new Error(`warpTo : point de passage « ${id} » introuvable`);
     },
+    // chemin à pied de a { x, z } à b, d'après les collisions du jeu (murs, eau, portes fermées, obstacles) :
+    // parcours d'une grille de 0,5 m avec le rayon du joueur, dans le cadre des sols du niveau
+    reachable: (a, b) => page.evaluate(([a, b]) => {
+      const g = window.S3K, C = g.collision, R = g.player.r * 0.9, S = 0.5, fl = g.level.layout.floors.map(f => f.rect);
+      const X0 = Math.min(...fl.map(r => Math.min(r[0], r[1]))) - 1, X1 = Math.max(...fl.map(r => Math.max(r[0], r[1]))) + 1;
+      const Z0 = Math.min(...fl.map(r => Math.min(r[2], r[3]))) - 1, Z1 = Math.max(...fl.map(r => Math.max(r[2], r[3]))) + 1;
+      const nx = Math.ceil((X1 - X0) / S), nz = Math.ceil((Z1 - Z0) / S), seen = new Uint8Array(nx * nz);
+      const free = (x, z) => !C.boxes.some(w => w.on && x > w.x0 - R && x < w.x1 + R && z > w.z0 - R && z < w.z1 + R)
+        && !C.circles.some(c => c.on && Math.hypot(x - c.x, z - c.z) < c.r + R);
+      const cell = p => [Math.round((p.x - X0) / S), Math.round((p.z - Z0) / S)], [bi, bj] = cell(b);
+      const q = [cell(a)];
+      while (q.length) {
+        const [i, j] = q.pop();
+        if (i < 0 || j < 0 || i >= nx || j >= nz || seen[i + j * nx]) continue;
+        seen[i + j * nx] = 1;
+        if (Math.abs(i - bi) <= 1 && Math.abs(j - bj) <= 1) return true;
+        if (!free(X0 + i * S, Z0 + j * S)) continue;
+        q.push([i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]);
+      }
+      return false;
+    }, [a, b]),
     // attend une condition évaluée dans la page (fonction sans argument), jusqu'à ms
     until: (fn, ms = 20000) => page.waitForFunction(fn, null, { timeout: ms, polling: 100 }).then(() => true, () => false),
     // l'Ultra ne perd plus de vie (les tests de boss ne testent pas la survie)

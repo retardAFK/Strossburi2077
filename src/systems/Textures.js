@@ -171,6 +171,28 @@ export const TEX = {
   faience: (rx, ry) => canvasTex(16, 16, g => {
     g.fillStyle = '#e2e9f0'; g.fillRect(0, 0, 16, 16);
     g.fillStyle = '#c0c9d4'; for (let i = 0; i < 16; i += 2) { g.fillRect(0, i, 16, 1); g.fillRect(i, 0, 1, 16); }
+  }, rx, ry, true),
+  // Port du Rhin 2026, de jour : béton clair des quais (dalles de 2 m, joints, taches d'huile), plancher du moulin
+  // (lames de chêne), brique des entrepôts (rangs de 25 cm, joints clairs)
+  quai: (rx, ry) => canvasTex(32, 32, g => {
+    g.fillStyle = '#c9c3b6'; g.fillRect(0, 0, 32, 32);
+    for (let i = 0; i < 40; i++) { g.fillStyle = Math.random() < 0.5 ? '#bfb9ac' : '#d2ccbf'; g.fillRect(Math.random() * 32 | 0, Math.random() * 32 | 0, 2, 2); }
+    g.fillStyle = '#b1ab9e'; g.fillRect(0, 15, 32, 1); g.fillRect(15, 0, 1, 32); g.fillRect(0, 31, 32, 1); g.fillRect(31, 0, 1, 32);
+  }, rx, ry, true),
+  plancher: (rx, ry) => canvasTex(32, 32, g => {
+    for (let y = 0; y < 32; y += 4) { g.fillStyle = ['#b7864e', '#a97a45', '#c08f57'][y / 4 % 3]; g.fillRect(0, y, 32, 4); }
+    g.fillStyle = '#7e5630'; for (let y = 0; y < 32; y += 4) { g.fillRect(0, y, 32, 1); g.fillRect((y * 7) % 32, y, 1, 4); }
+  }, rx, ry, true),
+  brique: (rx, ry) => canvasTex(32, 32, g => {
+    g.fillStyle = '#e0d2bf'; g.fillRect(0, 0, 32, 32);
+    for (let y = 0; y < 32; y += 4) for (let x = (y / 4) % 2 * 4; x < 36; x += 8) {
+      g.fillStyle = ['#b5573e', '#a84d36', '#c06247'][(x + y) % 3]; g.fillRect(x - 4, y, 7, 3);
+    }
+  }, rx, ry, true),
+  pierre: (rx, ry) => canvasTex(32, 32, g => {   // pierre de taille beige (moulin du Port du Rhin), assises de 1 m
+    g.fillStyle = '#ccb088'; g.fillRect(0, 0, 32, 32);
+    for (let i = 0; i < 40; i++) { g.fillStyle = Math.random() < 0.5 ? '#c0a47c' : '#d8bf98'; g.fillRect(Math.random() * 32 | 0, Math.random() * 32 | 0, 2, 2); }
+    g.fillStyle = '#a08660'; for (let y = 0; y < 32; y += 8) { g.fillRect(0, y, 32, 1); g.fillRect((y / 8) % 2 * 16 + 4, y, 1, 8); }
   }, rx, ry, true)
 };
 

@@ -371,13 +371,14 @@ export const TEXTS = {
   portRhin: {
     subtitle: 'NIVEAU 4 : LE PORT DU RHIN, 2026',
     rooms: { quai: 'LE QUAI · PALISSADE « BLINGCO LOFTS »', moulin: 'LE VIEUX MOULIN', conteneurs: 'CONTENEURS ET PÉNICHES',
-      chantier: 'LE QUAI DU CHANTIER' },
+      chantier: 'LE QUAI DU CHANTIER', bassin: 'LE BASSIN', quaiEst: 'LE QUAI EST · LA PÉNICHE DES MARINIERS',
+      dedale: 'LE DÉDALE DE CONTENEURS' },
     ads: [['BLINGCO LOFTS', 'VUE SUR RHIN · DÈS 9 999 BC / M²'], ['BIENTÔT ICI', 'VOTRE LOFT DE CARACTÈRE'],
       ['ANCIEN MOULIN', 'BIENTÔT ROOFTOP PREMIUM'], ['PÉNICHE-LOFT', 'LE CHARME DU PORT, SANS LE PORT']],
     boss: 'LE PROMOTEUR · BLINGCO IMMOBILIER',
     antiEcharpe: 'ANTI-ÉCHARPE !',
     palissade: ['PALISSADE TOMBÉE', 'LE MOULIN EST OUVERT'], gaffeGot: ['GAFFE-GRAPPIN', '{throw} : lancer le grappin'],
-    gateOpen: ['QUAI LIBÉRÉ', 'LE CHANTIER EST OUVERT'],
+    gateOpen: ['QUAI LIBÉRÉ', 'LE CHANTIER EST OUVERT'], passerelle: ['PASSERELLE BAISSÉE', 'RACCOURCI VERS LE BASSIN'],
     opening: [`Strasbourg, 2026. Le Port du Rhin.`, "Les quais, les péniches, le vieux moulin. BlingCo y voit des « lofts de caractère ».",
       "Les dockers et les mariniers tiennent bon. Pour l'instant."],
     end: ['PORT DU RHIN LIBÉRÉ', 'Les dockers et les mariniers rejoignent la résistance. Suite : le Marché 2000.']

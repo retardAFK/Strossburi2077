@@ -114,13 +114,32 @@ import pnj_celui_du_stade from '../../assets/models/pnj_celui_du_stade.glb';
 import arc_drapeau from '../../assets/models/arc_drapeau.glb';
 import steward_robot from '../../assets/models/steward_robot.glb';
 import egboehly from '../../assets/models/egboehly.glb';
-import decor_port_rhin from '../../assets/models/decor_port_rhin.glb';
 import agent_immo from '../../assets/models/agent_immo.glb';
 import pancarte_vendu from '../../assets/models/pancarte_vendu.glb';
 import promoteur from '../../assets/models/promoteur.glb';
 import prefab_boite from '../../assets/models/prefab_boite.glb';
 import prefab_bureau from '../../assets/models/prefab_bureau.glb';
 import prefab_loft from '../../assets/models/prefab_loft.glb';
+import prh_moulin from '../../assets/models/prh_moulin.glb';
+import prh_entrepots from '../../assets/models/prh_entrepots.glb';
+import prh_quai_ouest from '../../assets/models/prh_quai_ouest.glb';
+import prh_portique from '../../assets/models/prh_portique.glb';
+import prh_chantier from '../../assets/models/prh_chantier.glb';
+import prh_rhin from '../../assets/models/prh_rhin.glb';
+import prh_deux_rives from '../../assets/models/prh_deux_rives.glb';
+import prh_peniche from '../../assets/models/prh_peniche.glb';
+import prh_peniche_m from '../../assets/models/prh_peniche_m.glb';
+import prh_grue_a from '../../assets/models/prh_grue_a.glb';
+import prh_grue_b from '../../assets/models/prh_grue_b.glb';
+import prh_passerelle from '../../assets/models/prh_passerelle.glb';
+import prh_pieu from '../../assets/models/prh_pieu.glb';
+import prh_bitte from '../../assets/models/prh_bitte.glb';
+import prh_conteneur_b from '../../assets/models/prh_conteneur_b.glb';
+import prh_conteneur_r from '../../assets/models/prh_conteneur_r.glb';
+import prh_conteneur_v from '../../assets/models/prh_conteneur_v.glb';
+import prh_conteneur_j from '../../assets/models/prh_conteneur_j.glb';
+import prh_pile_vendu from '../../assets/models/prh_pile_vendu.glb';
+import prh_caisse from '../../assets/models/prh_caisse.glb';
 import gaffe_grappin from '../../assets/models/gaffe_grappin.glb';
 import epee_satin from '../../assets/models/epee_satin.glb';
 import vigile_nuit from '../../assets/models/vigile_nuit.glb';
@@ -204,8 +223,11 @@ export const LEVELS = {
   'port-rhin': {
     layout: prhLayout, script: prhScript, texts: TEXTS.portRhin, subtitle: TEXTS.portRhin.subtitle,
     models: { ultra, epee_satin, agent_immo, pancarte_vendu, promoteur, prefab_boite, prefab_bureau, prefab_loft, gaffe_grappin,
-      arc_drapeau, bretzel_boomerang, pf_herse_laser, decor_port_rhin },
-    types: { agent: AgentImmo, promoteur: Promoteur, anneau: Anneau, tractable: Tractable, pancarte: Pancarte, figurant: Figurant }
+      arc_drapeau, bretzel_boomerang, pf_herse_laser, pf_levier, echarpe, ma_lampadaire,
+      prh_moulin, prh_entrepots, prh_quai_ouest, prh_portique, prh_chantier, prh_rhin, prh_deux_rives, prh_peniche, prh_peniche_m, prh_grue_a,
+      prh_grue_b, prh_passerelle, prh_pieu, prh_bitte, prh_conteneur_b, prh_conteneur_r, prh_conteneur_v, prh_conteneur_j, prh_pile_vendu, prh_caisse },
+    types: { agent: AgentImmo, promoteur: Promoteur, anneau: Anneau, tractable: Tractable, pancarte: Pancarte, figurant: Figurant,
+      echarpe: EcharpeMarqueur, lever: Lever }
   },
   marche2000: {
     layout: m2kLayout, script: m2kScript, texts: TEXTS.marche2000, subtitle: TEXTS.marche2000.subtitle,

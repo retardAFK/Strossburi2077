@@ -16,6 +16,14 @@ Jetons de touches : `{use}`, `{attack}`… (remplacés en jeu par la touche de l
 | prh.moulin.4 | TUTO | Une caisse bouche la sortie : accroche-la au grappin pour la tirer vers toi. | ok | auto — à relire par Maxime |
 | prh.conteneurs.1 | UN DOCKER | Les conteneurs, c'est notre métier. Celui-là bouche le passage : tire-le, il viendra. | ok | auto — à relire par Maxime |
 | prh.peniches.1 | UNE MARINIÈRE | Pour traverser le canal, accroche-toi aux grues, de péniche en péniche. Ils voulaient en faire des « péniches-lofts ». | ok | auto — à relire par Maxime |
+| prh.bassin.1 | L'ULTRA | Le bassin. D'ici, ça part dans tous les sens : les conteneurs, le quai est... et cette péniche au milieu, avec du linge qui sèche. | draft |  |
+| prh.quaiest.1 | L'ULTRA | Des pancartes VENDU empilées contre l'entrepôt. Ils ont tout vendu, même le recoin derrière. | draft |  |
+| prh.recoin | L'ULTRA | Derrière la pile, un recoin. Le quai gardait encore un secret. | draft |  |
+| prh.peniche.1 | UN MARINIER | Monté au mât avec la gaffe de la marinière ? Alors t'es des nôtres. Ici, c'est notre maison, pas un « loft flottant ». | draft |  |
+| prh.peniche.2 | UN MARINIER | Pour repartir, accroche un bollard : celui du quai d'où tu viens, ou celui d'en face. Le port, on le traverse comme ça. | draft |  |
+| prh.dedale.1 | UN DOCKER | Le dédale du quai est. Un conteneur mal rangé bouche le couloir : tire-le, et tu sors en face du chantier. | draft |  |
+| prh.passerelle.ferme | L'ULTRA | La passerelle est levée. Le levier doit être de l'autre côté du canal. | draft |  |
+| prh.passerelle.ouverte | UN DOCKER | La passerelle est baissée ! Le bassin n'est plus qu'à deux pas, pour revenir comme pour repartir. | draft |  |
 | prh.quai2.1 | AGENT IMMO | Monsieur ! Vous traversez une zone de valorisation. Signez ici, ici, et là. | ok | auto — à relire par Maxime |
 | prh.boss.1 | LE PROMOTEUR | Ah, un client ! J'ai exactement ce qu'il vous faut : 9 mètres carrés, vue sur un autre loft, 2 000 BC par mois. Coup de cœur ! | ok | auto — à relire par Maxime |
 | prh.boss.2 | UN DOCKER | Il largue ses préfabriqués sur nos quais ! Accroche-les au grappin et renvoie-les-lui. Après, tape tant qu'il est sonné ! | ok | auto — à relire par Maxime |

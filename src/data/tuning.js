@@ -173,6 +173,7 @@ export const TUNING = {
     hand: { pos: [0.42, 1.1, 0.37] }, scale: 1 }, // hand : poignée dans la main de l'Ultra toon (garde)
   // objets qu'on tire au grappin (conteneurs, caisses) : pas par traction (m), vitesse de glissement
   pull: { step: 4, speed: 7 },
+  passerelle: { speed: 0.8 }, // passerelle levante du Port du Rhin : part de la descente faite par seconde
   // agent immobilier-clone : pancartes VENDU plantées (toutes les n s, max par agent), pancarte sur l'Ultra (s)
   agentImmo: { plantEvery: 6, plantMax: 2, onPlayer: 6 },
   // le Promoteur : PV, marche, largage de préfabriqués (télégraphe au sol, chute, durée au sol), renvoi au grappin

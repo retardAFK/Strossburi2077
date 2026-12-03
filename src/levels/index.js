@@ -114,7 +114,6 @@ import pnj_celui_du_stade from '../../assets/models/pnj_celui_du_stade.glb';
 import arc_drapeau from '../../assets/models/arc_drapeau.glb';
 import steward_robot from '../../assets/models/steward_robot.glb';
 import egboehly from '../../assets/models/egboehly.glb';
-import decor_port_rhin from '../../assets/models/decor_port_rhin.glb';
 import agent_immo from '../../assets/models/agent_immo.glb';
 import pancarte_vendu from '../../assets/models/pancarte_vendu.glb';
 import promoteur from '../../assets/models/promoteur.glb';
@@ -204,8 +203,9 @@ export const LEVELS = {
   'port-rhin': {
     layout: prhLayout, script: prhScript, texts: TEXTS.portRhin, subtitle: TEXTS.portRhin.subtitle,
     models: { ultra, epee_satin, agent_immo, pancarte_vendu, promoteur, prefab_boite, prefab_bureau, prefab_loft, gaffe_grappin,
-      arc_drapeau, bretzel_boomerang, pf_herse_laser, decor_port_rhin },
-    types: { agent: AgentImmo, promoteur: Promoteur, anneau: Anneau, tractable: Tractable, pancarte: Pancarte, figurant: Figurant }
+      arc_drapeau, bretzel_boomerang, pf_herse_laser, pf_levier, echarpe },
+    types: { agent: AgentImmo, promoteur: Promoteur, anneau: Anneau, tractable: Tractable, pancarte: Pancarte, figurant: Figurant,
+      echarpe: EcharpeMarqueur, lever: Lever }
   },
   marche2000: {
     layout: m2kLayout, script: m2kScript, texts: TEXTS.marche2000, subtitle: TEXTS.marche2000.subtitle,

@@ -84,6 +84,7 @@ export class Game {
   add(e) { this.entities.push(e); return e; }
   spawn(type, x, z, group, extra = {}) {
     const e = this.add(new this.types[type](this, { x, z, face: extra.face ?? Math.PI / 2, group, ...extra }));
+    e.sync?.(); // modèle posé tout de suite (sinon il attend à l'origine la 1re image de jeu : ouverture, dialogues)
     if (group) this.groups[group] = (this.groups[group] || 0) + 1;
     this.particles.burst(x, 1, z, 10, 0xff2e88, 4);
     return e;

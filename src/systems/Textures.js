@@ -188,6 +188,11 @@ export const TEX = {
     for (let y = 0; y < 32; y += 4) for (let x = (y / 4) % 2 * 4; x < 36; x += 8) {
       g.fillStyle = ['#b5573e', '#a84d36', '#c06247'][(x + y) % 3]; g.fillRect(x - 4, y, 7, 3);
     }
+  }, rx, ry, true),
+  pierre: (rx, ry) => canvasTex(32, 32, g => {   // pierre de taille beige (moulin du Port du Rhin), assises de 1 m
+    g.fillStyle = '#ccb088'; g.fillRect(0, 0, 32, 32);
+    for (let i = 0; i < 40; i++) { g.fillStyle = Math.random() < 0.5 ? '#c0a47c' : '#d8bf98'; g.fillRect(Math.random() * 32 | 0, Math.random() * 32 | 0, 2, 2); }
+    g.fillStyle = '#a08660'; for (let y = 0; y < 32; y += 8) { g.fillRect(0, y, 32, 1); g.fillRect((y / 8) % 2 * 16 + 4, y, 1, 8); }
   }, rx, ry, true)
 };
 

@@ -17,7 +17,7 @@ export default {
   playerStart: { x: 0, z: 5, face: PI / 2 },
   opening: {
     shots: [
-      { from: [2, 7, 12], to: [3, 6, -2], look: [10, 1, -12], lookTo: [12, 1, -16], dur: 6 },
+      { from: [6, 5, 6], to: [4, 6, -2], look: [74, 8, 44], lookTo: [12, 1, -16], dur: 6 }, // passerelle des Deux Rives → bassin
       { from: [0, 3, 4], to: [-1, 2.6, -12], look: [0, 2, -26], lookTo: [0, 2, -26], dur: 6 },
       { from: [24, 16, -50], to: [16, 13, -66], look: [0, 0, -78], lookTo: [0, 0, -110], dur: 6 }
     ],
@@ -27,10 +27,10 @@ export default {
     { id: 'quai', rect: [-6, 4, 8, -26] },
     { id: 'moulin', rect: [-6, 4, -26, -54] },
     { id: 'quaiEst', rect: [4, 30, 8, -54] },
-    { id: 'conteneurs', rect: [-12, 8.5, -60.5, -64], cam: [-12, 12, -60.5, -94] }, // derrière la barrière : quai des péniches
+    { id: 'conteneurs', rect: [-12, 8.5, -60.5, -64], cam: [-12, 12, -54.5, -94] }, // derrière la barrière : quai des péniches
     { id: 'bassin', rect: [-12, 26, -54, -64] },
-    { id: 'dedale', rect: [12, 27, -64, -94] },
-    { id: 'conteneurs', rect: [-12, 12, -64, -94] },
+    { id: 'dedale', rect: [12, 27, -64, -94], cam: [12, 27, -54.5, -94] },
+    { id: 'conteneurs', rect: [-12, 12, -64, -94], cam: [-12, 12, -54.5, -94] },
     { id: 'chantier', rect: [-14, 14, -94, -122], boss: true }
   ],
   floors: [
@@ -41,8 +41,8 @@ export default {
     { rect: [-12, 13, -84, -94], tex: 'quai', sky: true }, { rect: [-14, 14, -94, -122], tex: 'quai', sky: true }
   ],
   walls: [
-    [-7, -6, 8, -26, 'brique'], [-7, -6, -26, -50, 'gres'], [4, 5, -26, -50, 'gres'],
-    [-7, -2, -50, -51, 'gres'], [0, 5, -50, -51, 'gres'], [-3, -2, -51, -54, 'gres'], [0, 5, -51, -54, 'gres'],
+    [-7, -6, 8, -26, 'brique'], [-7, -6, -26, -50, 'pierre'], [4, 5, -26, -50, 'pierre'],
+    [-7, -2, -50, -51, 'pierre'], [0, 5, -50, -51, 'pierre'], [-3, -2, -51, -54, 'pierre'], [0, 5, -51, -54, 'pierre'],
     [-13, -2, -53, -54, 'brique'], [-13, -12, -54, -94, 'brique'],
     [12, 13, -64, -86, 'quai'], [12, 13, -93, -94, 'quai'],
     [-13, -3, -94, -95, 'quai'], [3, 27, -94, -95, 'quai'], [-15, -14, -95, -122, 'quai'], [14, 15, -95, -122, 'quai']
@@ -50,7 +50,8 @@ export default {
   // bords du niveau (le décor fait le mur) : sud, entrepôts du quai est (recoin de la pile VENDU), dédale de conteneurs
   blockers: [
     [-8, 27, 8, 9], [26, 27, 8, -29.6], [26, 29, -29.6, -30], [29, 30, -29.6, -34.4], [26, 29, -34, -34.4], [26, 27, -34.4, -94],
-    [-15, 15, -122, -123], [8.5, 9, -61.2, -64], // clôture : l'arrivée de la passerelle ne mène pas aux péniches
+    [-15, 15, -122, -123], [0, 5.4, -54, -54.5], // tour de l'horloge du moulin (elle déborde sur le bassin)
+    [8.5, 9, -61.2, -64], // clôture : l'arrivée de la passerelle ne mène pas aux péniches
     [17, 21, -67, -76.8], [17, 21, -79.2, -86], [21, 26, -82, -86] // piles de conteneurs du dédale
   ],
   // bassin (la péniche des mariniers au milieu), bief du moulin, canal des péniches : de l'eau (le crochet passe
@@ -96,12 +97,12 @@ export default {
     { type: 'tractable', id: 'pileVendu', model: 'prh_pile_vendu', label: 'PILE VENDU', x: 27.5, z: -32, w: 3, d: 3.2, h: 2.4, axis: 'x', min: 23.5, max: 27.5, color: 0xd8d0c0 },
     { type: 'echarpe', id: 'prh-recoin', x: 28, z: -32, label: 'ÉCHARPE (SECRÈTE)' },
     // conteneur qui bouche la barrière, anneaux des grues au-dessus des péniches, bollard du quai d'en face
-    { type: 'tractable', id: 'conteneur', model: 'prh_conteneur', label: 'CONTENEUR', x: -6, z: -60, w: 4, d: 2.4, h: 2.6, axis: 'z', min: -60, max: -56, color: 0x2a6aa0 },
+    { type: 'tractable', id: 'conteneur', model: 'prh_conteneur_b', label: 'CONTENEUR', x: -6, z: -60, w: 4, d: 2.4, h: 2.6, axis: 'z', min: -60, max: -56, color: 0x2a6aa0 },
     { type: 'anneau', id: 'grue1', x: -6, z: -70.5, y: 3.4, post: false, land: { x: -6, z: -69 } },
     { type: 'anneau', id: 'grue2', x: 0, z: -78.5, y: 3.4, post: false, land: { x: 0, z: -77.5 } },
     { type: 'anneau', id: 'bollard', x: 0, z: -86.6, y: 1.8, land: { x: 0, z: -85.4 } },
     // dédale : un conteneur à tirer libère le couloir ouest ; une écharpe au fond du couloir est
-    { type: 'tractable', id: 'conteneurDedale', model: 'prh_conteneur', label: 'CONTENEUR', x: 15, z: -78, w: 4, d: 2.4, h: 2.6, axis: 'x', min: 15, max: 19, color: 0xc0462e },
+    { type: 'tractable', id: 'conteneurDedale', model: 'prh_conteneur_r', label: 'CONTENEUR', x: 15, z: -78, w: 4, d: 2.4, h: 2.6, axis: 'x', min: 15, max: 19, color: 0xc0462e },
     { type: 'echarpe', id: 'prh-dedale', x: 23.5, z: -80.6, label: 'ÉCHARPE (PRINCIPALE)' },
     // levier de la passerelle, côté quai d'en face
     { type: 'lever', id: 'passerelle', model: 'pf_levier', x: 7.6, z: -86.6, rotY: PI, prompt: 'lever' }
@@ -117,8 +118,8 @@ export default {
   ],
   warps: [
     { id: 'quai', x: 0, z: 5, face: PI / 2 }, { id: 'moulin', x: -1, z: -28, face: PI / 2 },
-    { id: 'bassin', x: -1, z: -55.5, face: PI / 2 }, { id: 'quaiEst', x: 20, z: -48, face: -PI / 2 },
-    { id: 'peniches', x: -6, z: -63, face: PI / 2 }, { id: 'dedale', x: 19, z: -65, face: PI / 2 },
+    { id: 'bassin', x: -1, z: -56, face: 0 }, { id: 'quaiEst', x: 20, z: -48, face: -PI / 2 },
+    { id: 'peniches', x: -6, z: -63, face: PI / 2 }, { id: 'dedale', x: 23.5, z: -65, face: PI / 2 },
     { id: 'chantier', x: 0, z: -97, face: PI / 2 }
   ]
 };

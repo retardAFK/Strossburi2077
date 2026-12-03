@@ -97,6 +97,14 @@ Reste : anciens du kop, le kop, buvetiers en placeholders (planches de personnag
 - **Boucle** : passerelle du quai d'en face vers le quai de départ.
 - Habillage : moulin, grues visibles, péniches ; repères en fond (passerelle des Deux Rives, rive de Kehl).
 
+**Fait (03/12/2026)** : `bassin.js` + `layout.js` refait (test `port-rhin`). Le bassin devient le carrefour à la sortie du moulin :
+quai est (péniche des mariniers au milieu du bassin : on y monte au grappin par le mât, on en repart par les bollards des deux
+quais ; soin, écharpe), pile de pancartes VENDU à tirer au grappin devant un recoin des entrepôts (écharpe), dédale de conteneurs
+(un conteneur à tirer : 2ᵉ route vers le quai d'en face, écharpe), passerelle levante au-dessus du canal, baissée au levier côté
+quai d'en face : retour au bassin (la boucle ramène au carrefour, pas au quai de départ). Décor toon : `tools/blender/port_*.py`
+(planches `port_objets`, `port_engins`, `port_quais`, `port_chantier`, `port_fond`), d'après le décor validé du moulin (pierre beige, tour
+carrée, silos, bardage rouge, grues jaunes) ; murs du moulin en pierre (texture `pierre`). Plan : `node tools/plan.mjs port-rhin`.
+
 ### 5. Marché 2000
 - **Ouverture dans les rues** autour du bloc (ce que `decor_marche2000` modélise déjà) ; le magasin vu de la rue.
 - **Rayons en quadrillage** ; une caméra coupée au court-circuit ouvre une chambre froide (écharpe).

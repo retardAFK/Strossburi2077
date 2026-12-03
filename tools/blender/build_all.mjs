@@ -20,6 +20,13 @@ const DECORS = {
   abords_objets: ['voiture_rouge:ma_voiture_r', 'voiture_bleue:ma_voiture_b', 'voiture_blanche:ma_voiture_w',
     'voiture_jaune:ma_voiture_j', 'arbre:ma_arbre', 'peuplier:ma_peuplier', 'banc:ma_banc', 'lampadaire:ma_lampadaire'],
   abords_rive: ['jardins:ma_jardins', 'chantier:ma_chantier', 'centre:ma_centre', 'passerelle:ma_passerelle'],
+  port_objets: ['conteneur_bleu:prh_conteneur_b', 'conteneur_rouge:prh_conteneur_r', 'conteneur_vert:prh_conteneur_v',
+    'conteneur_jaune:prh_conteneur_j', 'pile_vendu:prh_pile_vendu', 'caisse:prh_caisse', 'passerelle:prh_passerelle',
+    'bitte:prh_bitte', 'pieu:prh_pieu'],
+  port_engins: ['peniche:prh_peniche', 'peniche_m:prh_peniche_m', 'grue_courte:prh_grue_a', 'grue_longue:prh_grue_b'],
+  port_quais: ['moulin:prh_moulin', 'entrepots:prh_entrepots', 'quai_ouest:prh_quai_ouest'],
+  port_chantier: ['portique:prh_portique', 'chantier:prh_chantier'],
+  port_fond: ['rhin:prh_rhin', 'deux_rives:prh_deux_rives'],
   interieur_bol: ['bol:mi_bol'],
   interieur_salles: ['coursive:mi_coursive', 'local:mi_local', 'loges:mi_loges', 'vestiaires:mi_vestiaires', 'soussols:mi_soussols']
 };

@@ -181,9 +181,12 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   (`props/EcharpeMarqueur.js`). Anciens décors `decor_meinau_*` (Blender) non utilisés.
   Personnages sans design (anciens du kop, pigeon, kop) : placeholders gris étiquetés (`systems/Placeholder.js`).
   Répliques auto-validées à relire : `docs/dialogues/AUTO.md`.
-- **Niveau 3 jouable (maquette grise)** : `levels/port-rhin` (`?level=port-rhin`) : quai et palissade (agents immobiliers-clones),
+- **Niveau 4 jouable, habillé en toon (03/12)** : `levels/port-rhin` (`?level=port-rhin`) : quai et palissade (agents immobiliers-clones),
   vieux moulin (**gaffe-grappin** `items/GaffeGrappin.js` : anneaux → l'Ultra est tiré, objets `pull()` → tirés, sbires étourdis),
-  conteneurs et péniches (grues), boss le Promoteur (`bosses/Promoteur.js` + `props/Prefab.js`).
+  le bassin en carrefour (`bassin.js` : péniche des mariniers au grappin, pile VENDU devant un recoin, dédale de conteneurs = 2ᵉ route
+  vers le quai d'en face, passerelle levante au levier = boucle), conteneurs et péniches (grues), boss le Promoteur
+  (`bosses/Promoteur.js` + `props/Prefab.js`). Décor `tools/blender/port_{objets,engins,quais,chantier,fond}.py` → `prh_*.glb`, posé par
+  `layout-decor.js` (moulin, silos, entrepôts, portique, chantier BlingCo LOFTS ; en fond le Rhin, Kehl, la passerelle des Deux Rives).
 - **Niveau 4 jouable (maquette grise)** : `levels/marche2000` (`?level=marche2000`), la nuit : l'arrière et les rayons en infiltration
   (`systems/Stealth.js` : faisceaux des `Guetteur` vigiles / chariots, caméras-scanners, néons, palettes, fumigènes ; « repéré ! » → retour au
   début de la salle), passage optionnel du marché noir (porte violette → rayons), la réserve (vagues), le toit (enseigne « MARCHÉ 2000 » → Stork, `props/StorkAllie.js`, version événement en attendant

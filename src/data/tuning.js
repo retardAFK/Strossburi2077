@@ -4,7 +4,9 @@ export const TUNING = {
   // vibrations : activées par défaut, déclenchées quand la secousse caméra dépasse rumbleFrom
   pad: { deadzone: 0.18, curve: 1.6, rumble: true, rumbleFrom: 0.25, rumbleMs: 160 },
   // batch : décor statique fusionné par matière, par cases de `batch` mètres (core/StaticBatch.js ; 0 = coupé)
-  render: { width: 854, height: 480, fov: 55, fogNear: 14, fogFar: 40, batch: 16 },
+  // low : résolution quand le navigateur n'a pas de carte graphique (rendu logiciel : ~3 images/s en 854x480 sur la
+  // Petite France) ou avec ?lowgfx=1 ; un PC ordinaire, même à puce graphique intégrée, tient 60 images/s en 854x480
+  render: { width: 854, height: 480, fov: 55, fogNear: 14, fogFar: 40, batch: 16, low: { width: 214, height: 120 } },
   // boucle à 60 Hz : temps de jeu rattrapé au plus maxFrame s par image (au-delà, le jeu ralentit au lieu de sauter) ;
   // ?catchup=1 (tests) : jusqu'à catchup s, pour que le temps de jeu suive le temps réel sur une machine sans GPU (CI)
   loop: { maxFrame: 0.1, catchup: 0.5 },

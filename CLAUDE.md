@@ -222,6 +222,7 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   visée, munitions, tactile), `epee-satin` (combo, charge, tourbillon, épée dans le dos, transformation au niveau 1). Outils communs : `tests/helpers.mjs`. Sans Chrome installé (conteneur) :
   `CHROME_PATH=<binaire Chromium> npm test`. Les tests ouvrent le jeu avec `?catchup=1` (le temps de jeu suit le temps réel
   même à quelques images/s, `TUNING.loop`) ; reproduire la CI sans carte graphique : `S3K_NOGPU=1 node tests/<nom>.test.mjs`.
+  Sans carte graphique (rendu logiciel), le jeu passe seul en petite image (`TUNING.render.low`, forcée par `?lowgfx=1`).
   Toute PR garde `npm test` vert ; une PR qui touche `entities/bosses/` met à jour le test du boss.
 - Aléatoire : la logique de jeu (IA, attaques, objets lâchés) tire dans `core/Random.js` (`rng()`), graine `?seed=<n>` ;
   les effets visuels gardent `Math.random()`.

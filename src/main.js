@@ -34,6 +34,8 @@ $('#title .controls').innerHTML = TEXTS.controls;
 $('#title .go').textContent = TEXTS.pressStart;
 $('#pause .hint').textContent = TEXTS.pauseHint;
 
+// ?lowgfx=1 : petite image comme sans carte graphique (core/Renderer.js la choisit seul dans ce cas)
+if (params.get('lowgfx') === '1') Object.assign(TUNING.render, TUNING.render.low);
 const game = new Game(dom, level.types);
 if (params.get('catchup') === '1') game.maxFrame = TUNING.loop.catchup; // tests : le temps de jeu suit le temps réel
 game.progress = new Progress(game, { id: levelId, campaign: CAMPAIGN, items: ITEMS, save: saved });

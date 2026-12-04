@@ -1,5 +1,6 @@
 # Niveaux 5 et 6 · Le Baggersee (Illkirch-Graffenstaden) · 2026
-Statut : **brouillon** (04/12/2026), écrit par Claude Code à partir du brief validé ; à valider par Maxime.
+Statut : **validé** (04/12/2026, par Maxime), écrit par Claude Code à partir du brief validé ; les questions ouvertes en fin de fiche
+restent à trancher (en attendant, les propositions de la fiche s'appliquent).
 Ce qui vient du brief ou d'une décision est marqué **(brief)** ou **(déc. N)** ; tout le reste est une proposition.
 Plan : `baggersee-plan.svg` (v0, validé ; sa mention « À valider : entrée par la plongée ? » est tranchée par la déc. 14) ·
 Brief : `brief-greybox-baggersee.md` · Décisions : `decisions-chapitre1.md` (11 à 14) · Sbires et boss du niveau 6 :
@@ -247,7 +248,7 @@ Aucun nouveau sbire n'est nécessaire.
 
 ---
 
-## Pour le code (PR à part, après validation de cette fiche)
+## Pour le code (PR à part)
 - **Niveau 6** : renommer `levels/marche2000` en `levels/baggersee`, sur le modèle `meinau-abords` / `meinau` et
   `kalt-abords` / `kalt` :
   - recaler le layout sur le bâtiment ci-dessus ;

@@ -86,7 +86,7 @@ rallier les foules. L'objet du niveau 2 (Meinau 2026) est l'**Arc-Drapeau**. Tab
 
 Partie 1 (2026) = niveaux 2 à 9 ; partie 2 (2067) = niveaux 10 à 14. Les autres lieux 2026 seront aussi découpés en abords
 + intérieur (décision du 23/11 ci-dessous). Le Baggersee remplace le Marché 2000 depuis le 23/11, placé avant le Kalt
-(`docs/designs/decisions-chapitre1.md`, décisions 11 à 14) ; fiche : `docs/designs/niveau-baggersee.md` (brouillon).
+(`docs/designs/decisions-chapitre1.md`, décisions 11 à 14) ; fiche : `docs/designs/niveau-baggersee.md` (validée le 04/12).
 Dans le code, le niveau 6 s'appelle encore `marche2000` (Porte de l'Hôpital) et le niveau 5 n'existe pas encore.
 
 ### Décisions du 23/11/2026 (brief `docs/designs/brief-greybox-meinau.md`, validé par Maxime dans Cowork)
@@ -124,7 +124,7 @@ et son test fumée reste en place.
   arènes et phases, durée du faux final, PDG de 2026 = PDG final ?, revanche ASR-67, Coq, 5 boss ensemble,
   les deux kops qui chantent.
 - Énigmes de la Meinau 2026 (tifo aux flèches-bannières : détail à écrire dans la fiche du niveau).
-- Baggersee (niveaux 5 et 6) : questions ouvertes en fin de `docs/designs/niveau-baggersee.md` (brouillon du 04/12).
+- Baggersee (niveaux 5 et 6) : questions ouvertes en fin de `docs/designs/niveau-baggersee.md` (fiche validée le 04/12).
 
 ---
 

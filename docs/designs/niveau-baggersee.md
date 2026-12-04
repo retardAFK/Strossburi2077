@@ -248,21 +248,22 @@ Aucun nouveau sbire n'est nécessaire.
 
 ---
 
-## Pour le code (PR à part)
-- **Niveau 6** : renommer `levels/marche2000` en `levels/baggersee`, sur le modèle `meinau-abords` / `meinau` et
-  `kalt-abords` / `kalt` :
-  - recaler le layout sur le bâtiment ci-dessus ;
-  - ajouter le hall, la maquette et les arrivées B et C ;
-  - mettre à jour le mot de l'enseigne ;
-  - renommer les tests `marche2000`, `boss-gerant` et l'instantané.
-- **Niveau 5** : créer `levels/baggersee-abords` :
+## Pour le code
+- **Niveau 6, fait le 05/12** (maquette grise) : `levels/marche2000` est devenu `levels/baggersee`, sur le modèle
+  `meinau-abords` / `meinau` et `kalt-abords` / `kalt` :
+  - layout recalé sur le bâtiment ci-dessus ;
+  - hall, maquette et arrivées B et C ajoutés ;
+  - enseigne « LAKE MALL », avec A, E et L éteintes ;
+  - bannière au piqué de Stork (`props/PerchoirStork.js`, générique) ;
+  - tests `baggersee` et `boss-gerant` (même instantané `gerant.json`) ;
+  - `CLAUDE.md`, `compagnons.md` et `niveau-marche2000.md` mis à jour.
+- **Niveau 5, reste à faire** : créer `levels/baggersee-abords` :
   - nouveau système `systems/Swim.js` (nage, endurance, plongée, drapeau `swim` sur les eaux) et `TUNING.nage` ;
   - quatre sbires en placeholders (`systems/Placeholder.js`) ;
   - test du parcours avec F2.
-- `CAMPAIGN_ORDER` devient `… 'port-rhin', 'baggersee-abords', 'baggersee', 'kalt-abords', …`.
+- `CAMPAIGN_ORDER` contient déjà `… 'port-rhin', 'baggersee-abords', 'baggersee', 'kalt-abords', …` : le niveau 5 sera joué
+  dès qu'il sera inscrit dans `LEVELS`.
 - Textes dans `texts.fr.js`, répliques en brouillon dans `src/data/dialogues/baggersee*.fr.js`.
-- À mettre à jour au même moment : `CLAUDE.md` §7, `compagnons.md` (« Stork au Marché 2000 »), `niveau-marche2000.md`
-  (marqué « remplacé »).
 
 ## Questions ouvertes
 1. **Faits à vérifier et à sourcer**, avant d'écrire un texte en jeu :

@@ -1,4 +1,4 @@
-// Boss du niveau 4 : le Gérant de nuit BlingCo (fiche docs/designs/marche2000.md, robot inventé) derrière sa caisse.
+// Boss du niveau 6 (le Baggersee, centre commercial) : le Gérant de nuit BlingCo (fiche docs/designs/marche2000.md) à sa caisse.
 // Il glisse le long de son comptoir, mitraille d'étiquettes « x10 » (étiqueteuse), balaie la boutique de son scanner
 // rouge (se cacher derrière une palette, ou dans la fumée), puis « encaisse » : son tiroir-caisse s'ouvre, c'est le
 // point faible. Le piqué de Stork (StorkAllie) y fait TUNING.gerant.storkDmg et l'étourdit ; une flèche, le bretzel ou

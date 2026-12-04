@@ -187,17 +187,22 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   vers le quai d'en face, passerelle levante au levier = boucle), conteneurs et péniches (grues), boss le Promoteur
   (`bosses/Promoteur.js` + `props/Prefab.js`). Décor `tools/blender/port_{objets,engins,quais,chantier,fond}.py` → `prh_*.glb`, posé par
   `layout-decor.js` (moulin, silos, entrepôts, portique, chantier BlingCo LOFTS ; en fond le Rhin, Kehl, la passerelle des Deux Rives).
-- **Niveau 4 jouable (maquette grise)** : `levels/marche2000` (`?level=marche2000`), la nuit : l'arrière et les rayons en infiltration
-  (`systems/Stealth.js` : faisceaux des `Guetteur` vigiles / chariots, caméras-scanners, néons, palettes, fumigènes ; « repéré ! » → retour au
-  début de la salle), passage optionnel du marché noir (porte violette → rayons), la réserve (vagues), le toit (enseigne « MARCHÉ 2000 » → Stork, `props/StorkAllie.js`, version événement en attendant
-  l'étape F), boss le Gérant de nuit (`bosses/GerantNuit.js` : tiroir-caisse ouvert = piqué de Stork). Décor : `decor_marche2000` (decor_kit).
-- **Niveaux 6 et 7 : le Kalt en maquette grise** (brief `docs/designs/brief-greybox-kalt.md`, plan `kalt-plan.svg` v2, 23/11) :
+- **Niveaux 5 et 6 : le Baggersee** (fiche `docs/designs/niveau-baggersee.md`, validée le 04/12 ; remplace le Marché 2000). Le niveau 5
+  (le lac, `baggersee-abords`) reste à faire. **Niveau 6 jouable (maquette grise)** : `levels/baggersee` (`?level=baggersee`), le centre
+  commercial « BlingCo Lake Mall » la nuit, en boucle : l'arrière (Lake Pass refusé la nuit), la galerie (maquette du projet : 3 pompes
+  miniatures → écharpe + trappe vers la réserve) et les rayons en infiltration (`systems/Stealth.js` : faisceaux des `Guetteur` vigiles /
+  chariots, caméras-scanners, néons, palettes, fumigènes ; « repéré ! » → retour au début de la salle), passage optionnel du marché noir
+  (porte violette → rayons), la réserve (vagues), le toit (enseigne « LAKE MALL » → Stork, `props/StorkAllie.js`, version événement en
+  attendant l'étape F), l'escalier avant → la galerie (bannière : piqué de Stork, `props/PerchoirStork.js`), boss le Gérant de nuit à la
+  ligne de caisses (`bosses/GerantNuit.js` : tiroir-caisse ouvert = piqué de Stork). Arrivées A (parvis), B (quai → réserve), C (gaine
+  technique → toit) lues dans la sauvegarde (`arrivee.js`).
+- **Niveaux 7 et 8 : le Kalt en maquette grise** (brief `docs/designs/brief-greybox-kalt.md`, plan `kalt-plan.svg` v2, 23/11) :
   `levels/kalt-abords` = tram Lycée Couffignal, rue La Fayette, grille → cour (le Kalt révélé en entrant), videurs (`enemies/Physio.js`) et
   robots-cordons du portique (`enemies/RobotCordon.js`, gaffe-grappin) ; secret : palettes de la ruelle → arrière-cours → soupirail ; toit
   (Stork ?) fermé. `levels/kalt` = le Main (rythme + lumières, `props/Sono.js`), l'étage par l'escalier (Mezza : régie lumière
   `props/Projecteur.js` à la flèche court-circuit → porte de la cave ; artspace), la cave (Dylagne, `props/DylagneAllie.js`, version
   événement en attendant l'étape F), le Carré VIP (boss le Magnat, `bosses/MagnatVip.js`). Décors Blender du Kalt non utilisés en maquette.
-- **Niveau 6 jouable (maquette grise), fin de la partie 1** : `levels/kleber` (`?level=kleber`) : péages (borne à pirater), labyrinthe de chalets
+- **Niveau 9 jouable (maquette grise), fin de la partie 1** : `levels/kleber` (`?level=kleber`) : péages (borne à pirater), labyrinthe de chalets
   (3 tampons officiels, flèche enflammée → `props/NeigePayante.js`, étal au grappin, horloge de la signature `props/Horloge.js`), sapin-écran
   (Stork + Dylagne + court-circuit), boss Marco CeKlair (`bosses/MarcoCeKlair.js`, attelage au sol), faux final → glitch → PARADOXE → « À suivre ».
   Agents `enemies/{Peagiste,AgentBouclier,Neigeur}.js`. Décor : `decor_kleber` (decor_kit). Slogan de Marco : proposition provisoire.
@@ -221,7 +226,7 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
 - Tests (filet anti-régression) : `npm test` = build + `tests/run-all.mjs` (Chrome installé piloté par
   `playwright-core`, sans fenêtre). `niveau1` (parcours complet via F2), `boss-asr67` (graine `?seed=1`,
   instantané des réglages `tests/snapshots/asr67.json`, mise à jour volontaire : `npm run test:update-snapshots`),
-  `petite-france-rive` (rive ouest), `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `marche2000`, `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
+  `petite-france-rive` (rive ouest), `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `baggersee` (niveau 6 : parcours, trappe, arrivées B et C), `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
   visée, munitions, tactile), `epee-satin` (combo, charge, tourbillon, épée dans le dos, transformation au niveau 1). Outils communs : `tests/helpers.mjs`. Sans Chrome installé (conteneur) :
   `CHROME_PATH=<binaire Chromium> npm test`. Les tests ouvrent le jeu avec `?catchup=1` (le temps de jeu suit le temps réel
   même à quelques images/s, `TUNING.loop`) ; reproduire la CI sans carte graphique : `S3K_NOGPU=1 node tests/<nom>.test.mjs`.

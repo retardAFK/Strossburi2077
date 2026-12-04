@@ -30,4 +30,4 @@ Jetons de touches : `{use}`, `{attack}`… (remplacés en jeu par la touche de l
 | prh.boss.phase1 | LE PROMOTEUR | Vous faites baisser la valeur du quartier. Agents ! Plantez-moi des pancartes ! | ok | auto — à relire par Maxime |
 | prh.boss.phase2 | LE PROMOTEUR | Phase deux du projet : on densifie ! Tout doit partir ! | ok | auto — à relire par Maxime |
 | prh.boss.end | LE PROMOTEUR | Mon exosquelette... il n'était même pas à moi. Il était en leasing. | ok | auto — à relire par Maxime |
-| prh.end.1 | UNE MARINIÈRE | Le port reste au port. Les dockers et les mariniers sont avec toi. Au Marché 2000, on dit qu'ils ferment la nuit... mais pas pour tout le monde. | ok | auto — à relire par Maxime |
+| prh.end.1 | UNE MARINIÈRE | Le port reste au port. Les dockers et les mariniers sont avec toi. Au Baggersee, on dit que BlingCo vide le lac... et que la plage est déjà payante. | draft | auto — à relire par Maxime |

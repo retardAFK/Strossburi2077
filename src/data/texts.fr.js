@@ -381,30 +381,36 @@ export const TEXTS = {
     gateOpen: ['QUAI LIBÉRÉ', 'LE CHANTIER EST OUVERT'], passerelle: ['PASSERELLE BAISSÉE', 'RACCOURCI VERS LE BASSIN'],
     opening: [`Strasbourg, 2026. Le Port du Rhin.`, "Les quais, les péniches, le vieux moulin. BlingCo y voit des « lofts de caractère ».",
       "Les dockers et les mariniers tiennent bon. Pour l'instant."],
-    end: ['PORT DU RHIN LIBÉRÉ', 'Les dockers et les mariniers rejoignent la résistance. Suite : le Marché 2000.']
+    end: ['PORT DU RHIN LIBÉRÉ', 'Les dockers et les mariniers rejoignent la résistance. Suite : le Baggersee.']
   },
-  marche2000: {
-    subtitle: 'NIVEAU 5 : MARCHÉ 2000, 2026 (LA NUIT)',
-    rooms: { arriere: "L'ARRIÈRE · RUE DE LA FARINE", marchenoir: 'LE MARCHÉ NOIR · PORTE VIOLETTE', rayons: 'LES RAYONS', reserve: 'LA RÉSERVE', toit: "LE TOIT · L'ENSEIGNE",
-      magasin: 'LE MAGASIN · CÔTÉ TRAM' },
-    ads: [['BLINGCO NUIT', 'OUVERT 24 H / 24 · PRIX x10 APRÈS 22 H'], ['TRADITION CERTIFIÉE', 'LE BRETZEL « AUTHENTIQUE® » : 12 BC'],
-      ['ÉPICERIE PREMIUM', "L'EAU DU ROBINET, EN BOUTEILLE"], ['CARTE FIDÉLITÉ', 'PLUS VOUS ACHETEZ, PLUS ÇA COÛTE'],
-      ['MARCHÉ NOIR BLINGCO', 'ÉCHARPES CONFISQUÉES · REVENDUES x10'], ['DÉSTOCKAGE DE NUIT', 'BRETZELS DU QUARTIER · PRIX SUR DEMANDE']],
+  // niveau 6 : le Baggersee, le centre commercial (fiche docs/designs/niveau-baggersee.md ; reprend le Marché 2000)
+  baggersee: {
+    subtitle: 'NIVEAU 6 : LE BAGGERSEE, LE CENTRE COMMERCIAL (2026, LA NUIT)',
+    rooms: { arriere: "L'ARRIÈRE · ALLÉE DE SERVICE", galerie: 'LA GALERIE · LE HALL', marchenoir: 'LE MARCHÉ NOIR · PORTE VIOLETTE',
+      rayons: 'LES RAYONS', reserve: 'LA RÉSERVE · QUAI DE LIVRAISON', toit: "LE TOIT · L'ENSEIGNE", caisses: 'LA LIGNE DE CAISSES' },
+    ads: [['BLINGCO LAKE MALL', 'OUVERT 24 H / 24 · PRIX x10 APRÈS 22 H'], ['TRADITION CERTIFIÉE', 'LE BRETZEL « AUTHENTIQUE® » : 12 BC'],
+      ['ÉPICERIE PREMIUM', "L'EAU DU LAC, EN BOUTEILLE"], ['CARTE FIDÉLITÉ', 'PLUS VOUS ACHETEZ, PLUS ÇA COÛTE'],
+      ['MARCHÉ NOIR BLINGCO', 'TRANSATS ET BARBECUES CONFISQUÉS · x10'], ['DÉSTOCKAGE DE NUIT', 'BALLONS DE VOLLEY · PRIX SUR DEMANDE'],
+      ['BLINGCO LAKE MALL', 'LE PROJET : LE LAC SOUS VERRIÈRE, LA FORÊT GARANTIE SANS FEUILLES'], ['BLINGCO LAKE MALL', 'LE LAC, BIENTÔT DANS VOTRE PANIER']],
     boss: 'LE GÉRANT DE NUIT · BLINGCO NUIT',
     gerantOpen: 'x10 ENCAISSÉ !',
     labelSlow: 'ÉTIQUETÉ x10 : RALENTI !',
-    marcheNoir: ['LE MARCHÉ NOIR', 'CE QUE BLINGCO A CONFISQUÉ AU QUARTIER'],
+    antiEcharpe: 'ANTI-ÉCHARPE !',
+    lakePass: ['LAKE PASS JOUR : ACCÈS REFUSÉ APRÈS 21 H', 'PASSEZ AU LAKE PASS NUIT PLATINUM (499 BC)'],
+    marcheNoir: ['LE MARCHÉ NOIR', 'CE QUE BLINGCO A CONFISQUÉ AU LAC'],
     caught: ['REPÉRÉ !', 'RETOUR AU DÉBUT DE LA SALLE'],
-    neonsOff: ['COUR DANS LE NOIR', 'LA PORTE DE SERVICE EST LIBRE'],
+    neonsOff: ['ALLÉE DANS LE NOIR', 'LA PORTE DE SERVICE EST LIBRE'],
+    maquette: ['MAQUETTE SABOTÉE', 'LE LAC SE REMPLIT · UNE TRAPPE DANS LE SOCLE'],
     reserveOpen: ['RÉSERVE LIBÉRÉE', "L'ESCALIER DU TOIT EST OUVERT"],
-    enseigne: 'MARCHÉ 2000', enseigneDone: ['ENSEIGNE RALLUMÉE', 'STORK REJOINT LA RÉSISTANCE'],
-    opening: [`Strasbourg, 2026. Porte de l'Hôpital, la nuit.`, "Le Marché 2000, l'épicerie du quartier. BlingCo l'a « optimisée » : rideau baissé, prix x10 après 22 h.",
-      "Derrière la porte violette, un marché noir. Et quelque part, SCN se cache."],
-    end: ['MARCHÉ 2000 LIBÉRÉ', 'Les clients, les employés et Stork rejoignent la résistance. Suite : le Kalt.']
+    enseigne: 'LAKE MALL', enseigneDone: ['ENSEIGNE RALLUMÉE', 'STORK REJOINT LA RÉSISTANCE'],
+    caissesOpen: ['LA GRILLE DES CAISSES EST OUVERTE', 'LE GÉRANT DE NUIT VOUS ATTEND'],
+    opening: [`Strasbourg, 2026. Le Baggersee, la nuit.`, "Le BlingCo Lake Mall, collé au lac. Rideau baissé, prix x10 après 22 h, et les pompes qui tournent.",
+      "Quelque part dans la réserve, SCN tient bon. Et sur l'enseigne, quelqu'un a fait son nid."],
+    end: ['POMPES COUPÉES', 'Le lac remonte. Stork rejoint la résistance. Suite : le Kalt.']
   },
-  // niveau 6 : le Kalt, les abords (maquette grise, brief docs/designs/brief-greybox-kalt.md)
+  // niveau 7 : le Kalt, les abords (maquette grise, brief docs/designs/brief-greybox-kalt.md)
   kaltAbords: {
-    subtitle: 'NIVEAU 6 : LE KALT, LES ABORDS (2026, LA NUIT)',
+    subtitle: 'NIVEAU 7 : LE KALT, LES ABORDS (2026, LA NUIT)',
     rooms: { tram: 'ARRÊT LYCÉE COUFFIGNAL', rue: 'RUE LA FAYETTE', avantcour: "L'AVANT-COUR", cour: 'LA COUR · LA FILE',
       ruelle: 'LA RUELLE', arriere: "LES ARRIÈRE-COURS D'ENTREPÔTS" },
     ads: [['BLINGCO NIGHT', 'PORTIQUE VIP · BADGE DORÉ OBLIGATOIRE']],
@@ -416,7 +422,7 @@ export const TEXTS = {
     endCave: ['ENTRÉE DANS LE KALT', "Par le soupirail de la cave (secret). Suite : l'intérieur du club."]
   },
   kalt: {
-    subtitle: "NIVEAU 7 : LE KALT, L'INTÉRIEUR (2026, LA NUIT)",
+    subtitle: "NIVEAU 8 : LE KALT, L'INTÉRIEUR (2026, LA NUIT)",
     rooms: { main: 'LE MAIN · LE GRAND HANGAR', mezza: 'LA MEZZA · ÉTAGE', artspace: "L'ARTSPACE · ÉTAGE", cave: 'LA CAVE',
       piste: 'LE CARRÉ VIP BLINGCO' },
     ads: [['BLINGCO NIGHT', 'CARRÉ VIP · LA BOUTEILLE À 900 BC'], ['DRESS CODE', 'BASKETS : 30 BC LE CENTIMÈTRE'],
@@ -433,7 +439,7 @@ export const TEXTS = {
     end: ['LE KALT LIBÉRÉ', 'Le peuple techno et Dylagne rejoignent la résistance. Suite : la place Kléber.']
   },
   kleber: {
-    subtitle: 'NIVEAU 8 : PLACE KLÉBER, 2026 (FIN DE LA PARTIE 1)',
+    subtitle: 'NIVEAU 9 : PLACE KLÉBER, 2026 (FIN DE LA PARTIE 1)',
     rooms: { peages: 'LES PORTIQUES-PÉAGES', chalets: 'LE LABYRINTHE DE CHALETS', sapin: 'LE SAPIN-ÉCRAN', estrade: "L'ESTRADE · LA SIGNATURE" },
     ads: [['MARCHÉ DE NOËL PERMANENT', '365 JOURS PAR AN · ENTRÉE 15 BC'], ['VIN CHAUD', '79 BC LE GOBELET MINUSCULE'],
       ['NEIGE PAYANTE', '5 BC LE FLOCON'], ['STRASBOURG', 'VENDUE CE SOIR · SIGNATURE SUR L\'ESTRADE']],

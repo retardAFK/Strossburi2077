@@ -60,32 +60,34 @@ rallier les foules. L'objet du niveau 2 (Meinau 2026) est l'**Arc-Drapeau**. Tab
 ### Compagnons Stork et Dylagne (étape F)
 | Sujet | Décision |
 |---|---|
-| Obtention | Selon les fiches : **Stork** sort de son nid sur le toit du **Marché 2000** ; **Dylagne** rejoint l'Ultra dans la cave du **Kalt**. |
+| Obtention | Selon les fiches : **Stork** sort de son nid sur l'enseigne, sur le toit du **centre commercial du Baggersee** (niveau 6 ; c'était le Marché 2000 avant le 23/11) ; **Dylagne** rejoint l'Ultra dans la cave du **Kalt**. |
 | Invocation | **Recharge, utilisable partout.** Stork : présente 10 s (piqués sur les ennemis), recharge 20 s. Dylagne : présent 8 s (soin + onde de choc de grosse caisse), recharge 35 s. En plus, des **endroits spéciaux** (perchoir, plaque de tribune) où le compagnon débloque une énigme, sans attendre la recharge. |
 | Nombre | **Un seul à la fois** : invoquer l'autre renvoie le premier. |
 | Commandes | **Un bouton par compagnon** (actions `summonStork`, `summonDylagne`). Clavier : R = Stork, T = Dylagne. Manette : RT = Stork, B = Dylagne (B ne sert qu'aux menus en jeu). Tactile : deux icônes rondes avec recharge en camembert. |
 | Expression | Selon la fiche : cris + bulles d'icônes, aucun texte. |
 
-### Niveaux : 13, dans cet ordre (la Meinau et le Kalt en deux niveaux depuis le 23/11)
+### Niveaux : 14, dans cet ordre (la Meinau, le Baggersee et le Kalt en deux niveaux depuis le 23/11 ; tableau refait le 04/12)
 | # | Niveau | Époque | Objet / compagnon gagné | Boss |
 |---|---|---|---|---|
 | 1 | Petite France | 2067 | bretzel-boomerang + épée de satin | ASR-67 (fait) |
 | 2 | La Meinau : abords du stade | 2026 | — (3 entrées vers le niveau 3) | — |
 | 3 | La Meinau : intérieur du stade | 2026 | Arc-Drapeau | Egboehly |
 | 4 | Port du Rhin | 2026 | gaffe-grappin | Le Promoteur |
-| 5 | Marché 2000 (nuit) | 2026 | Stork | Le Gérant de nuit BlingCo |
-| 6 | Le Kalt : abords (rue La Fayette, cour) | 2026 | — (entrées cour, cave, toit) | — |
-| 7 | Le Kalt : intérieur (Main, Mezza, cave, Carré VIP) | 2026 | Dylagne | Le Magnat du Carré VIP |
-| 8 | Place Kléber | 2026 | — (faux final, tout l'arsenal) | Marco CeKlair |
-| 9 | Petite France v2 | 2067 | — | ASR-67 Premium+, puis Al2 Prout |
-| 10 | Port du Rhin | 2067 | tambour | La Tour |
-| 11 | La Cathédrale | 2067 | — | Le Coq de l'horloge BlingCo |
-| 12 | Place Kléber | 2067 | mégaphone | Le Conseil d'administration |
-| 13 | La Meinau (final) | 2067 | — | Le PDG de BlingCo |
+| 5 | Le Baggersee : le lac (coucher de soleil, premier niveau aquatique) | 2026 | — (3 entrées vers le niveau 6) | — |
+| 6 | Le Baggersee : le centre commercial (nuit) | 2026 | Stork | Le Gérant de nuit BlingCo |
+| 7 | Le Kalt : abords (rue La Fayette, cour) | 2026 | — (entrées cour, cave, toit) | — |
+| 8 | Le Kalt : intérieur (Main, Mezza, cave, Carré VIP) | 2026 | Dylagne | Le Magnat du Carré VIP |
+| 9 | Place Kléber | 2026 | — (faux final, tout l'arsenal) | Marco CeKlair |
+| 10 | Petite France v2 | 2067 | — | ASR-67 Premium+, puis Al2 Prout |
+| 11 | Port du Rhin | 2067 | tambour | La Tour |
+| 12 | La Cathédrale | 2067 | — | Le Coq de l'horloge BlingCo |
+| 13 | Place Kléber | 2067 | mégaphone | Le Conseil d'administration |
+| 14 | La Meinau (final) | 2067 | — | Le PDG de BlingCo |
 
-Partie 1 (2026) = niveaux 2 à 8 ; partie 2 (2067) = niveaux 9 à 13. Les autres lieux 2026 seront aussi découpés en abords
-+ intérieur (décision du 23/11 ci-dessous). À venir (`docs/designs/decisions-chapitre1.md`, décisions 11 à 13) : le
-Marché 2000 devient le Baggersee, placé avant le Kalt ; ce tableau sera refait à ce moment-là.
+Partie 1 (2026) = niveaux 2 à 9 ; partie 2 (2067) = niveaux 10 à 14. Les autres lieux 2026 peuvent aussi être découpés en
+abords + intérieur (décision du 23/11 ci-dessous). Le **Marché 2000 est remplacé par le Baggersee** (Illkirch-Graffenstaden),
+placé avant le Kalt (`docs/designs/decisions-chapitre1.md`, décisions 11 à 14) : son contenu (infiltration, marché noir, réserve,
+toit et enseigne, Stork, boss le Gérant de nuit) passe dans le centre commercial. Déroulé proposé : `docs/designs/niveau-baggersee.md`.
 
 ### Décisions du 23/11/2026 (brief `docs/designs/brief-greybox-meinau.md`, validé par Maxime dans Cowork)
 - Chaque lieu 2026 se découpe en **abords + intérieur** ; la Meinau en pilote (maquette grise d'abord, validée en jouant).
@@ -100,7 +102,7 @@ Marché 2000 devient le Baggersee, placé avant le Kalt ; ce tableau sera refait
 le faux final de Kléber 2026.
 
 ### Ancien niveau `meinau-ouest`
-**Recyclé dans le final** : la tribune ouest devient la première salle de la Meinau 2067 (niveau 11), le boss
+**Recyclé dans le final** : la tribune ouest devient la première salle de la Meinau 2067 (niveau 14), le boss
 « Directeur de la Valorisation » devient un mini-boss. D'ici là, il reste jouable via `?level=meinau-ouest`
 et son test fumée reste en place.
 

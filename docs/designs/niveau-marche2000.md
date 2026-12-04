@@ -1,5 +1,5 @@
 # Niveau 4 · Marché 2000 (Porte de l'Hôpital, la nuit) · 2026
-Statut : validé (21/11/2026, par Maxime, dans Cowork) — détail dans `marche2000.md`
+Statut : validé (21/11/2026, par Maxime, dans Cowork) — **remplacé par le Baggersee le 23/11/2026** (décision 11) : ce contenu passe dans le centre commercial, voir `niveau-baggersee.md`
 Plan : `marche2000-plan.png` · Décor : `decors-nuit.png` · Boss : `gerant-nuit.png` · Sbires : `vigiles-nuit.md` · Compagnon : Stork
 
 ## Déroulé salle par salle (mix infiltration puis combat)

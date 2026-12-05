@@ -28,7 +28,10 @@ const DECORS = {
   port_chantier: ['portique:prh_portique', 'chantier:prh_chantier'],
   port_fond: ['rhin:prh_rhin', 'deux_rives:prh_deux_rives'],
   interieur_bol: ['bol:mi_bol'],
-  interieur_salles: ['coursive:mi_coursive', 'local:mi_local', 'loges:mi_loges', 'vestiaires:mi_vestiaires', 'soussols:mi_soussols']
+  interieur_salles: ['coursive:mi_coursive', 'local:mi_local', 'loges:mi_loges', 'vestiaires:mi_vestiaires', 'soussols:mi_soussols'],
+  mall_galerie: ['galerie:bm_galerie', 'noir:bm_noir', 'maquette_eau:bm_maquette_eau', 'trappe:bm_trappe'],
+  mall_rayons: ['rayons:bm_rayons', 'reserve:bm_reserve', 'caisses:bm_caisses'],
+  mall_dehors: ['arriere:bm_arriere', 'toit:bm_toit', 'filet:bm_filet']
 };
 
 const run = (label, args) => new Promise(ok => {

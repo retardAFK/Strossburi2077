@@ -25,6 +25,7 @@ export function toit(game, { T, W, E, after, say }) {
   const solved = () => {
     game.hud.banner(...T.enseigneDone, 3);
     stork()?.join();
+    W.setPropVisible('filet', false); // le circuit saute : le filet tombe
     W.setDoor('avant', true);
   };
   E.on('puzzle:solved:enseigne', () => { solved(); say(['bag.toit.ok', 'bag.stork']); });

@@ -9,6 +9,7 @@ Réutilisées par tous les niveaux. Dépendent de `core/` et de `data/`, jamais 
 | `Water.js` | Plans d'eau du layout (`waters`) : surface animée (`tex`, `eau` par défaut), berges (`bank`) seulement côté terre, si bien que plusieurs rectangles qui se touchent forment une rivière ; `walk` : pas de collision (dessous d'une passerelle) ; `swim` : eau nageable (`Swim.js`) |
 | `Textures.js` | Textures procédurales en pixels (`TEX.paves`, `gres`, `carrelage`, `eau`…, de jour : `herbe`, `asphalte`, `dalles`, `gravier`, `terre`, `riviere` ; stade de 2026 : `pelouse`, `coursive`, `enceinte`, `faience`), panneaux holo, silhouette |
 | `TexturesLac.js` | Matières du Baggersee, le lac, ajoutées à `TEX` : `sable`, `lac`, `berge` (trace blanche de l'ancien niveau), `mall`, `immeuble`, `rouille`, `pompe`, `filet` |
+| `TexturesMall.js` | Matières du BlingCo Lake Mall (niveau 6), ajoutées à `TEX` : `mallSol`, `mallMur`, `hyperSol`, `hyperMur`, `parpaing`, `quaiSol`, `noirMur`, `toiture`, `parkingNuit`, `lacNuit` |
 | `Swim.js` | Nage et plongée (générique) : eaux `swim` du layout (collision 'swim' : l'Ultra y entre, `overWater`), endurance (bouées, rive), tasse bue → dernier appui ; `layout.swim` : bouées, spots de plongée / remontée (fondu vers un fond à part), poches d'air, courants ; HUD 'hud:gauge' / 'hud:tint' |
 | `Combat.js` | `swing(attaquant, {range, arc, dmg, knock, targets, hitSet})`, `blast(x, z, r, dmg, knock, cibles)` |
 | `Interact.js` | `interact(e, texte, portée)` → true si E à portée (l'objet le plus proche a la main) ; `clearPrompt(e)` |

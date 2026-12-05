@@ -1,9 +1,12 @@
 // Niveau 6 : le Baggersee, le centre commercial « BlingCo Lake Mall », la nuit, 2026 (fiche docs/designs/niveau-baggersee.md).
-// Reprend le contenu du Marché 2000. DONNÉES UNIQUEMENT. Maquette grise. Repère : x à droite, z négatif = vers le fond.
+// Reprend le contenu du Marché 2000. DONNÉES UNIQUEMENT ; décor (modèles toon, mobilier, panneaux, dehors) : layout-decor.js.
+// Repère : x à droite, z négatif = vers le fond.
 // 1 l'arrière, allée de service (z 8 → -30) · 2 la galerie et le hall, maquette du projet (→ -54) · 3 les rayons (→ -86)
 // · 4 la réserve, porte du quai côté lac (→ -108) · 5 le toit et l'enseigne (→ -128) · B la ligne de caisses, à l'ouest de
 // la galerie (x -36 → -11), le Gérant derrière son comptoir. Le marché noir (x 11 → 19) relie la galerie aux rayons.
 // L'escalier avant du toit redescend dans la galerie (passage scripté, comme un étage) : la boucle du bâtiment.
+import { DECOR } from './layout-decor.js';
+
 const PI = Math.PI;
 const VIO = 0xa98bff, PINK = 0xff4fa3, CYAN = 0x38f2ff, ORANGE = 0xff7a1a;
 // enseigne « LAKE MALL » au bord du toit, lue depuis le parking : vue du toit, de derrière, elle se lit à l'envers
@@ -39,51 +42,44 @@ export default {
   ],
   floors: [
     { rect: [-10, 10, 8, -30], tex: 'asphalte', sky: true },
-    { rect: [-10, 10, -30, -54], tex: 'carrelage' },
+    { rect: [-10, 10, -30, -54], tex: 'mallSol' },
     { rect: [10, 19, -32, -64], tex: 'beton' },
-    { rect: [-10, 10, -54, -86], tex: 'carrelage' },
-    { rect: [-10, 10, -86, -108], tex: 'beton' },
-    { rect: [-10, 10, -108, -128], tex: 'beton', sky: true },
-    { rect: [-36, -11, -30, -58], tex: 'carrelage' }
+    { rect: [-10, 10, -54, -86], tex: 'hyperSol' },
+    { rect: [-10, 10, -86, -108], tex: 'quaiSol' },
+    { rect: [-10, 10, -108, -128], tex: 'toiture', sky: true },
+    { rect: [-36, -11, -30, -58], tex: 'hyperSol' },
+    ...DECOR.floors
   ],
+  // murs : chaque face prend la matière de sa salle (les murs partagés sont en deux demi-épaisseurs) ; dehors, la façade
+  // du centre ('mall', comme vue du lac au niveau 5)
   walls: [
-    // ouest : entrée principale (rideau), grille des caisses, puis rayons et réserve
-    [-11, -10, 8, 2, 'mur'], [-11, -10, -2, -39, 'mur'], [-11, -10, -43, -108, 'mur'],
-    // est : galerie (porte violette), rayons (sortie du marché noir), réserve (porte du quai)
-    [10, 11, 8, -37, 'mur'], [10, 11, -39, -60, 'mur'], [10, 11, -62, -96, 'mur'], [10, 11, -98, -108, 'mur'],
+    // ouest : façade de l'allée et entrée principale (rideau) ; galerie | caisses (grille) ; rayons, réserve
+    [-11, -10, 8, 2, 'mall'], [-11, -10, -2, -30, 'mall'],
+    [-11, -10.5, -30, -39, 'hyperMur'], [-10.5, -10, -30, -39, 'mallMur'], [-11, -10.5, -43, -54, 'hyperMur'], [-10.5, -10, -43, -54, 'mallMur'],
+    [-11, -10, -54, -86, 'hyperMur'], [-11, -10, -86, -108, 'parpaing'],
+    // est : galerie (porte violette), rayons (sortie du marché noir), réserve (porte du quai) ; l'allée : clôture (blockers)
+    [10, 10.5, -30, -37, 'mallMur'], [10.5, 11, -30, -37, 'noirMur'], [10, 10.5, -39, -54, 'mallMur'], [10.5, 11, -39, -54, 'noirMur'],
+    [10, 10.5, -54, -60, 'hyperMur'], [10.5, 11, -54, -60, 'noirMur'], [10, 11, -62, -86, 'hyperMur'],
+    [10, 11, -86, -96, 'parpaing'], [10, 11, -98, -108, 'parpaing'],
     // le marché noir : couloir d'étals entre la galerie et les rayons
-    [11, 20, -31, -32, 'mur'], [19, 20, -32, -64, 'mur'], [11, 20, -64, -65, 'mur'],
+    [11, 20, -31, -31.5, 'mall'], [11, 20, -31.5, -32, 'noirMur'], [19, 20, -32, -64, 'noirMur'], [11, 20, -64, -65, 'noirMur'],
     // cloisons entre les salles (passage au milieu)
-    [-11, -1.5, -30, -31, 'mur'], [1.5, 11, -30, -31, 'mur'],
-    [-11, -1.5, -54, -55, 'mur'], [1.5, 11, -54, -55, 'mur'],
-    [-11, -1.5, -86, -87, 'mur'], [1.5, 11, -86, -87, 'mur'],
-    [-11, -1.5, -108, -109, 'beton'], [1.5, 11, -108, -109, 'beton'],
-    // le toit : escalier avant (ouest), bord de l'enseigne
-    [-11, -10, -109, -118, 'beton'], [-11, -10, -121, -128, 'beton'], [10, 11, -109, -128, 'beton'], [-11, 11, -128, -129, 'beton'],
+    [-11, -1.5, -30, -30.5, 'mall'], [1.5, 11, -30, -30.5, 'mall'], [-11, -1.5, -30.5, -31, 'mallMur'], [1.5, 11, -30.5, -31, 'mallMur'],
+    [-11, -1.5, -54, -54.5, 'mallMur'], [1.5, 11, -54, -54.5, 'mallMur'], [-11, -1.5, -54.5, -55, 'hyperMur'], [1.5, 11, -54.5, -55, 'hyperMur'],
+    [-11, -1.5, -86, -86.5, 'hyperMur'], [1.5, 11, -86, -86.5, 'hyperMur'], [-11, -1.5, -86.5, -87, 'parpaing'], [1.5, 11, -86.5, -87, 'parpaing'],
+    [-11, -1.5, -108, -108.5, 'parpaing'], [1.5, 11, -108, -108.5, 'parpaing'], [-11, -1.5, -108.5, -109, 'mall'], [1.5, 11, -108.5, -109, 'mall'],
+    // le toit : façades plus hautes au nord et à l'ouest (escalier avant) ; au sud et à l'est, l'acrotère (blockers)
+    [-11, -10, -109, -118, 'mall'], [-11, -10, -121, -128, 'mall'],
     // la ligne de caisses
-    [-37, -36, -29, -59, 'mur'], [-37, -11, -29, -30, 'mur'], [-37, -11, -58, -59, 'mur']
+    [-37, -36, -29, -59, 'hyperMur'], [-37, -11, -29, -30, 'hyperMur'], [-37, -11, -58, -59, 'hyperMur']
   ],
-  blockers: [[-11, 11, 8, 9], [-13, -11, -117, -122]],
-  blocks: [
-    // l'arrière : conteneurs à cartons et bennes qui cachent des lampes
-    { x: -5, z: -8, w: 3, d: 2, h: 1.4, tex: 'beton', solid: true }, { x: 4.5, z: -14, w: 2, d: 3, h: 1.4, tex: 'beton', solid: true },
-    { x: -3.5, z: -21, w: 3, d: 2, h: 1.4, tex: 'beton', solid: true }, { x: 6.5, z: -22, w: 2, d: 2, h: 1.4, tex: 'beton', solid: true },
-    // la galerie : la maquette du projet BlingCo (le lac sous une verrière, la forêt en plastique) et des bancs
-    { x: 0, z: -43, w: 6, d: 4, h: 0.8, tex: 'sol', solid: true },
-    { x: -6.5, z: -48, w: 2.4, d: 0.8, h: 0.5, tex: 'beton', solid: true }, { x: 6.5, z: -36, w: 2.4, d: 0.8, h: 0.5, tex: 'beton', solid: true },
-    // le marché noir : étals de ce que BlingCo a confisqué (on se cache derrière)
-    { x: 13, z: -36, w: 2, d: 1.2, h: 1.2, tex: 'sol', solid: true }, { x: 17, z: -42, w: 2, d: 1.2, h: 1.2, tex: 'sol', solid: true },
-    { x: 13, z: -49, w: 2, d: 1.2, h: 1.2, tex: 'sol', solid: true }, { x: 17, z: -56, w: 2, d: 1.2, h: 1.2, tex: 'sol', solid: true },
-    // les rayons : 3 étagères, et des palettes « Tradition Certifiée » pour se cacher des scanners
-    { x: -5, z: -68, w: 1.2, d: 14, h: 2.4, tex: 'mur', solid: true }, { x: 0, z: -68, w: 1.2, d: 14, h: 2.4, tex: 'mur', solid: true },
-    { x: 5, z: -68, w: 1.2, d: 14, h: 2.4, tex: 'mur', solid: true },
-    { x: 2.5, z: -64, w: 1.2, d: 1.2, h: 1.2, tex: 'sol', solid: true }, { x: -7.5, z: -70, w: 1.2, d: 1.2, h: 1.2, tex: 'sol', solid: true },
-    { x: -2.5, z: -80.5, w: 1.2, d: 1.2, h: 1.2, tex: 'sol', solid: true }, { x: 7.5, z: -57.5, w: 1.2, d: 1.2, h: 1.2, tex: 'sol', solid: true },
-    // la ligne de caisses : palettes contre le scanner du Gérant, et son comptoir-caisse (visuel ; obstacle = vitre)
-    { x: -29, z: -40, w: 1.4, d: 1.4, h: 1.3, tex: 'sol', solid: true }, { x: -19, z: -40, w: 1.4, d: 1.4, h: 1.3, tex: 'sol', solid: true },
-    { x: -24, z: -44.5, w: 1.4, d: 1.4, h: 1.3, tex: 'sol', solid: true },
-    { x: -24, z: -50.5, w: 18, d: 0.6, h: 1.1, tex: 'beton' }
+  blockers: [
+    [-11, 11, 8, 9], [-13, -11, -117, -122],
+    [10, 11, 8, -30],                              // la clôture de l'allée, côté lac
+    [10, 11, -109, -128], [-11, 11, -128, -129],   // les acrotères du toit (vue sur le parking et le lac)
+    ...DECOR.blockers
   ],
+  blocks: DECOR.blocks,
   // le comptoir arrête l'Ultra mais pas les flèches, le bretzel ni les étiquettes renvoyées
   glass: [[-33, -15, -50.2, -50.8]],
   doors: [
@@ -91,8 +87,8 @@ export default {
     { id: 'violette', rect: [10, 11, -37, -39], open: false, style: 'porte', color: '#7a3cff' },
     { id: 'caisses', rect: [-11, -10, -39, -43], open: false, style: 'grille' },
     { id: 'quai', rect: [10, 11, -96, -98], open: false, style: 'rideau' },
-    { id: 'escalier', rect: [-1.5, 1.5, -107.5, -108.5], open: false },
-    { id: 'avant', rect: [-11, -10, -118, -121], open: false }
+    { id: 'escalier', rect: [-1.5, 1.5, -107.5, -108.5], open: false, style: 'porte', color: '#5a6478' },
+    { id: 'avant', rect: [-11, -10, -118, -121], open: false, style: 'porte', color: '#5a6478' }
   ],
   objects: [
     { type: 'caisse', x: -8, z: 4, arrow: 'fumigene' },
@@ -116,18 +112,12 @@ export default {
       group: 'enseigne', key: OFF.indexOf(i) })),
     { type: 'stork', x: -8.6, z: -127.4, y: 2.2 }
   ],
-  ads: [
-    { x: -9.9, z: -24, rotY: PI / 2, w: 3, y: 3, idx: 0 }, { x: 0, z: -85.4, w: 4, y: 3.2, idx: 1 },
-    { x: 9.9, z: -90, rotY: -PI / 2, w: 3, y: 3, idx: 2 }, { x: -35.9, z: -42, rotY: PI / 2, w: 3.4, y: 3.4, idx: 3 },
-    { x: -24, z: -57.9, w: 5, y: 4, idx: 0 },
-    { x: 18.9, z: -38, rotY: -PI / 2, w: 3, y: 2.8, idx: 4 }, { x: 18.9, z: -50, rotY: -PI / 2, w: 3, y: 2.8, idx: 5 },
-    { x: -9.9, z: -46, rotY: PI / 2, w: 3.4, y: 3.2, idx: 6 }, { x: 6, z: -53.9, w: 4, y: 4.4, idx: 7 }
-  ],
+  ads: DECOR.ads,
   neons: [
-    { x: -9.8, y: 3.8, z: -42, len: 22, axis: 'z', color: CYAN }, { x: 9.8, y: 3.8, z: -42, len: 22, axis: 'z', color: CYAN },
+    { x: -9.8, y: 5.75, z: -42, len: 22, axis: 'z', color: CYAN }, { x: 9.8, y: 5.75, z: -42, len: 22, axis: 'z', color: CYAN },
     { x: -9.8, y: 3.6, z: -70, len: 28, axis: 'z', color: VIO }, { x: 9.8, y: 3.6, z: -70, len: 28, axis: 'z', color: VIO },
-    { x: 0, y: 3.4, z: -108.4, len: 3, axis: 'x', color: ORANGE }, { x: -24, y: 4.2, z: -57.8, len: 16, axis: 'x', color: PINK },
-    { x: 18.8, y: 3.2, z: -48, len: 30, axis: 'z', color: VIO }
+    { x: 0, y: 3.9, z: -109.08, len: 3, axis: 'x', color: ORANGE }, { x: -24, y: 4.2, z: -57.8, len: 16, axis: 'x', color: PINK },
+    { x: 18.8, y: 3.8, z: -48, len: 30, axis: 'z', color: VIO }
   ],
   lights: [
     { x: 0, z: -8, y: 7, color: 0x6a5acd, i: 8, d: 24 }, { x: 0, z: -22, y: 7, color: 0x6a5acd, i: 8, d: 24 },
@@ -135,8 +125,10 @@ export default {
     { x: 0, z: -62, y: 4, color: 0xc8d8ff, i: 9, d: 18 }, { x: 0, z: -78, y: 4, color: 0xc8d8ff, i: 9, d: 18 },
     { x: 0, z: -97, y: 4, color: 0xffc040, i: 12, d: 22 }, { x: 0, z: -118, y: 7, color: ORANGE, i: 10, d: 26 },
     { x: 15, z: -40, y: 4, color: 0x9a4dff, i: 7, d: 16 }, { x: 15, z: -56, y: 4, color: 0x9a4dff, i: 7, d: 16 },
-    { x: -24, z: -36, y: 5, color: 0xffffff, i: 16, d: 26 }, { x: -24, z: -52, y: 5, color: VIO, i: 16, d: 22 }
+    { x: -24, z: -36, y: 5, color: 0xffffff, i: 16, d: 26 }, { x: -24, z: -52, y: 5, color: VIO, i: 16, d: 22 },
+    ...DECOR.lights
   ],
+  props: DECOR.props,
   // F2 : dans l'ordre de la route A (ORDER, script.js)
   warps: [
     { id: 'arriere', x: -7, z: 0, face: PI }, { id: 'galerie', x: 0, z: -32, face: PI / 2 },

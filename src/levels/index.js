@@ -190,6 +190,17 @@ import ma_arbre from '../../assets/models/ma_arbre.glb';
 import ma_peuplier from '../../assets/models/ma_peuplier.glb';
 import ma_banc from '../../assets/models/ma_banc.glb';
 import ma_lampadaire from '../../assets/models/ma_lampadaire.glb';
+// BlingCo Lake Mall (niveau 6) : tools/blender/mall_{galerie,rayons,dehors}.py
+import bm_arriere from '../../assets/models/bm_arriere.glb';
+import bm_galerie from '../../assets/models/bm_galerie.glb';
+import bm_noir from '../../assets/models/bm_noir.glb';
+import bm_rayons from '../../assets/models/bm_rayons.glb';
+import bm_reserve from '../../assets/models/bm_reserve.glb';
+import bm_toit from '../../assets/models/bm_toit.glb';
+import bm_caisses from '../../assets/models/bm_caisses.glb';
+import bm_maquette_eau from '../../assets/models/bm_maquette_eau.glb';
+import bm_trappe from '../../assets/models/bm_trappe.glb';
+import bm_filet from '../../assets/models/bm_filet.glb';
 
 export const DEFAULT_LEVEL = 'petite-france'; // l'ancien prototype reste accessible avec ?level=meinau-ouest
 // Partie 1, dans l'ordre (docs/decisions.md). Seuls les niveaux déjà inscrits dans LEVELS sont joués ;
@@ -245,7 +256,9 @@ export const LEVELS = {
   },
   baggersee: {
     layout: bagLayout, script: bagScript, texts: TEXTS.baggersee, subtitle: TEXTS.baggersee.subtitle,
-    models: { ultra, epee_satin, vigile_nuit, chariot_robot, gerant_nuit, stork, arc_drapeau, bretzel_boomerang, gaffe_grappin, pf_cible_tpe, echarpe },
+    models: { ultra, epee_satin, vigile_nuit, chariot_robot, gerant_nuit, stork, arc_drapeau, bretzel_boomerang, gaffe_grappin, pf_cible_tpe, echarpe,
+      bm_arriere, bm_galerie, bm_noir, bm_rayons, bm_reserve, bm_toit, bm_caisses, bm_maquette_eau, bm_trappe, bm_filet,
+      ma_voiture_r, ma_voiture_b, ma_voiture_w, ma_voiture_j, ma_lampadaire },
     types: { vigile: VigileNuit, chariot: ChariotRobot, gerant: GerantNuit, neon: NeonCour, camera: CameraScanner,
       lettre: LettreNeon, stork: StorkAllie, figurant: Figurant, caisse: CaisseFleches, cible: Cible, echarpe: EcharpeMarqueur,
       perchoir: PerchoirStork }

@@ -7,11 +7,12 @@ export class Collision {
   }
   addCircle(x, z, r, tag) { const c = { x, z, r, tag, on: true }; this.circles.push(c); return c; }
 
-  // repousse o {x,z} de rayon r hors des obstacles ; renvoie true si contact
+  // repousse o {x,z} de rayon r hors des obstacles ; renvoie true si contact. Les eaux nageables (tag 'swim') ne bloquent
+  // pas ce qui nage ou vole par-dessus (o.overWater : l'Ultra au lac, les projectiles, les drones-bouées).
   resolve(o, r) {
     let hit = false;
     for (const w of this.boxes) {
-      if (!w.on) continue;
+      if (!w.on || (w.tag === 'swim' && o.overWater)) continue;
       const cx = Math.max(w.x0, Math.min(o.x, w.x1)), cz = Math.max(w.z0, Math.min(o.z, w.z1));
       const dx = o.x - cx, dz = o.z - cz, d2 = dx * dx + dz * dz;
       if (d2 >= r * r) continue;

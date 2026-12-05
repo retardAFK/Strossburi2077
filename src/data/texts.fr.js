@@ -35,7 +35,7 @@ export const TEXTS = {
     hack: '{use} : pirater', activate: '{use} : activer', restore: '{use} : restaurer la plaque', talk: '{use} : parler', crate: '{use} : prendre des flèches', open: '{use} : ouvrir',
     lever: '{use} : actionner le levier', valve: '{use} : tourner la vanne', board: '{use} : monter dans la barque', sail: '{use} : larguer les amarres',
     storkDive: '{use} : STORK, PIQUÉ !', dylagneDrum: '{use} : DYLAGNE, GROSSE CAISSE !',
-    tampon: '{use} : prendre le tampon', take: '{use} : prendre'
+    tampon: '{use} : prendre le tampon', take: '{use} : prendre', gaine: "{use} : entrer dans l'arbre creux"
   },
   // ------------------------------------------------ indications de commandes (systems/Prompts.js)
   // Les textes écrivent des ACTIONS entre accolades ({use}, {attack}...), jamais des touches : l'icône affichée
@@ -382,6 +382,29 @@ export const TEXTS = {
     opening: [`Strasbourg, 2026. Le Port du Rhin.`, "Les quais, les péniches, le vieux moulin. BlingCo y voit des « lofts de caractère ».",
       "Les dockers et les mariniers tiennent bon. Pour l'instant."],
     end: ['PORT DU RHIN LIBÉRÉ', 'Les dockers et les mariniers rejoignent la résistance. Suite : le Baggersee.']
+  },
+  // niveau 5 : le Baggersee, le lac, au coucher de soleil (fiche docs/designs/niveau-baggersee.md)
+  baggerseeAbords: {
+    subtitle: 'NIVEAU 5 : LE BAGGERSEE, LE LAC (2026, COUCHER DE SOLEIL)',
+    rooms: { tram: "L'ARRÊT DE TRAM BAGGERSEE", parking: 'LE PARKING DU LAKE MALL', parvis: "LE PARVIS · L'ENTRÉE PRINCIPALE",
+      quai: 'LE QUAI DES POMPES', radeau: 'LE RADEAU « LAKE LOUNGE »', plage: 'LA PLAGE PRIVATISÉE', sentier: 'LE SENTIER DE LA RIVE EST',
+      foret: 'LA FORÊT · LA FORÊT EN PLASTIQUE', chemin: 'LE CHEMIN SUD', lac: 'LE LAC', promenade: 'LA PROMENADE · LA CANARDIÈRE',
+      graviere: 'SOUS LE LAC · LA VIEILLE GRAVIÈRE', conduite: 'LA VIEILLE CONDUITE' },
+    ads: [['BLINGCO LAKE MALL', 'LE LAC, LA PLAGE, LA FORÊT : TOUT EST INCLUS*'], ['PLAGE PREMIUM', 'LAKE PASS OBLIGATOIRE · 29 BC / HEURE'],
+      ['LAKE LOUNGE', 'COCKTAIL « EAU DU LAC » : 49 BC'], ['FORÊT PREMIUM', 'GARANTIE SANS FEUILLES MORTES'],
+      ['ARBRE PREMIUM', '2 999 BC · POSE INCLUSE'], ['LAKE VIBES', 'LA MUSIQUE DU LAC, SPONSORISÉE'],
+      ['ZONE PREMIUM', 'BAIGNADE : 5 BC / MINUTE'], ['BIENTÔT', 'LE LAC SOUS VERRIÈRE, CLIMATISÉ']],
+    sticker: 'ACCÈS TECHNIQUE BLINGCO', hum: 'BZZZZ... (une clim ?)',
+    passRequired: 'LAKE PASS REQUIS', sawMiss: 'ARBRE PREMIUM SCIÉ : FACTURÉ !', sticky: 'COLLÉ !',
+    plageLibre: ['PLAGE LIBÉRÉE', 'LES BAIGNEURS REVIENNENT'], passGot: ['LAKE PASS', "IL OUVRE LA GRILLE DE L'ENTRÉE PRINCIPALE"],
+    serviceOpen: ['GRILLE DE SERVICE OUVERTE', 'RACCOURCI ENTRE LE QUAI ET LE PARC'], conduite: ['GRILLE ARRACHÉE', '{roll} SUR LES BULLES : PLONGER'],
+    arbre: ['ARBRE PREMIUM ARRACHÉ', 'DESSOUS, LA VRAIE SOUCHE'], barriereOpen: ['BARRIÈRE OUVERTE', 'RACCOURCI VERS LE PARKING'],
+    enseigne: ['LA NUIT TOMBE', "L'ENSEIGNE DU BLINGCO LAKE MALL S'ALLUME"],
+    opening: ['Strasbourg, 2026. Le Baggersee, au coucher du soleil.', "Le lac, la plage de tout le monde. BlingCo l'a privatisée, et ses pompes vident le lac.",
+      "SCN a un plan : entrer dans le BlingCo Lake Mall, d'où se commandent les pompes."],
+    endA: ['ENTRÉE DANS LE CENTRE', "Par l'entrée principale (A), avec le Lake Pass. Suite : le BlingCo Lake Mall, la nuit."],
+    endB: ['ENTRÉE DANS LE CENTRE', "Par la vieille conduite (B), jusqu'au quai de livraison. Suite : le BlingCo Lake Mall, la nuit."],
+    endC: ['ENTRÉE DANS LE CENTRE', "Par la gaine technique (C), jusqu'au toit. Suite : le BlingCo Lake Mall, la nuit."]
   },
   // niveau 6 : le Baggersee, le centre commercial (fiche docs/designs/niveau-baggersee.md ; reprend le Marché 2000)
   baggersee: {

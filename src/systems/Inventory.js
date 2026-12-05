@@ -38,6 +38,7 @@ export class Inventory {
   use() {
     const it = this.equipped, p = this.game.player;
     if (!it || !p.alive || !it.ready || p.stateName === 'dead') return;
+    if (p.underwater || (p.swimming && it.id !== 'gaffe')) return; // dans l'eau : seul le gaffe-grappin sert
     it.use();
   }
 }

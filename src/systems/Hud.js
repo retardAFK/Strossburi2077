@@ -14,6 +14,10 @@ export class Hud {
     this.captionEl = root.querySelector('#caption');
     this.itemEl = root.querySelector('#item');
     this.fadeEl = root.querySelector('#fade'); this.glitchEl = root.querySelector('#glitch');
+    // nage et plongée (systems/Swim.js) : jauge d'endurance ou d'air, voile coloré sous l'eau
+    this.gaugeEl = root.querySelector('#gauge'); this.tintEl = root.querySelector('#tint');
+    events.on('hud:gauge', (kind, v) => this.gauge(kind, v));
+    events.on('hud:tint', c => { if (c) this.tintEl.style.background = c; this.tintEl.style.opacity = c ? 1 : 0; });
     events.on('hud:fade', a => { this.fadeEl.style.opacity = a; });
     events.on('hud:cinema', on => root.classList.toggle('cinema', on)); // cinématique : HUD de jeu masqué
     events.on('hud:glitch', on => this.glitch(on));
@@ -66,6 +70,12 @@ export class Hud {
       html += `<div class="heart${v <= 0 ? ' empty' : (v === 1 ? ' half' : '')}"></div>`;
     }
     if (html !== this.lastHearts) { this.hearts.innerHTML = html; this.lastHearts = html; }
+  }
+  gauge(kind, v) {
+    const g = this.gaugeEl; if (!g) return;
+    g.style.display = kind ? 'block' : 'none'; if (!kind) return;
+    g.className = kind === 'air' ? 'air' : ''; if (v < 0.25) g.classList.add('low');
+    g.firstChild.style.width = Math.max(0, v) * 100 + '%';
   }
   setRoom(name) { this.room.textContent = name; }
   showBoss(name) { this.boss.style.display = name ? 'block' : 'none'; if (name) this.bossName.textContent = name; }

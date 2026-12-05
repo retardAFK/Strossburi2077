@@ -6,7 +6,7 @@ import { Weapon } from './Weapon.js';
 import { TUNING } from '../data/tuning.js';
 
 const B = TUNING.boomerang;
-const PASS = new Set(['water', 'vitre', 'rambarde', 'gate', 'switch', 'terminal', 'plaque']); // obstacles qu'il survole
+const PASS = new Set(['water', 'swim', 'vitre', 'rambarde', 'gate', 'switch', 'terminal', 'plaque']); // obstacles qu'il survole
 
 function wallAt(col, x, z) {
   for (const w of col.boxes) if (w.on && !PASS.has(w.tag) && x > w.x0 && x < w.x1 && z > w.z0 && z < w.z1) return true;

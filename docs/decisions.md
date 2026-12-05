@@ -87,7 +87,7 @@ rallier les foules. L'objet du niveau 2 (Meinau 2026) est l'**Arc-Drapeau**. Tab
 Partie 1 (2026) = niveaux 2 à 9 ; partie 2 (2067) = niveaux 10 à 14. Les autres lieux 2026 seront aussi découpés en abords
 + intérieur (décision du 23/11 ci-dessous). Le Baggersee remplace le Marché 2000 depuis le 23/11, placé avant le Kalt
 (`docs/designs/decisions-chapitre1.md`, décisions 11 à 14) ; fiche : `docs/designs/niveau-baggersee.md` (validée le 04/12).
-Dans le code : le niveau 6 est `baggersee` (maquette grise, 05/12, ex-`marche2000`) ; le niveau 5 (`baggersee-abords`) reste à faire.
+Dans le code : le niveau 5 est `baggersee-abords` (habillé dès la maquette, 05/12) ; le niveau 6 est `baggersee` (maquette grise, 05/12, ex-`marche2000`).
 
 ### Décisions du 23/11/2026 (brief `docs/designs/brief-greybox-meinau.md`, validé par Maxime dans Cowork)
 - Chaque lieu 2026 se découpe en **abords + intérieur** ; la Meinau en pilote (maquette grise d'abord, validée en jouant).
@@ -114,6 +114,7 @@ et son test fumée reste en place.
 |---|---|---|---|
 | 21/11/2026 | Bac à sable `?level=bac-a-sable&debug=1` | prompt 05, étape D | cibles-TPE, 3 mannequins gris (placeholders), fossé, grille, mur haut |
 | 02/12/2026 | Épée de satin | `docs/designs/epee-satin.md`, décision du 02/12 | modèle `epee_satin.glb` en main (pivot `handN`) ou dans le dos (arc en main) ; poses de la planche (`entities/player/SwordMoves.js`, 3 rotations ajoutées à `systems/Animator.js`) ; charge + tourbillon ; transformation au coffre du péage (`entities/player/Transfo.js`) ; mêmes dégâts que l'écharpe ; répliques `pf.epee.*` en brouillon |
+| 05/12/2026 | Niveau 5 : le lac du Baggersee (habillé dès la maquette) | `docs/designs/niveau-baggersee.md` (validée le 04/12) | `levels/baggersee-abords` : tram et parking, plage (2 vagues), lac (bouées, drones-bouées, ligne « Zone Premium »), radeau (Lake Pass), quai des pompes ; facultatif : gravière sous l'eau, forêt en plastique ; entrées A/B/C vers le niveau 6 ; nage et plongée `systems/Swim.js` (valeurs de départ de la fiche, `TUNING.nage`) ; coucher de soleil par étapes ; 4 sbires en placeholders ; décor : modèles toon réutilisés + `TexturesLac.js` ; répliques en brouillon |
 | 05/12/2026 | Niveau 6 : le centre commercial du Baggersee (maquette grise) | `docs/designs/niveau-baggersee.md` (validée le 04/12) | `levels/marche2000` → `levels/baggersee` : bâtiment en boucle (arrière, galerie et maquette, rayons, réserve, toit, escalier avant, ligne de caisses) ; arrivées A/B/C de la sauvegarde ; enseigne « LAKE MALL » (A, E, L éteintes) ; bannière au piqué de Stork (`props/PerchoirStork.js`, générique) ; décor `decor_marche2000` (rue de la Porte de l'Hôpital) retiré ; répliques nouvelles en brouillon |
 | 21/11/2026 | Sélecteur d'objets + Arc-Drapeau (flèche simple) | `docs/designs/arc-drapeau.md`, décisions ci-dessus | modèle `arc_drapeau.glb` sur le dos / en main, drapeau roulé / déployé ; flèche simple en **placeholder gris** (pas de design validé) ; corde non animée (les tronçons de corde du modèle ne sont pas attachés au pivot `nock`) ; flèches spéciales en données, désactivées |
 

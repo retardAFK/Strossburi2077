@@ -27,6 +27,7 @@ export class Camera {
   forward() { return { x: -Math.sin(this.yaw), z: -Math.cos(this.yaw) }; }
   right() { return { x: Math.cos(this.yaw), z: -Math.sin(this.yaw) }; }
   snapBehind(face) { this.yaw = Math.atan2(-Math.cos(face), Math.sin(face)); }
+  cut() { this.cutNext = true; } // téléportation (plongée, passage scripté) : la caméra se recale d'un coup, sans glisser
 
   // distance / hauteur de réglage -> angle par défaut et rayon de l'orbite
   defaultPitch(boss) { const C = TUNING.camera; return Math.atan2((boss ? C.bossHeight : C.height) - LOOK_Y, boss ? C.bossDist : C.dist); }
@@ -86,7 +87,7 @@ export class Camera {
     want.y = Math.max(py + C.minHeight, want.y);
     // souris en main : suivi plus nerveux ; sinon lissage d'origine
     const mouseDriven = !recenter && this.idle !== Infinity;
-    this.pos.lerp(want, Math.min(1, dt * (mouseDriven ? M.posRate : C.posRate)));
+    this.pos.lerp(want, this.cutNext ? 1 : Math.min(1, dt * (mouseDriven ? M.posRate : C.posRate))); this.cutNext = false;
     this.cam.position.copy(this.pos);
     if (this.shake > 0) {
       this.shake = Math.max(0, this.shake - dt);

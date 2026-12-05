@@ -29,6 +29,11 @@
            background:radial-gradient(circle, transparent 28%, #d4822e 30%, #b8661f 62%, transparent 64%); }
   .heart.half { clip-path: inset(0 50% 0 0); }
   .heart.empty { opacity:.25; filter:grayscale(1); }
+  /* jauge d'endurance (nage) / d'air (plongée), systems/Swim.js ; voile bleu sous l'eau */
+  #gauge { position:absolute; left:2.5%; top:calc(4% + 2.2em); width:9em; height:.6em; border:.15em solid #0d2a40; border-radius:.4em; background:#0d2a4088; display:none; overflow:hidden; }
+  #gauge i { display:block; height:100%; width:100%; background:#5fd0ff; transition:background .3s; }
+  #gauge.air i { background:#e8f6ff; } #gauge.low i { background:#ff5a4a; }
+  #tint { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .5s; mix-blend-mode:multiply; }
   #room { position:absolute; right:2.5%; top:4%; color:var(--cyan); text-shadow:2px 2px 0 #000; text-align:right; max-width:60%; }
   #boss { position:absolute; left:18%; right:18%; bottom:6%; display:none; text-align:center; color:var(--gold); text-shadow:2px 2px 0 #000; }
   #bossbar { margin-top:.5em; height:.8em; border:.2em solid #000; background:#2a1830; }
@@ -64,7 +69,7 @@
   #item small { display:block; margin-top:.4em; font-size:.75em; color:#b8b0e0; }
   #fade { position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; transition:opacity .8s; }
   #glitch { position:absolute; inset:0; width:100%; height:100%; display:none; image-rendering:pixelated; pointer-events:none; mix-blend-mode:screen; }
-  #hud.cinema #hearts, #hud.cinema #room, #hud.cinema #item, #hud.cinema #boss, #hud.cinema #prompt { visibility:hidden; }
+  #hud.cinema #hearts, #hud.cinema #gauge, #hud.cinema #room, #hud.cinema #item, #hud.cinema #boss, #hud.cinema #prompt { visibility:hidden; }
   #caption { position:absolute; left:10%; right:10%; bottom:9%; display:none; text-align:center; line-height:1.9;
              color:var(--fg); text-shadow:2px 2px 0 #000, 0 0 8px #000; }
   #skip { position:absolute; right:2.5%; bottom:3%; display:none; font-size:.6em; color:#b8b0e0; }
@@ -152,7 +157,9 @@
   <canvas id="c"></canvas>
   <div id="bubbles"></div>
   <div id="hud">
+    <div id="tint"></div>
     <div id="hearts"></div>
+    <div id="gauge"><i></i></div>
     <div id="room"></div>
     <div id="item"></div>
     <div id="aimdot"></div>

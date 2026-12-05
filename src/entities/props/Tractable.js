@@ -1,11 +1,12 @@
 // Objet lourd qu'on tire au gaffe-grappin (générique : conteneur, caisse de marinier...). pull(from) : il glisse
 // d'un pas (TUNING.pull.step) vers l'Ultra, le long de son axe ('x' ou 'z'), sans sortir de [min, max]. Obstacle
 // (boîte de collision qui le suit). Modèle toon `model` s'il est chargé, sinon placeholder gris étiqueté.
-// opts : { id, x, z, w, d, h, axis, min, max, model?, label, color? }. Émet 'pull:moved' (lui-même) à chaque arrêt.
+// opts : { id, x, z, w, d, h, axis, min, max, model?, tint? ([couleur, part], comme les props de World), label, color? }. Émet 'pull:moved' (lui-même) à chaque arrêt.
 import * as THREE from 'three';
 import { Entity } from '../Entity.js';
 import { TUNING } from '../../data/tuning.js';
 import { placeholderLabel } from '../../systems/Placeholder.js';
+import { recolor } from '../../core/Assets.js';
 
 const P = TUNING.pull;
 
@@ -15,7 +16,9 @@ export class Tractable extends Entity {
     Object.assign(this, { id: o.id, w: o.w, d: o.d, axis: o.axis || 'z', min: o.min ?? -Infinity, max: o.max ?? Infinity, lockable: true, hitY: 0, goal: null });
     this.grabR = Math.max(o.w, o.d) / 2 + 0.3;
     this.obj = new THREE.Group(); this.obj.position.set(o.x, 0, o.z);
-    if (o.model && game.assets.protos[o.model]) this.obj.add(game.assets.instance(o.model)); // modèle toon (rotY 0)
+    if (o.model && game.assets.protos[o.model]) { // modèle toon (rotY 0)
+      const m = game.assets.instance(o.model); if (o.tint) recolor(m, ...o.tint); this.obj.add(m);
+    }
     else this.placeholder(o);
     game.renderer.scene.add(this.obj);
     this.box = game.collision.addBox(o.x - o.w / 2, o.x + o.w / 2, o.z - o.d / 2, o.z + o.d / 2, 'prop');

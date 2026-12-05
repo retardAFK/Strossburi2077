@@ -147,6 +147,14 @@ export const TUNING = {
     neigeur: { hp: 2, radius: 0.45, height: 1.9, speed: 1.8, runSpeed: 3.2, wander: 3, view: 12, fov: 0.5, hear: 2.5,
       alertTime: 0.7, lose: 2.5, attack: 'shoot', shootRange: 9, windup: 0.8, attackTime: 0.3, recover: 1.4, projSpeed: 9, dmg: 1,
       shape: 'neige', slow: 0.6, slowTime: 1.2 },
+    // Baggersee, le lac : Sauveteur Premium (robot maître-nageur, bouée-lasso qui attire l'Ultra : pull = recul inversé)
+    sauveteur: { hp: 3, radius: 0.5, height: 2, speed: 1.8, runSpeed: 3.4, wander: 3, view: 11, fov: 0.5, hear: 3,
+      alertTime: 0.6, lose: 3, attack: 'shoot', shootRange: 8, windup: 0.7, attackTime: 0.3, recover: 1.3, projSpeed: 10, dmg: 1,
+      shape: 'bouee', pull: 22, robot: true },
+    // Élagueur BlingCo (forêt) : robot-bûcheron à scie, charge en ligne droite ; rate parfois et scie un faux arbre (sawMiss)
+    elagueur: { hp: 3, radius: 0.55, height: 2.1, speed: 1.8, runSpeed: 3.8, wander: 4, view: 10, fov: 0.5, hear: 2.5,
+      alertTime: 0.6, lose: 3, reach: 2.6, windup: 0.7, attack: 'lunge', lunge: 13, attackTime: 0.3, recover: 1, dmg: 1,
+      robot: true, sawMiss: 0.25 },
     test: { hp: 3, radius: 0.55, height: 1.9, speed: 2.2, runSpeed: 4.4, wander: 4, view: 11, fov: 0.5, hear: 2.5,
       alertTime: 0.6, lose: 2.5, reach: 1.9, windup: 0.5, attack: 'lunge', lunge: 10, attackTime: 0.22, recover: 0.7, dmg: 1, robot: true },
     testTireur: { hp: 3, radius: 0.55, height: 1.9, speed: 2, runSpeed: 3.6, wander: 3, view: 13, fov: 0.45, hear: 2.5,
@@ -192,6 +200,23 @@ export const TUNING = {
   // Stork (version événement du Marché 2000) : taille, vitesses (envol, suivi, piqué), distance où elle rejoint l'Ultra d'un coup
   stork: { scale: 0.85, fly: 9, follow: 7, dive: 18, snap: 25 },
   perchoir: { range: 7 }, // PerchoirStork : distance à laquelle le piqué de Stork est proposé
+  // nage et plongée (systems/Swim.js, lac du Baggersee) : vitesses (part de la vitesse à pied), endurance et air (s pour vider
+  // la jauge), recharges (s pour la remplir), enfoncement dans l'eau (m), portée d'une bouée et d'un spot de bulles (m),
+  // fondu des passages (s), dégâts d'une tasse bue (½ bretzel), voile sous l'eau, bulles (s), courant d'aspiration des pompes
+  // (vitesse m/s, endurance vidée × drain)
+  nage: { speed: 0.6, underSpeed: 0.5, endurance: 10, refill: 2, air: 12, airRefill: 1.5, sink: 0.95, buoyR: 1.6, spotR: 1.8,
+    fade: 0.4, dmg: 1, tint: 'rgba(40,130,175,0.55)', bubbleEvery: 0.35, pull: 1.6, drain: 2 },
+  // drone-bouée péage (lac) : PV (2 flèches), vitesses (patrouille, charge), vue, préparation, durée de charge, repos, dégâts
+  // · sac-méduse (sous l'eau) : dérive (m/s), pulsation, ralenti au contact
+  drone: { hp: 2, radius: 0.6, speed: 2.2, dash: 9, view: 8, windup: 0.6, dashTime: 0.5, recover: 1.2, dmg: 1, knock: 8 },
+  // Baggersee, le lac : coucher de soleil par étapes liées à la progression (ciel et brouillard, couleur du soleil), sous l'eau ;
+  // durée du glissement d'une étape à l'autre (s), fondu de fin de niveau avant le niveau 6 (s)
+  lac: {
+    sky: { dore: [0xf2c27a, 60, 150, 0xffe2a8], orange: [0xf0a060, 55, 140, 0xffc488], rose: [0xe896a8, 50, 130, 0xffb0bc],
+      violet: [0x9a7ac4, 45, 120, 0xd0b4ff], nuit: [0x1c2040, 35, 100, 0x8a9ad0], under: [0x1f6a80, 3, 30, 0x9fe0ff] },
+    skyTime: 2.5, endFade: 1.2
+  },
+  meduse: { radius: 0.6, drift: 0.9, roam: 3, pulse: 2.5, dmg: 1, slow: 0.5, slowTime: 1.5 },
   // le Gérant de nuit : PV, glisse derrière le comptoir, étiquettes x10 (visée, écart, rafale par phase, vitesse,
   // distance de départ devant le comptoir), scanner (portée, demi-cône en cos, arc de balayage, durée par phase),
   // tiroir ouvert (s), piqué de Stork, étourdissement

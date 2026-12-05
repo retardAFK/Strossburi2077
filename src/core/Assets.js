@@ -35,3 +35,10 @@ export class Assets {
     return holder;
   }
 }
+
+// recolore une instance (matières clonées : les autres instances du modèle ne changent pas), vers `hex` de la part k (0..1).
+// Ex. les arbres en plastique du Baggersee, « d'un vert trop vert », taillés dans le modèle d'arbre des abords de la Meinau.
+export function recolor(obj, hex, k) {
+  const c = new THREE.Color(hex);
+  obj.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.color?.lerp(c, k); } });
+}

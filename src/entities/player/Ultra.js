@@ -54,11 +54,13 @@ export class Ultra extends Entity {
 
   moveUpdate(dt) {
     const I = this.game.input;
-    if (I.pressed.attack && !this.aiming) return this.setState('attack');
+    const wet = this.swimming || this.underwater; // dans l'eau (systems/Swim.js) : ni attaque ni roulade ({roll} = plonger)
+    if (I.pressed.attack && !this.aiming && !wet) return this.setState('attack');
     const dir = this.inputDir();
-    if (I.pressed.roll) { this.rollDir = dir || { x: this.fx, z: this.fz }; return this.setState('roll'); }
+    if (I.pressed.roll && !wet) { this.rollDir = dir || { x: this.fx, z: this.fz }; return this.setState('roll'); }
     if (dir) {
-      const sp = (this.aiming ? T.speed * TUNING.arc.aimSpeed : this.target ? T.lockSpeed : T.speed) * (this.slowT > 0 ? this.slowK : 1);
+      const swim = this.swimming ? TUNING.nage.speed : this.underwater ? TUNING.nage.underSpeed : 1;
+      const sp = (this.aiming ? T.speed * TUNING.arc.aimSpeed : this.target ? T.lockSpeed : T.speed) * (this.slowT > 0 ? this.slowK : 1) * swim;
       this.x += dir.x * sp * dt; this.z += dir.z * sp * dt;
       if (!this.target && !this.aiming) this.face += angDiff(this.face, faceOf(dir.x, dir.z)) * Math.min(1, dt * 14);
       this.walkT += dt * (this.target ? 9 : 11);
@@ -143,7 +145,10 @@ export class Ultra extends Entity {
     this.whip.visible = false;
     const arm = this.aiming || this.game.inventory.equipped?.inHand; // arc en main (visée ou tir)
     let roll = 0, trail = false, glow = 0;
-    if (arm && (s === 'run' || s === 'idle')) {
+    if (this.swimming || this.underwater) { // nage (systems/Swim.js) : brasse, couché sur l'eau
+      const k = Math.sin(this.walkT * 0.6);
+      pose(o, { torso: 55, head: -35, shN: 150 + k * 25, shF: 150 - k * 25, elN: 30, elF: 30, hipN: -15 + k * 20, hipF: -15 - k * 20 });
+    } else if (arm && (s === 'run' || s === 'idle')) {
       const w = s === 'run' ? walkPose(this.walkT, {}, 20) : {};
       pose(o, { ...w, ...AIM }, s === 'run' ? walkBob(this.walkT) : 0);
     } else if (s === 'run') pose(o, walkPose(this.walkT, { ...guard, torso: 10 }), walkBob(this.walkT));

@@ -1,0 +1,36 @@
+// Dialogues du niveau 5 (le Baggersee, le lac, au coucher de soleil, 2026). Brouillons écrits par Claude Code, à relire
+// par Maxime. Satire de la privatisation par BlingCo (bracelets, péages, transats payants, pompes, forêt en plastique),
+// jamais des baigneurs, des familles, des volleyeurs ni des joggeurs : eux, on les défend.
+// Relecture : node tools/dialogues-export.mjs → docs/dialogues/baggersee-abords.md → dialogues-import.
+export default [
+  { id: "lac.arrivee.1", who: "SCN", txt: "L'Ultra, ici SCN. Le Baggersee, c'est la plage de tout le monde. BlingCo y a mis des bracelets, des péages, et des pompes qui vident le lac.", status: "draft" },
+  { id: "lac.arrivee.2", who: "SCN", txt: "Les pompes se commandent depuis le BlingCo Lake Mall, au bord du parking. Trouve un moyen d'entrer. La plage est au nord-est, par la promenade.", status: "draft" },
+  { id: "lac.parking", who: "L'ULTRA", txt: "Un parking pour des milliers de voitures, et il y en a quatre. Un méga-centre, et personne dedans.", status: "draft" },
+  { id: "lac.parvis.ferme", who: "L'ULTRA", txt: "« Lake Pass requis ». Leur bracelet VIP, pour une plage qui était gratuite. Il doit bien y en avoir un quelque part.", status: "draft" },
+  { id: "lac.parvis.ouvert", who: "L'ULTRA", txt: "Le Lake Pass passe. La grille s'ouvre... et le soleil se couche. On y va.", status: "draft" },
+  { id: "lac.barriere.ferme", who: "L'ULTRA", txt: "Une barrière de chantier BlingCo, fermée de l'autre côté. Le chemin part vers la forêt.", status: "draft" },
+  { id: "lac.plage.1", who: "L'ULTRA", txt: "La plage. Transats payants, filet de volley sous scellés, barbecues « Tradition Grillée Certifiée® »... et des maîtres-nageurs en or qui verbalisent les baigneurs.", status: "draft" },
+  { id: "lac.plage.2", who: "TUTO", txt: "Les Sauveteurs Premium lancent une bouée-lasso qui t'attire vers eux : esquive-la d'une roulade ({roll}).", status: "draft" },
+  { id: "lac.plage.libre", who: "L'ULTRA", txt: "Les robots maîtres-nageurs ont plié bagage. Et les gens reviennent : la plage est à tout le monde.", status: "draft" },
+  { id: "lac.nage.1", who: "TUTO", txt: "Dans l'eau, on nage : pas d'attaque, et la jauge bleue sous tes bretzels se vide. Repose-toi sur une bouée, un ponton ou la rive.", status: "draft" },
+  { id: "lac.nage.2", who: "TUTO", txt: "Jauge vide : tu bois la tasse et tu reviens au dernier appui. Le gaffe-grappin marche dans l'eau ({throw}) : accroche-toi aux anneaux des pontons et du radeau.", status: "draft" },
+  { id: "lac.baigneuse", who: "BAIGNEUSE", txt: "Les Lake Pass ? Ils sortent d'une borne sur leur radeau, le « Lake Lounge », au milieu du lac. Moi, je viens ici depuis toute petite, sans bracelet.", status: "draft" },
+  { id: "lac.volleyeur", who: "VOLLEYEUR", txt: "Ils avaient confisqué notre filet « pour redevance sportive impayée ». Tiens, une écharpe bleue et blanche est accrochée dessus. C'est la tienne ?", status: "draft" },
+  { id: "lac.famille", who: "FAMILLE DU BARBECUE", txt: "Des scellés sur les barbecues. Sur les barbecues ! Ce soir, on grille des knacks, et c'est gratuit.", status: "draft" },
+  { id: "lac.ligne", who: "L'ULTRA", txt: "Une ligne de bouées : « Zone Premium : 5 BC / minute ». Je ne paie pas pour nager. Je passe dessous.", status: "draft" },
+  { id: "lac.ligne.tuto", who: "TUTO", txt: "Sur les bulles, {roll} : plonger. Tu ressors de l'autre côté de la ligne.", status: "draft" },
+  { id: "lac.ligne.ok", who: "L'ULTRA", txt: "Passé dessous. Leur zone premium, c'est la même eau.", status: "draft" },
+  { id: "lac.radeau.1", who: "L'ULTRA", txt: "Le « Lake Lounge » : un bar flottant VIP, cocktail « eau du lac » à 49 BC. Et deux Sauveteurs Premium au comptoir.", status: "draft" },
+  { id: "lac.radeau.2", who: "L'ULTRA", txt: "La borne à bracelets. Un petit piratage ({use}), et j'ai mon Lake Pass.", status: "draft" },
+  { id: "lac.pass", who: "L'ULTRA", txt: "Lake Pass obtenu : il ouvre la grille de l'entrée principale. Les pompes sont à l'ouest, collées au centre.", status: "draft" },
+  { id: "lac.quai.1", who: "L'ULTRA", txt: "Le quai des pompes. Ça aspire tout. Et là, dans l'eau, le haut d'une vieille grille avec un anneau : le lac a tant baissé qu'on voit l'ancienne conduite.", status: "draft" },
+  { id: "lac.conduite", who: "L'ULTRA", txt: "La grille est arrachée. La vieille conduite passe sous le centre : en plongeant, je dois arriver au quai de livraison.", status: "draft" },
+  { id: "lac.conduite.dans", who: "L'ULTRA", txt: "La vieille conduite. Une poche d'air à mi-chemin, des bulles au bout : là, je remonte ({roll}).", status: "draft" },
+  { id: "lac.foret.1", who: "L'ULTRA", txt: "La forêt et le parcours de santé. Et au milieu... des arbres d'un vert pas naturel, avec des étiquettes de prix.", status: "draft" },
+  { id: "lac.graviere.1", who: "L'ULTRA", txt: "Le fond de la vieille gravière. Les poches d'air me redonnent du souffle. Et ces sacs qui flottent... surtout ne pas les toucher.", status: "draft" },
+  { id: "lac.graviere.sortie", who: "L'ULTRA", txt: "Je ressors à l'orée de la forêt. Pratique, ce raccourci.", status: "draft" },
+  { id: "lac.arbre", who: "L'ULTRA", txt: "L'« Arbre Premium » était en plastique, posé sur une vraie souche. Et sur la souche, une écharpe.", status: "draft" },
+  { id: "lac.barriere.ouverte", who: "L'ULTRA", txt: "La barrière du chantier s'ouvre : le parking est juste derrière.", status: "draft" },
+  { id: "lac.gaine", who: "L'ULTRA", txt: "Un arbre creux qui bourdonne comme une clim... « Accès technique BlingCo ». Une échelle, des câbles : ça monte jusqu'au toit du centre.", status: "draft" },
+  { id: "lac.joggeuse", who: "JOGGEUSE", txt: "Hier, j'ai vu un Élagueur entrer dans un arbre en plastique. Il n'est jamais ressorti. Et cet arbre-là bourdonne.", status: "draft" }
+];

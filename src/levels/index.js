@@ -47,6 +47,13 @@ import { CameraScanner } from '../entities/props/CameraScanner.js';
 import { LettreNeon } from '../entities/props/LettreNeon.js';
 import { StorkAllie } from '../entities/props/StorkAllie.js';
 import { PerchoirStork } from '../entities/props/PerchoirStork.js';
+import { SauveteurPremium } from '../entities/enemies/SauveteurPremium.js';
+import { ElagueurBlingCo } from '../entities/enemies/ElagueurBlingCo.js';
+import { DroneBouee } from '../entities/enemies/DroneBouee.js';
+import { SacMeduse } from '../entities/props/SacMeduse.js';
+import { Bouee } from '../entities/props/Bouee.js';
+import bagLacLayout from './baggersee-abords/layout.js';
+import bagLacScript from './baggersee-abords/script.js';
 import bagLayout from './baggersee/layout.js';
 import bagScript from './baggersee/script.js';
 import { Physio } from '../entities/enemies/Physio.js';
@@ -228,6 +235,13 @@ export const LEVELS = {
       prh_grue_b, prh_passerelle, prh_pieu, prh_bitte, prh_conteneur_b, prh_conteneur_r, prh_conteneur_v, prh_conteneur_j, prh_pile_vendu, prh_caisse },
     types: { agent: AgentImmo, promoteur: Promoteur, anneau: Anneau, tractable: Tractable, pancarte: Pancarte, figurant: Figurant,
       echarpe: EcharpeMarqueur, lever: Lever }
+  },
+  'baggersee-abords': {
+    layout: bagLacLayout, script: bagLacScript, texts: TEXTS.baggerseeAbords, subtitle: TEXTS.baggerseeAbords.subtitle,
+    models: { ultra, epee_satin, arc_drapeau, bretzel_boomerang, gaffe_grappin, terminal, echarpe, pf_levier, ma_tram, ma_avenue,
+      ma_voiture_r, ma_voiture_b, ma_voiture_w, ma_voiture_j, ma_arbre, ma_peuplier, ma_banc, ma_lampadaire, prh_bitte, prh_pieu, prh_caisse },
+    types: { sauveteur: SauveteurPremium, elagueur: ElagueurBlingCo, drone: DroneBouee, meduse: SacMeduse, bouee: Bouee, anneau: Anneau,
+      tractable: Tractable, lever: Lever, figurant: Figurant, echarpe: EcharpeMarqueur, terminal: Terminal }
   },
   baggersee: {
     layout: bagLayout, script: bagScript, texts: TEXTS.baggersee, subtitle: TEXTS.baggersee.subtitle,

@@ -3,6 +3,7 @@
 // Style toon (TUNING.toon.on) : les matières de TEX passent en aplats (flatten : le petit grain aléatoire est lissé,
 // les vrais motifs - fenêtres, colombages, joints - restent nets), agrandies x4 puis filtrées (pas de scintillement).
 import * as THREE from 'three';
+import { LAC_TEX } from './TexturesLac.js';
 import { TUNING } from '../data/tuning.js';
 
 // lissage qui préserve les contours : chaque pixel prend la moyenne de ses voisins (5x5) de couleur proche
@@ -193,11 +194,12 @@ export const TEX = {
     g.fillStyle = '#ccb088'; g.fillRect(0, 0, 32, 32);
     for (let i = 0; i < 40; i++) { g.fillStyle = Math.random() < 0.5 ? '#c0a47c' : '#d8bf98'; g.fillRect(Math.random() * 32 | 0, Math.random() * 32 | 0, 2, 2); }
     g.fillStyle = '#a08660'; for (let y = 0; y < 32; y += 8) { g.fillRect(0, y, 32, 1); g.fillRect((y / 8) % 2 * 16 + 4, y, 1, 8); }
-  }, rx, ry, true)
+  }, rx, ry, true),
+  ...LAC_TEX // Baggersee, le lac (TexturesLac.js)
 };
 
 // matière unie + taches aléatoires (n taches de w x 2 px)
-function speckle(rx, ry, base, cols, n, w) {
+export function speckle(rx, ry, base, cols, n, w) {
   return canvasTex(32, 32, g => {
     g.fillStyle = base; g.fillRect(0, 0, 32, 32);
     for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(Math.random() * 32 | 0, Math.random() * 32 | 0, w, 2); }

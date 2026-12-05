@@ -5,6 +5,7 @@ import { buildDoor, updateDoor } from './Doors.js';
 import { buildWater } from './Water.js';
 import { TUNING } from '../data/tuning.js';
 import { batchStatic } from '../core/StaticBatch.js';
+import { recolor } from '../core/Assets.js';
 
 const WALL_H = 6;
 
@@ -85,6 +86,7 @@ export class World {
     for (const p of L.props || []) {
       const o = this.game.assets.instance(p.model); o.position.set(p.x, p.y || 0, p.z); o.rotation.y = p.rotY || 0;
       if (p.scale) o.scale.setScalar(p.scale);
+      if (p.tint) recolor(o, ...p.tint); // tint : [couleur, part] (arbres en plastique du Baggersee)
       S.add(o); if (p.id) this.props[p.id] = o;
       if (p.solid) { const c = col.addCircle(p.x, p.z, p.solid, 'prop'); if (p.id) this.propCircles[p.id] = c; }
       if (p.box) col.addBox(...p.box, p.boxTag || 'prop'); // obstacle rectangulaire (vitre anti-écharpe : boxTag 'vitre')

@@ -1,7 +1,8 @@
 // Plans d'eau du layout (waters) : surface animée + berges (parois) là où l'eau touche la terre.
 // Plusieurs rectangles qui se touchent forment une seule rivière (pas de paroi entre deux morceaux d'eau).
-// { id, rect, levels, start, tex, bank, walk } : levels = hauteurs (y), start = indice ; tex = matière de l'eau (TEX,
-// 'eau' par défaut), bank = matière des berges ('gres' par défaut) ; walk = pas de collision (dessous d'une passerelle).
+// { id, rect, levels, start, tex, bank, walk, swim } : levels = hauteurs (y), start = indice ; tex = matière de l'eau (TEX,
+// 'eau' par défaut), bank = matière des berges ('gres' par défaut) ; walk = pas de collision (dessous d'une passerelle) ;
+// swim = eau nageable (collision 'swim' : l'Ultra y nage, systems/Swim.js ; les sbires à pied restent au bord).
 // Le bassin est bloqué (collision 'water') ; la barque le désactive quand l'Ultra est à bord.
 import * as THREE from 'three';
 import { TEX } from './Textures.js';
@@ -41,7 +42,7 @@ export function buildWater(world, w, all) {
     m.position.set(axis === 'x' ? pos : (s + e) / 2, -DEEP / 2, axis === 'x' ? (s + e) / 2 : pos); m.rotation.y = ry; S.add(m);
   }
   const level = w.start ?? 0;
-  const box = world.game.collision.addBox(q.x0, q.x1, q.z0, q.z1, 'water');
+  const box = world.game.collision.addBox(q.x0, q.x1, q.z0, q.z1, w.swim ? 'swim' : 'water');
   if (w.walk) box.on = false;
   const water = { plane, levels: w.levels, level, y: w.levels[level], box };
   plane.position.set(cx, water.y, cz);

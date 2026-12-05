@@ -1,14 +1,17 @@
 // Levier / vanne (générique) : E à portée → émet 'lever:used' (id) ; le script décide de l'effet.
 // Animation selon les pivots du modèle : 'arm' (levier qui bascule), 'wheel' (volant qui tourne) + 'gate' (vanne).
+// tint : [couleur, part] recolore le modèle (ex. l'arbre creux en plastique du Baggersee, qu'on « actionne » pour y entrer).
 import { Entity } from '../Entity.js';
 import { TUNING } from '../../data/tuning.js';
 import { interact, clearPrompt } from '../../systems/Interact.js';
+import { recolor } from '../../core/Assets.js';
 
 const L = TUNING.lever;
 
 export class Lever extends Entity {
-  constructor(game, { id, model, x, z, rotY = 0, prompt = 'lever', solid = 0.4, fromBoat = false }) {
+  constructor(game, { id, model, x, z, rotY = 0, prompt = 'lever', solid = 0.4, fromBoat = false, tint = null }) {
     super(game, { x, z, r: solid, hp: 1, model });
+    if (tint) recolor(this.obj, ...tint);
     this.id = id; this.face = rotY; this.isLever = true; this.prompt = prompt;
     this.fromBoat = fromBoat; // ne s'atteint que depuis la barque
     this.down = false; this.spin = 0; this.enabled = true;

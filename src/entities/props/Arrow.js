@@ -7,7 +7,7 @@ import { TUNING } from '../../data/tuning.js';
 import { arrowEffect } from './arrowEffects.js';
 
 const A = TUNING.arc;
-export const PASS = new Set(['water', 'vitre', 'rambarde', 'gate', 'switch', 'terminal', 'plaque', 'target']); // ce que la flèche survole
+export const PASS = new Set(['water', 'swim', 'vitre', 'rambarde', 'gate', 'switch', 'terminal', 'plaque', 'target']); // ce que la flèche survole
 const STEPS = 4; // sous-pas par tick : pas de flèche qui traverse une cible fine
 
 // ce qu'une flèche peut toucher (aussi utilisé par la visée de l'Arc-Drapeau)

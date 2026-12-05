@@ -257,12 +257,16 @@ Aucun nouveau sbire n'est nécessaire.
   - bannière au piqué de Stork (`props/PerchoirStork.js`, générique) ;
   - tests `baggersee` et `boss-gerant` (même instantané `gerant.json`) ;
   - `CLAUDE.md`, `compagnons.md` et `niveau-marche2000.md` mis à jour.
-- **Niveau 5, reste à faire** : créer `levels/baggersee-abords` :
-  - nouveau système `systems/Swim.js` (nage, endurance, plongée, drapeau `swim` sur les eaux) et `TUNING.nage` ;
-  - quatre sbires en placeholders (`systems/Placeholder.js`) ;
-  - test du parcours avec F2.
-- `CAMPAIGN_ORDER` contient déjà `… 'port-rhin', 'baggersee-abords', 'baggersee', 'kalt-abords', …` : le niveau 5 sera joué
-  dès qu'il sera inscrit dans `LEVELS`.
+- **Niveau 5, fait le 05/12** (habillé dès la maquette) : `levels/baggersee-abords`, joué entre le Port du Rhin et le niveau 6 :
+  - nage et plongée génériques `systems/Swim.js` (eaux `swim`, endurance, air, bouées, spots de bulles, fonds à part, courant) et
+    `TUNING.nage` aux valeurs de départ de la fiche ; jauge et voile bleu dans le HUD ;
+  - les fonds (gravière, conduite) sont des zones loin à l'est, reliées par un fondu ; la ligne « Zone Premium » est une plongée
+    courte d'un côté à l'autre ;
+  - quatre sbires en placeholders (`SauveteurPremium`, `DroneBouee`, `SacMeduse`, `ElagueurBlingCo`) ;
+  - décor : avenue et tram des abords de la Meinau, voitures, arbres, bancs, lampadaires (`ma_*`), bittes et pieux (`prh_*`), arbres
+    en plastique recolorés ; matières `sable`, `lac`, `berge`, `mall`, `immeuble`, `rouille`, `pompe`, `filet` (`TexturesLac.js`) ;
+  - test `baggersee-abords` (parcours, nage, plongée, entrées A/B/C, arrivée B au niveau 6, F2).
+- Textes affichés : le nom de la voie de l'arrêt de tram n'est pas écrit en jeu tant que la question 1 n'est pas tranchée.
 - Textes dans `texts.fr.js`, répliques en brouillon dans `src/data/dialogues/baggersee*.fr.js`.
 
 ## Questions ouvertes

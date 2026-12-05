@@ -56,7 +56,7 @@ export class ArcDrapeau extends Weapon {
       if (I.device === 'touch' && I.pressed.aim) this.latched = !this.latched;
       if (I.pressed.roll || p.target) this.latched = false;
       const want = (I.held.alt || I.held.aim || this.latched) && !p.target && !I.pressed.roll &&
-        p.alive && (p.stateName === 'idle' || p.stateName === 'run');
+        p.alive && !p.swimming && !p.underwater && (p.stateName === 'idle' || p.stateName === 'run'); // pas d'arc dans l'eau
       this.setAim(want);
       if (p.aiming && I.pressed.attack && this.ready) this.game.inventory.use(); // clic gauche en visée = tir
     } else if (p?.aiming) this.setAim(false);

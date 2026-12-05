@@ -2,7 +2,7 @@
 // est dans son faisceau (portée + cône), sans obstacle entre eux (étagère, palette, mur) et pas caché dans une fumée.
 // Sous une lumière allumée (entités `isLight` : néons de cour), il est vu de plus loin et sous tous les angles.
 // Le niveau décide de ce que « vu » veut dire (événement 'stealth:caught' émis par les guetteurs en mode infiltration).
-const PASS = new Set(['water', 'vitre', 'gate', 'switch', 'terminal', 'plaque', 'target', 'gap', 'crate']); // ne cachent pas
+const PASS = new Set(['water', 'swim', 'vitre', 'gate', 'switch', 'terminal', 'plaque', 'target', 'gap', 'crate']); // ne cachent pas
 
 // rien entre (ax, az) et (bx, bz) : on échantillonne le segment tous les 30 cm contre les boîtes de collision
 export function clearLine(game, ax, az, bx, bz) {

@@ -92,6 +92,7 @@ src/
     Dialog.js             file de dialogues, machine à écrire, portraits
     Puzzle.js             briques d'énigmes : interrupteur, séquence, porte, minuterie (TimedSwitchGroup)
     Interact.js           interaction de proximité (touche E) + indication HUD par événement 'hud:prompt'
+    Swim.js               nage et plongée dans les eaux `swim` (jauge d'endurance / d'air, bouées, plongée vers un fond à part)
     Cutscene.js           cinématiques : plans de caméra + sous-titres minutés (événement 'hud:caption')
     Animator.js           poses procédurales sur les pivots (hipN, kneeN, shN, elN, torso, head... ; tw, sw, ab : coups d'épée)
     Hud.js                interface HTML (cœurs, objet équipé, barre de boss)
@@ -187,8 +188,17 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   vers le quai d'en face, passerelle levante au levier = boucle), conteneurs et péniches (grues), boss le Promoteur
   (`bosses/Promoteur.js` + `props/Prefab.js`). Décor `tools/blender/port_{objets,engins,quais,chantier,fond}.py` → `prh_*.glb`, posé par
   `layout-decor.js` (moulin, silos, entrepôts, portique, chantier BlingCo LOFTS ; en fond le Rhin, Kehl, la passerelle des Deux Rives).
-- **Niveaux 5 et 6 : le Baggersee** (fiche `docs/designs/niveau-baggersee.md`, validée le 04/12 ; remplace le Marché 2000). Le niveau 5
-  (le lac, `baggersee-abords`) reste à faire. **Niveau 6 jouable (maquette grise)** : `levels/baggersee` (`?level=baggersee`), le centre
+- **Niveaux 5 et 6 : le Baggersee** (fiche `docs/designs/niveau-baggersee.md`, validée le 04/12 ; remplace le Marché 2000).
+  **Niveau 5 jouable, habillé dès la maquette (05/12)** : `levels/baggersee-abords` (`?level=baggersee-abords`), le lac au coucher de
+  soleil (lumière par étapes liées à la progression, `sky.js`, `TUNING.lac`) : tram et parking, plage privatisée (2 vagues de Sauveteurs
+  Premium → plage libérée, écharpe 1), traversée du lac (bouées, drones-bouées péage, ligne « Zone Premium » : plongée courte), radeau
+  « Lake Lounge » (borne → Lake Pass), quai des pompes (courant d'aspiration) ; facultatif : la vieille gravière sous l'eau (écharpe 2,
+  poches d'air, sacs-méduses), la forêt et la forêt en plastique (Élagueurs, « Arbre Premium » au grappin → écharpe 3, barrière = boucle).
+  Entrées vers le niveau 6 : A (parvis, Lake Pass), B (vieille grille au grappin → conduite), C (arbre creux → gaine technique).
+  **Nage** : `systems/Swim.js` (eaux `swim` du layout : l'Ultra y entre, les sbires à pied non ; `TUNING.nage` ; jauge et voile du HUD
+  par 'hud:gauge' / 'hud:tint'). Sbires sans design en placeholders : `enemies/{SauveteurPremium,DroneBouee,ElagueurBlingCo}.js`,
+  `props/SacMeduse.js`. Décor : modèles toon réutilisés (`ma_*`, `prh_*`, arbres en plastique recolorés : `tint`), matières du lieu
+  `systems/TexturesLac.js`. **Niveau 6 jouable (maquette grise)** : `levels/baggersee` (`?level=baggersee`), le centre
   commercial « BlingCo Lake Mall » la nuit, en boucle : l'arrière (Lake Pass refusé la nuit), la galerie (maquette du projet : 3 pompes
   miniatures → écharpe + trappe vers la réserve) et les rayons en infiltration (`systems/Stealth.js` : faisceaux des `Guetteur` vigiles /
   chariots, caméras-scanners, néons, palettes, fumigènes ; « repéré ! » → retour au début de la salle), passage optionnel du marché noir
@@ -226,7 +236,7 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
 - Tests (filet anti-régression) : `npm test` = build + `tests/run-all.mjs` (Chrome installé piloté par
   `playwright-core`, sans fenêtre). `niveau1` (parcours complet via F2), `boss-asr67` (graine `?seed=1`,
   instantané des réglages `tests/snapshots/asr67.json`, mise à jour volontaire : `npm run test:update-snapshots`),
-  `petite-france-rive` (rive ouest), `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `baggersee` (niveau 6 : parcours, trappe, arrivées B et C), `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
+  `petite-france-rive` (rive ouest), `meinau-abords` (parcours du niveau 2), `meinau` (parcours du niveau 3), `boss-egboehly` (instantané `tests/snapshots/egboehly.json`), `port-rhin`, `boss-promoteur`, `baggersee-abords` (niveau 5 : nage, plongée, plage, radeau, entrées A/B/C), `baggersee` (niveau 6 : parcours, trappe, arrivées B et C), `boss-gerant` (instantané `tests/snapshots/gerant.json`), `kalt`, `boss-magnat` (instantané `tests/snapshots/magnat.json`), `kleber`, `boss-marco` (instantané `tests/snapshots/marco.json`), `fin-partie1`, `meinau-ouest` (fumée), `manette` (Xbox / PlayStation simulées), `arc-drapeau` (bac à sable : changement d'objet, tir,
   visée, munitions, tactile), `epee-satin` (combo, charge, tourbillon, épée dans le dos, transformation au niveau 1). Outils communs : `tests/helpers.mjs`. Sans Chrome installé (conteneur) :
   `CHROME_PATH=<binaire Chromium> npm test`. Les tests ouvrent le jeu avec `?catchup=1` (le temps de jeu suit le temps réel
   même à quelques images/s, `TUNING.loop`) ; reproduire la CI sans carte graphique : `S3K_NOGPU=1 node tests/<nom>.test.mjs`.

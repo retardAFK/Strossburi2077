@@ -46,8 +46,9 @@ import { NeonCour } from '../entities/props/NeonCour.js';
 import { CameraScanner } from '../entities/props/CameraScanner.js';
 import { LettreNeon } from '../entities/props/LettreNeon.js';
 import { StorkAllie } from '../entities/props/StorkAllie.js';
-import m2kLayout from './marche2000/layout.js';
-import m2kScript from './marche2000/script.js';
+import { PerchoirStork } from '../entities/props/PerchoirStork.js';
+import bagLayout from './baggersee/layout.js';
+import bagScript from './baggersee/script.js';
 import { Physio } from '../entities/enemies/Physio.js';
 import { RobotCordon } from '../entities/enemies/RobotCordon.js';
 import { MagnatVip } from '../entities/bosses/MagnatVip.js';
@@ -146,7 +147,6 @@ import vigile_nuit from '../../assets/models/vigile_nuit.glb';
 import chariot_robot from '../../assets/models/chariot_robot.glb';
 import gerant_nuit from '../../assets/models/gerant_nuit.glb';
 import stork from '../../assets/models/stork.glb';
-import decor_marche2000 from '../../assets/models/decor_marche2000.glb';
 import physio_kalt from '../../assets/models/physio_kalt.glb';
 import robot_cordon from '../../assets/models/robot_cordon.glb';
 import magnat_vip from '../../assets/models/magnat_vip.glb';
@@ -187,7 +187,7 @@ import ma_lampadaire from '../../assets/models/ma_lampadaire.glb';
 export const DEFAULT_LEVEL = 'petite-france'; // l'ancien prototype reste accessible avec ?level=meinau-ouest
 // Partie 1, dans l'ordre (docs/decisions.md). Seuls les niveaux déjà inscrits dans LEVELS sont joués ;
 // la fin d'un niveau lance le suivant (systems/Progress.js). La partie 2 (2067) viendra plus tard.
-export const CAMPAIGN_ORDER = ['petite-france', 'meinau-abords', 'meinau', 'port-rhin', 'marche2000', 'kalt-abords', 'kalt', 'kleber'];
+export const CAMPAIGN_ORDER = ['petite-france', 'meinau-abords', 'meinau', 'port-rhin', 'baggersee-abords', 'baggersee', 'kalt-abords', 'kalt', 'kleber'];
 
 export const LEVELS = {
   'meinau-ouest': {
@@ -229,11 +229,12 @@ export const LEVELS = {
     types: { agent: AgentImmo, promoteur: Promoteur, anneau: Anneau, tractable: Tractable, pancarte: Pancarte, figurant: Figurant,
       echarpe: EcharpeMarqueur, lever: Lever }
   },
-  marche2000: {
-    layout: m2kLayout, script: m2kScript, texts: TEXTS.marche2000, subtitle: TEXTS.marche2000.subtitle,
-    models: { ultra, epee_satin, vigile_nuit, chariot_robot, gerant_nuit, stork, arc_drapeau, bretzel_boomerang, gaffe_grappin, decor_marche2000 },
+  baggersee: {
+    layout: bagLayout, script: bagScript, texts: TEXTS.baggersee, subtitle: TEXTS.baggersee.subtitle,
+    models: { ultra, epee_satin, vigile_nuit, chariot_robot, gerant_nuit, stork, arc_drapeau, bretzel_boomerang, gaffe_grappin, pf_cible_tpe, echarpe },
     types: { vigile: VigileNuit, chariot: ChariotRobot, gerant: GerantNuit, neon: NeonCour, camera: CameraScanner,
-      lettre: LettreNeon, stork: StorkAllie, figurant: Figurant, caisse: CaisseFleches }
+      lettre: LettreNeon, stork: StorkAllie, figurant: Figurant, caisse: CaisseFleches, cible: Cible, echarpe: EcharpeMarqueur,
+      perchoir: PerchoirStork }
   },
   'kalt-abords': {
     layout: kaltAbordsLayout, script: kaltAbordsScript, texts: TEXTS.kaltAbords, subtitle: TEXTS.kaltAbords.subtitle,

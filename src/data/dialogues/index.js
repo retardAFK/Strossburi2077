@@ -8,12 +8,12 @@ import petiteFrance from './petite-france.fr.js';
 import meinau from './meinau.fr.js';
 import meinauAbords from './meinau-abords.fr.js';
 import portRhin from './port-rhin.fr.js';
-import marche2000 from './marche2000.fr.js';
+import baggersee from './baggersee.fr.js';
 import kalt from './kalt.fr.js';
 import kaltAbords from './kalt-abords.fr.js';
 import kleber from './kleber.fr.js';
 
-export const DIALOGUES = { 'bac-a-sable': basASable, 'petite-france': petiteFrance, 'meinau-abords': meinauAbords, meinau, 'port-rhin': portRhin, marche2000, 'kalt-abords': kaltAbords, kalt, kleber };
+export const DIALOGUES = { 'bac-a-sable': basASable, 'petite-france': petiteFrance, 'meinau-abords': meinauAbords, meinau, 'port-rhin': portRhin, baggersee, 'kalt-abords': kaltAbords, kalt, kleber };
 
 const BY_ID = new Map();
 for (const lines of Object.values(DIALOGUES)) for (const l of lines) BY_ID.set(l.id, l);

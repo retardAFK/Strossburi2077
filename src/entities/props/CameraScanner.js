@@ -14,7 +14,7 @@ const C = TUNING.camScan;
 export class CameraScanner extends Entity {
   constructor(game, { x, z, from, to, range = C.range }) {
     super(game, { x, z, r: 0.4, hp: 1 });
-    Object.assign(this, { from, to, range, look: from, off: 0, seen: 0, isTarget: true, lockable: true, hitY: 2.6, hitH: 3.4 });
+    Object.assign(this, { from, to, range, look: from, off: 0, seen: 0, isCamera: true, isTarget: true, lockable: true, hitY: 2.6, hitH: 3.4 });
     this.obj = new THREE.Group(); this.obj.position.set(x, 0, z);
     const cam = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.3), new THREE.MeshLambertMaterial({ color: 0x8a8d98 }));
     cam.position.y = 2.8; this.obj.add(cam); this.cam = cam;

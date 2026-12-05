@@ -26,5 +26,5 @@ export default [
   { id: "prh.boss.phase1", who: "LE PROMOTEUR", txt: "Vous faites baisser la valeur du quartier. Agents ! Plantez-moi des pancartes !", status: "ok", note: "auto — à relire par Maxime" },
   { id: "prh.boss.phase2", who: "LE PROMOTEUR", txt: "Phase deux du projet : on densifie ! Tout doit partir !", status: "ok", note: "auto — à relire par Maxime" },
   { id: "prh.boss.end", who: "LE PROMOTEUR", txt: "Mon exosquelette... il n'était même pas à moi. Il était en leasing.", status: "ok", note: "auto — à relire par Maxime" },
-  { id: "prh.end.1", who: "UNE MARINIÈRE", txt: "Le port reste au port. Les dockers et les mariniers sont avec toi. Au Marché 2000, on dit qu'ils ferment la nuit... mais pas pour tout le monde.", status: "ok", note: "auto — à relire par Maxime" }
+  { id: "prh.end.1", who: "UNE MARINIÈRE", txt: "Le port reste au port. Les dockers et les mariniers sont avec toi. Au Baggersee, on dit que BlingCo vide le lac... et que la plage est déjà payante.", status: "draft" }
 ];

@@ -182,7 +182,7 @@ export const TUNING = {
     prefabR: 1.6, dropDmg: 1, returnDmg: 2, returnSpeed: 18, stun: 3, phases: [0.66, 0.33], phaseDrops: [1, 2, 3],
     agentsAt: [1, 2], contact: 1
   },
-  // ---------------------------------------------------------------- niveau 4 : Marché 2000 (2026, la nuit)
+  // ---------------------------------------------------------------- niveau 6 : le Baggersee, centre commercial (ex-Marché 2000, la nuit)
   // néons de la cour : rayon du disque éclairé (m) · caméras-scanners : portée, demi-cône (cos), vitesse du balayage,
   // délai entre deux « repéré ! », coupure par la flèche court-circuit (s)
   neonCour: { radius: 3.2 },
@@ -191,6 +191,7 @@ export const TUNING = {
   stealth: { caughtCd: 1.5 },
   // Stork (version événement du Marché 2000) : taille, vitesses (envol, suivi, piqué), distance où elle rejoint l'Ultra d'un coup
   stork: { scale: 0.85, fly: 9, follow: 7, dive: 18, snap: 25 },
+  perchoir: { range: 7 }, // PerchoirStork : distance à laquelle le piqué de Stork est proposé
   // le Gérant de nuit : PV, glisse derrière le comptoir, étiquettes x10 (visée, écart, rafale par phase, vitesse,
   // distance de départ devant le comptoir), scanner (portée, demi-cône en cos, arc de balayage, durée par phase),
   // tiroir ouvert (s), piqué de Stork, étourdissement

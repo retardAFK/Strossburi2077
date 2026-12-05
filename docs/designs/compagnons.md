@@ -20,7 +20,7 @@ Style validé : mélange « supporters du kop » + « membres de SCN ». Express
 - Pivots : `root`, `body`, `legN/legF`, `tail`, `head`, `drum` (centre de l'onde de choc), `pack` (origine de l'effet de soin).
 
 ## Gameplay (tranché le 21/11/2026, détail dans `docs/decisions.md`)
-Stork au Marché 2000, Dylagne au Kalt ; invocation partout avec recharge (+ endroits spéciaux d'énigme) ;
+Stork au Baggersee (centre commercial, à la place du Marché 2000), Dylagne au Kalt ; invocation partout avec recharge (+ endroits spéciaux d'énigme) ;
 un seul à la fois ; un bouton par compagnon.
 
 ## Citations de Maxime

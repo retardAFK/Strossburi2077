@@ -1,4 +1,4 @@
-// Boss le Gérant de nuit BlingCo (niveau 4, graine ?seed=1) : garde (ça rebondit hors tiroir ouvert), rafale
+// Boss le Gérant de nuit BlingCo (niveau 6, le Baggersee, centre commercial ; graine ?seed=1) : garde (ça rebondit hors tiroir ouvert), rafale
 // d'étiquettes x10 (une étiquette reçue ralentit l'Ultra), scanner qui blesse à découvert mais pas derrière une palette, « encaisse » → tiroir ouvert :
 // une vraie flèche y fait 1, le piqué de Stork (vraie touche E) fait TUNING.gerant.storkDmg et l'étourdit ; phases
 // (rafales plus fournies, renforts de chariots) ; défaite → fin du niveau.
@@ -16,14 +16,14 @@ const same = existsSync(SNAP) && JSON.stringify(JSON.parse(readFileSync(SNAP, 'u
 T.check('réglages TUNING.gerant = instantané', same,
   same ? '' : existsSync(SNAP) ? 'différent : lancer npm run test:update-snapshots si c\'est voulu' : 'instantané absent');
 
-const { browser, h } = await launch(T, { query: 'debug=1&level=marche2000&seed=1' });
+const { browser, h } = await launch(T, { query: 'debug=1&level=baggersee&seed=1' });
 await h.start();
-await h.warpTo('magasin');
+await h.warpTo('caisses');
 await h.skipDialogs();
 await h.run(() => { const g = window.S3K; window.__ev = []; g.events.on('boss:phase', n => window.__ev.push('phase' + n)); g.events.on('boss:defeated', () => window.__ev.push('defeated')); });
 const boss = () => h.run(() => { const b = window.S3K.entities.find(e => e.isBoss); return { st: b.stateName, hp: b.hp, phase: b.phase }; });
 // remet le Gérant au milieu de son comptoir dans l'état voulu (sans attendre son tirage au sort)
-const force = st => h.run(st => { const b = window.S3K.entities.find(e => e.isBoss); Object.assign(b, { x: 0, cd: 99 }); b.face = -Math.PI / 2; b.setState(st); }, st);
+const force = st => h.run(st => { const b = window.S3K.entities.find(e => e.isBoss); Object.assign(b, { x: -24, cd: 99 }); b.face = -Math.PI / 2; b.setState(st); }, st);
 T.check('le Gérant glisse derrière son comptoir (combat lancé)', (await boss()).st === 'glide');
 T.check('Stork suit l\'Ultra', await h.run(() => window.S3K.entities.find(e => e.isStork).stateName === 'follow'));
 
@@ -35,14 +35,14 @@ await h.run(() => { const g = window.S3K; g.entities.find(e => e.isBoss).takeHit
 T.check('tiroir fermé : ça rebondit', (await boss()).hp === hp);
 
 // étiqueteuse : rafale de P.labels[0] étiquettes
-await h.run(() => { const p = window.S3K.player; Object.assign(p, { x: 6, z: -110 }); p.sync(); });
+await h.run(() => { const p = window.S3K.player; Object.assign(p, { x: -18, z: -36 }); p.sync(); });
 await force('label');
 await h.until(() => window.S3K.entities.find(e => e.isBoss).stateName === 'glide', 4000);
 const labels = await h.run(() => window.S3K.entities.filter(e => e.isProjectile && !e.removed).length);
 T.check('rafale d\'étiquettes x10', labels > 0 && labels <= P.labels[0], `${labels} étiquettes`);
 // une étiquette reçue ralentit l'Ultra
 await h.run(() => { const g = window.S3K, p = g.player; for (const e of g.entities) if (e.isProjectile) e.remove();
-  Object.assign(p, { x: 3, z: -112, inv: 0, hp: p.maxHp, slowT: 0 }); p.sync(); });
+  Object.assign(p, { x: -21, z: -38, inv: 0, hp: p.maxHp, slowT: 0 }); p.sync(); });
 await force('label');
 T.check('étiquette reçue : l\'Ultra est ralenti', await h.until(() => window.S3K.player.slowT > 0, 4000) &&
   await h.run(k => window.S3K.player.slowK === k, P.labelSlow));
@@ -56,14 +56,14 @@ const scan = async (x, z) => {
   await h.until(() => window.S3K.entities.find(e => e.isBoss).stateName !== 'scan', 6000);
   return h.run(() => window.S3K.player.hp < window.__hp0);
 };
-T.check('scanner : derrière une palette, rien', await scan(0, -116) === false);
-T.check('scanner : à découvert, touché', await scan(3, -112) === true);
+T.check('scanner : derrière une palette, rien', await scan(-24, -42) === false);
+T.check('scanner : à découvert, touché', await scan(-21, -38) === true);
 await h.god();
 T.check('après le scan, il encaisse : tiroir ouvert', (await boss()).st === 'open');
 
 // tiroir ouvert : une vraie flèche fait 1
 hp = (await boss()).hp;
-await h.run(() => { const g = window.S3K; Object.assign(g.player, { x: 2, z: -112 }); g.inventory.equip('arc'); g.inventory.items.arc.arrow = 'simple'; g.player.target = g.entities.find(e => e.isBoss); });
+await h.run(() => { const g = window.S3K; Object.assign(g.player, { x: -22, z: -38 }); g.inventory.equip('arc'); g.inventory.items.arc.arrow = 'simple'; g.player.target = g.entities.find(e => e.isBoss); });
 await h.until(() => window.S3K.inventory.items.arc.ready, 3000); await h.key('KeyF');
 await h.wait(800);
 T.check('tiroir ouvert : la flèche le touche', await h.run(hp => window.S3K.entities.find(e => e.isBoss).hp === hp - 1, hp));

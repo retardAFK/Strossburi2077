@@ -21,6 +21,7 @@ export function galerie(game, { T, W, E, after, say }) {
   const sabotage = () => {
     game.hud.banner(...T.maquette, 3); game.audio.play('pickup');
     E.emit('target:lock:maquette');
+    W.setPropVisible('maquetteEau', true); W.setPropVisible('trappe', true); // le lac se remplit, le socle s'ouvre
     game.add(new EcharpeMarqueur(game, { id: 'maquette', x: 1.8, z: -45.8 }));
     // la trappe du socle : passage scripté vers la réserve (comme un étage)
     trappe = game.trigger([-3.4, -1.4, -45, -46.4], () => passage(game, { x: -6, z: -88, face: PI / 2 }, () => E.emit('bag:reserve')));

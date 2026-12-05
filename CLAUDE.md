@@ -198,14 +198,17 @@ tools/blender/            un script Python par modèle + lib commune (s3k_lib.py
   **Nage** : `systems/Swim.js` (eaux `swim` du layout : l'Ultra y entre, les sbires à pied non ; `TUNING.nage` ; jauge et voile du HUD
   par 'hud:gauge' / 'hud:tint'). Sbires sans design en placeholders : `enemies/{SauveteurPremium,DroneBouee,ElagueurBlingCo}.js`,
   `props/SacMeduse.js`. Décor : modèles toon réutilisés (`ma_*`, `prh_*`, arbres en plastique recolorés : `tint`), matières du lieu
-  `systems/TexturesLac.js`. **Niveau 6 jouable (maquette grise)** : `levels/baggersee` (`?level=baggersee`), le centre
+  `systems/TexturesLac.js`. **Niveau 6 jouable, habillé en toon (05/12)** : `levels/baggersee` (`?level=baggersee`), le centre
   commercial « BlingCo Lake Mall » la nuit, en boucle : l'arrière (Lake Pass refusé la nuit), la galerie (maquette du projet : 3 pompes
   miniatures → écharpe + trappe vers la réserve) et les rayons en infiltration (`systems/Stealth.js` : faisceaux des `Guetteur` vigiles /
   chariots, caméras-scanners, néons, palettes, fumigènes ; « repéré ! » → retour au début de la salle), passage optionnel du marché noir
   (porte violette → rayons), la réserve (vagues), le toit (enseigne « LAKE MALL » → Stork, `props/StorkAllie.js`, version événement en
   attendant l'étape F), l'escalier avant → la galerie (bannière : piqué de Stork, `props/PerchoirStork.js`), boss le Gérant de nuit à la
   ligne de caisses (`bosses/GerantNuit.js` : tiroir-caisse ouvert = piqué de Stork). Arrivées A (parvis), B (quai → réserve), C (gaine
-  technique → toit) lues dans la sauvegarde (`arrivee.js`).
+  technique → toit) lues dans la sauvegarde (`arrivee.js`). Décor : `tools/blender/mall_{galerie,rayons,dehors}.py` (+ `mall_lib.py`)
+  → `bm_*.glb`, posé par `layout-decor.js` (devantures, maquette, marché noir, gondoles, réserve, caisses, toit et enseigne, parking et lac
+  la nuit ; collisions du mobilier = blockers), matières `systems/TexturesMall.js` ; le script montre le lac de la maquette et la trappe,
+  cache le filet du nid de Stork (`setPropVisible`).
 - **Niveaux 7 et 8 : le Kalt en maquette grise** (brief `docs/designs/brief-greybox-kalt.md`, plan `kalt-plan.svg` v2, 23/11) :
   `levels/kalt-abords` = tram Lycée Couffignal, rue La Fayette, grille → cour (le Kalt révélé en entrant), videurs (`enemies/Physio.js`) et
   robots-cordons du portique (`enemies/RobotCordon.js`, gaffe-grappin) ; secret : palettes de la ruelle → arrière-cours → soupirail ; toit

@@ -249,6 +249,9 @@ Aucun nouveau sbire n'est nécessaire.
 ---
 
 ## Pour le code
+- **Niveau 6 habillé le 05/12** (la maquette grise « ressemblait à rien ») : `tools/blender/mall_{galerie,rayons,dehors}.py` → `bm_*.glb`,
+  posés par `levels/baggersee/layout-decor.js` ; matières `systems/TexturesMall.js` ; collisions de jeu inchangées (les blocs gris sont
+  devenus des blockers sous les modèles), noms des boutiques et des rayons sur les panneaux (`TEXTS.baggersee.ads`).
 - **Niveau 6, fait le 05/12** (maquette grise) : `levels/marche2000` est devenu `levels/baggersee`, sur le modèle
   `meinau-abords` / `meinau` et `kalt-abords` / `kalt` :
   - layout recalé sur le bâtiment ci-dessus ;
